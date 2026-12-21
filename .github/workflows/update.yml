@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "23 */3 * * *" # every 3 hours
   push:
-    branches: [main]
+    branches: [probe]
     paths:
       - "scripts/**"
       - ".github/workflows/update.yml"
@@ -30,7 +30,7 @@ jobs:
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-        run: node scripts/fetch.mjs
+        run: node scripts/probe.mjs
       - name: Commit new data
         run: |
           git config user.name "github-actions[bot]"
@@ -38,5 +38,5 @@ jobs:
           git add data
           git diff --cached --quiet && exit 0
           git commit -m "Update character data"
-          git pull --rebase origin main
+          git pull --rebase origin probe
           git push
