@@ -222,7 +222,8 @@ async function updateReference(token, bodies) {
   await withCache("items", (bodies.equipment?.equipped_items ?? []).map((e) => e.item?.id), async (id) => {
     const [item, media] = await Promise.all([game(`item/${id}`), game(`media/item/${id}`)]);
     const src = iconUrl(media);
-    return item && { level: item.level, icon: src ? await saveImage(src, `item-${id}.jpg`) : null };
+    // A few items have an icon but no details of their own yet, so keep whichever we get.
+    return (item || src) && { level: item?.level, icon: src ? await saveImage(src, `item-${id}.jpg`) : null };
   });
 
   const talents = (bodies.specializations?.specialization_groups ?? [])

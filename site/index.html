@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rommoirak Bombadil</title>
+<meta name="description" content="Where a WoW: Forever mage stands, and what to do next.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M13 3h6l-1 17h-4zM16 23a3 3 0 1 1 0 6 3 3 0 0 1 0-6z' fill='%23f0bd4a'/></svg>">
+<link rel="preload" href="fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Grenze; src: url(fonts/grenze-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Grenze; src: url(fonts/grenze-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --dusk: #2b3a37;      /* Tirisfal at evening: the page */
+  --hollow: #1f2b29;    /* tracks and recesses */
+  --lichen: #4a5f59;    /* rules */
+  --bone: #efe8d6;      /* text */
+  --ash: #b9c2b6;       /* secondary text */
+  --quest: #f0bd4a;     /* quest gold */
+  --robe: #c23a2e;      /* progress */
+  --fog: #c3aee0;       /* undiscovered */
+  --uncommon: #6fd66a;
+  --rare: #7db8ff;
+  --epic: #cf9bff;
+  --at: 25%;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body { background: var(--dusk); color: var(--bone); font: 400 1.1875rem/1.45 Grenze, Georgia, serif; overflow-x: clip; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+a { color: inherit; text-decoration-color: var(--lichen); text-underline-offset: .18em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--quest); outline-offset: 3px; border-radius: 2px; }
+b { font-weight: 600; }
+ul { list-style: none; padding: 0; }
+h1, h2 { font-family: "Grenze Gotisch", Grenze, serif; text-wrap: balance; }
+h2 { font-weight: 500; font-size: 2.5rem; line-height: 1.05; margin-bottom: .35rem; }
+h3 { font-weight: 600; font-size: 1.1875rem; }
+.note { color: var(--ash); max-width: 62ch; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- the road to 60 ---------- */
+.stage { position: relative; min-height: 500px; }
+.figure { position: absolute; bottom: 0; left: var(--at); width: 1130px; max-width: none; transform: translate(-50.5%, 19.2%); filter: brightness(1.2); pointer-events: none; }
+.intro { position: relative; padding-top: 5.5rem; }
+.ahead .intro { margin-left: calc(var(--at) + 210px); }
+.behind .intro { margin-right: calc(100% - var(--at) + 210px); }
+h1 { font-weight: 600; font-size: clamp(3.4rem, 7.4vw, 6rem); line-height: .86; }
+.who { font-size: 1.4rem; margin-top: 1.1rem; }
+.verdict { margin-top: 1.1rem; max-width: 40ch; font-size: 1.4rem; line-height: 1.35; }
+.road { position: relative; height: 18px; background: var(--hollow); }
+.road .walked { position: absolute; inset: 0 auto 0 0; width: var(--at); background: var(--robe); }
+.road .level { position: absolute; inset-block: 0; border-right: 3px solid var(--quest); }
+.marks { position: relative; height: 2rem; color: var(--ash); }
+.marks span { position: absolute; top: .35rem; transform: translateX(-50%); }
+.marks span::before { content: ""; position: absolute; left: 50%; bottom: 100%; margin-bottom: .1rem; height: 18px; width: 1px; background: var(--dusk); }
+.marks span:last-child { transform: translateX(-100%); }
+.marks span:last-child::before { display: none; }
+
+section { padding-top: 4.5rem; }
+
+/* ---------- where to go ---------- */
+.places { margin-top: 1.5rem; border-top: 1px solid var(--lichen); }
+details { border-bottom: 1px solid var(--lichen); }
+summary { cursor: pointer; list-style: none; padding: .85rem 0; display: grid; grid-template-columns: minmax(12rem, 1.1fr) 2fr 5.5rem; gap: .25rem 1.5rem; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary .place { padding-left: .8em; font-size: 1.55rem; line-height: 1.15; font-weight: 600; }
+summary .place::before { content: "!"; color: var(--quest); font-family: "Grenze Gotisch"; font-weight: 800; display: inline-block; width: .8em; margin-left: -.8em; }
+details[open] summary .place::before { content: "?"; }
+summary .what { color: var(--ash); }
+summary .xp { text-align: right; white-space: nowrap; }
+summary:hover .place { color: var(--quest); }
+.inside { padding: .1rem 0 1.4rem 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
+.inside li { display: flex; justify-content: space-between; gap: 1rem; padding: .18rem 0; }
+.inside li span { color: var(--ash); white-space: nowrap; }
+.undiscovered { color: var(--fog); }
+.undiscovered h3 { color: var(--bone); }
+.group-head { margin-top: 2.25rem; }
+
+/* ---------- two-up lists with a track ---------- */
+.tracks { margin-top: 1.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem 3.5rem; }
+.tracks .line { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.tracks .line span { color: var(--ash); white-space: nowrap; }
+.tracks p { color: var(--ash); line-height: 1.35; }
+.bar { height: 6px; background: var(--hollow); margin: .3rem 0; }
+.bar i { display: block; height: 100%; background: var(--robe); }
+.bar.fog i { background: var(--fog); }
+.bar.full i { background: var(--quest); }
+
+/* ---------- gear ---------- */
+.kit { display: grid; grid-template-columns: 2fr 1fr; gap: 3.5rem; margin-top: 1.4rem; }
+.gear { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 2rem; align-content: start; }
+.gear li, .talents li { display: grid; grid-template-columns: 44px 1fr; gap: .8rem; align-items: start; }
+.gear img, .gear .blank { width: 44px; height: 44px; display: block; background: var(--hollow); }
+.gear a, .gear p { line-height: 1.25; display: block; }
+.gear p { color: var(--ash); }
+.uncommon { color: var(--uncommon); } .rare { color: var(--rare); } .epic { color: var(--epic); }
+dl { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; }
+dt { color: var(--ash); } dd { text-align: right; font-weight: 600; }
+.talents { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.talents li { display: block; position: relative; }
+.talents img { width: 44px; height: 44px; display: block; }
+.talents b { position: absolute; right: 0; bottom: 0; background: var(--hollow); padding: 0 .3rem; line-height: 1.15; font-size: 1rem; }
+.tree { margin-top: 1.8rem; }
+
+.zones { columns: 3; column-gap: 2.5rem; margin-top: 1.4rem; }
+.zones details, .zones .done { break-inside: avoid; border-bottom: 1px solid var(--lichen); }
+.zones summary, .zones .done { display: flex; justify-content: space-between; padding: .4rem 0; gap: 1rem; }
+.zones summary:hover { color: var(--quest); }
+.zones summary span { color: var(--ash); }
+.zones .done span { color: var(--quest); }
+.zones details p { padding-bottom: .7rem; color: var(--fog); line-height: 1.35; }
+.untouched { margin-top: 1.4rem; color: var(--fog); max-width: 75ch; }
+
+.tally { margin-top: 1rem; font-size: 1.55rem; line-height: 1.45; max-width: 46ch; color: var(--ash); }
+.tally b { color: var(--bone); }
+footer { margin-top: 5rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--lichen); color: var(--ash); }
+footer p { max-width: 75ch; }
+
+@media (max-width: 860px) {
+  .stage { min-height: 0; }
+  .intro, .ahead .intro, .behind .intro { margin: 0; padding-top: 2.25rem; }
+  h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
+  .who, .verdict { font-size: 1.25rem; }
+  .stage::after { content: ""; display: block; height: 330px; }
+  .figure { width: 780px; left: clamp(155px, var(--at), 100% - 110px); }
+  summary { grid-template-columns: 1fr auto; }
+  summary .what { grid-column: 1 / -1; grid-row: 2; padding-left: 1.25rem; }
+  .inside, .tracks, .kit { grid-template-columns: 1fr; }
+  .kit { gap: 2.5rem; }
+  .zones { columns: 2; }
+  section { padding-top: 3.5rem; }
+}
+@media (max-width: 560px) {
+  .gear, .zones { grid-template-columns: 1fr; columns: 1; }
+  h2 { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="note" style="padding-top:3rem">Loading the latest character data.</p></main>
+<script>
+const n = (v) => Number(v).toLocaleString("en-US");
+const plural = (v, one, many = one + "s") => `${n(v)} ${v === 1 ? one : many}`;
+const pct = (v) => `${(v * 100).toFixed(2)}%`;
+const head = "https://www.wowhead.com/forever/";
+
+// h("p.note", {title: "x"}, "text", child): everything goes in as text, never as HTML.
+function h(tag, props, ...kids) {
+  const [name, ...cls] = tag.split(".");
+  const el = document.createElement(name);
+  if (cls.length) el.className = cls.join(" ");
+  if (props && (typeof props !== "object" || props.nodeType || Array.isArray(props))) { kids.unshift(props); props = null; }
+  for (const [k, v] of Object.entries(props ?? {})) if (v != null && v !== false) el.setAttribute(k, v === true ? "" : v);
+  el.append(...kids.flat(3).filter((k) => k != null && k !== false && k !== ""));
+  return el;
+}
+const link = (kind, id, text, cls) => h("a" + (cls ? "." + cls : ""), { href: `${head}${kind}=${id}` }, text);
+const bar = (share, cls = "") => h("div.bar" + (share >= 1 ? ".full" : cls), h("i", { style: `width:${pct(Math.min(share, 1))}` }));
+
+function when(ms) {
+  const d = new Date(ms);
+  const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / 864e5);
+  const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (days === 0) return `today at ${time}`;
+  if (days === 1) return `yesterday at ${time}`;
+  return d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+}
+
+function intro(d) {
+  const { character: c, road: r } = d;
+  const reach = r.soloXp >= r.toNext ? ", enough to get there on their own."
+    : r.logXp >= r.toNext ? ", enough to get there if you do the dungeons too."
+    : `, about ${Math.round((r.logXp / r.toNext) * 100)}% of the way.`;
+  const verdict = r.toNext
+    ? [h("b.num", n(r.toNext)), ` XP to level ${c.level + 1}. The ${r.logCount} quests in your log are worth up to `, h("b.num", n(r.logXp)),
+       reach]
+    : ["Level 60. The road is done."];
+  return h("header", { class: r.share < 0.5 ? "ahead" : "behind" },
+    h("div.stage",
+      h("img.figure", { src: "media/character.png", alt: `${c.name} as he looks in game`, width: 1600, height: 1200, style: "height:auto" }),
+      h("div.intro",
+        h("h1", c.name, h("br"), c.surname),
+        h("p.who", `Level ${c.level} ${c.race.toLowerCase()} ${c.tree?.toLowerCase() ?? ""} ${c.class.toLowerCase()}, last played ${when(c.lastPlayed)}`),
+        h("p.verdict", verdict))),
+    h("div.road", { role: "img", "aria-label": `${(r.share * 100).toFixed(1)}% of the experience needed for level 60` },
+      h("div.walked"),
+      h("div.level", { style: `left:${pct(r.share)};width:${pct(r.levelEnd - r.share)}` })),
+    h("div.marks.num", { "aria-hidden": "true" }, r.marks.map((m) => h("span", { style: `left:${pct(m.share)}` }, m.level))),
+    h("p.note", `To scale: you have earned ${(r.share * 100).toFixed(1)}% of all the experience between 1 and 60. The gold line is level ${c.level + 1}.`));
+}
+
+function lastSession(s) {
+  if (!s) return null;
+  const bits = [
+    s.xp > 0 && `${n(s.xp)} XP`,
+    s.levels > 0 && plural(s.levels, "level"),
+    s.quests > 0 && plural(s.quests, "quest"),
+    ...s.skills.map((k) => `${k.name} +${k.gain}`),
+    ...s.reputations.map((r) => `${r.name} ${r.gain > 0 ? "+" : ""}${n(r.gain)}`),
+  ].filter(Boolean);
+  return bits.length ? h("section", h("h2", "Last session"), h("p.tally", bits.join(", "))) : null;
+}
+
+function place(p, open) {
+  const what = [plural(p.quests.length, "quest"), p.missing.length && `${plural(p.missing.length, "area")} undiscovered`].filter(Boolean).join(", ");
+  return h("details", { open },
+    h("summary", h("span.place", p.name), h("span.what", what), h("span.xp.num", `${n(p.xp)} XP`)),
+    h("div.inside",
+      h("ul", p.quests.map((q) => h("li", h("div", link("quest", q.id, q.name)), h("span.num", (q.type ? `${q.type}, ` : "") + n(q.xp))))),
+      p.missing.length ? h("div.undiscovered", h("h3", "Not yet discovered"), h("p", p.missing.join(", "))) : null));
+}
+function whereNext(d) {
+  const solo = d.places.filter((p) => !p.dungeon);
+  const group = d.places.filter((p) => p.dungeon);
+  return h("section", h("h2", "Where to go next"),
+    h("p.note", "Your quest log by zone, richest first. Blizzard files a quest under one zone, so a few will send you elsewhere."),
+    h("div.places", solo.map((p, i) => place(p, i === 0))),
+    group.length ? [h("h3.group-head", "With a group"), h("div.places", { style: "margin-top:.6rem" }, group.map((p) => place(p)))] : null);
+}
+
+const track = (title, right, share, under, cls) =>
+  h("li", h("div.line", h("h3", title), right && h("span.num", right)), bar(share, cls), under && h("p", under));
+
+const almost = (d) => d.close.length ? h("section", h("h2", "Almost there"),
+  h("p.note", "At least two thirds done, closest first."),
+  h("ul.tracks", d.close.map((c) => track(c.title, null, c.share, c.left, c.kind === "exploration" ? ".fog" : "")))) : null;
+
+function gear(d) {
+  const worn = d.gear.filter((g) => !g.cosmetic && g.level);
+  const low = Math.min(...worn.map((g) => g.level));
+  const weakest = worn.filter((g) => g.level === low);
+  return h("section", h("h2", "Gear and talents"),
+    h("p.note", `Due an upgrade first: ${weakest.map((g) => g.name).join(" and ")}, item level ${low}.`),
+    h("div.kit",
+      h("ul.gear", d.gear.map((g) => h("li",
+        g.icon ? h("img", { src: `media/${g.icon}`, alt: "", loading: "lazy" }) : h("div.blank"),
+        h("div", link("item", g.id, g.name, g.quality),
+          h("p", `${g.slot}${g.level ? `, item level ${g.level}` : ""}`),
+          g.stats.length ? h("p", g.stats.join(", ")) : null,
+          g.effects.map((e) => h("p", e)))))),
+      h("div", h("dl.num", Object.entries(d.stats).filter(([, v]) => v != null).map(([k, v]) => [h("dt", k), h("dd", typeof v === "number" ? n(v) : v)])),
+        d.talents.map((t) => h("div.tree", h("h3", `${t.tree}, ${plural(t.points, "point")}`),
+          h("ul.talents", t.talents.map((x) => h("li",
+            h("a", { href: `${head}spell=${x.spell}`, title: `${x.name}: ${x.description}`, "aria-label": `${x.name}, rank ${x.rank}` },
+              h("img", { src: `media/${x.icon}`, alt: "", loading: "lazy" })), h("b.num", x.rank)))))))));
+}
+
+function skillsAndStandings(d) {
+  const bad = d.reputations.filter((r) => r.raw < 0);
+  return [
+    h("section", h("h2", "Professions"),
+      h("ul.tracks", d.skills.map((s) => track(s.name, `${s.points} of 300`, s.points / 300,
+        `${plural(s.recipes, "recipe")} known${s.points >= s.cap && s.cap < 300 ? ". At your cap: visit a trainer" : s.cap < 300 ? `, trained up to ${s.cap}` : ""}`)))),
+    h("section", h("h2", "Reputation"),
+      h("ul.tracks", d.reputations.filter((r) => r.raw >= 0).map((r) => track(r.name, `${r.standing}${r.max > 1 ? `, ${n(r.value)} of ${n(r.max)}` : ""}`, r.max > 1 ? r.value / r.max : 1))),
+      bad.length ? h("p.note", { style: "margin-top:1.2rem" }, `${bad.map((r) => `${r.name} (${r.standing.toLowerCase()})`).join(", ")} would rather you stayed away.`) : null)];
+}
+
+function map(d) {
+  const been = d.zones.filter((z) => z.found);
+  const not = d.zones.filter((z) => !z.found).map((z) => z.name).sort();
+  const full = been.filter((z) => !z.missing.length).length;
+  return h("section", h("h2", "The map so far"),
+    h("p.note", `${plural(full, "zone")} fully explored. Open one to see what is left in it.`),
+    h("div.zones", been.map((z) => z.missing.length
+      ? h("details", h("summary", h("b", z.name), h("span.num", `${z.found} of ${z.total}`)), h("p", z.missing.join(", ")))
+      : h("div.done", h("b", z.name), h("span", "Explored")))),
+    not.length ? h("p.untouched", h("b", "No areas found yet: "), not.join(", ")) : null);
+}
+
+function tally(d) {
+  const c = d.counters, b = (v) => h("b.num", n(v));
+  return h("section", h("h2", "Along the way"),
+    h("p.tally", b(c.questsDone), " quests finished and ", b(c.kills), " creatures killed, at a cost of ", b(c.deaths), " deaths, ", b(c.deathsToPlayers),
+      " of them to other players. ", b(c.drinks), " drinks, ", b(c.fish), " fish, ", b(c.camps), " camps, ", b(c.flights), " flights, ", b(c.disenchanted),
+      " items disenchanted, ", b(c.pets), " pets and ", b(c.mounts), " mounts."));
+}
+
+fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((d) => {
+  document.documentElement.style.setProperty("--at", pct(d.road.share));
+  document.title = `${d.character.name} ${d.character.surname}, level ${d.character.level}`;
+  document.getElementById("app").replaceChildren(...[
+    intro(d), lastSession(d.session), whereNext(d), almost(d), gear(d), ...skillsAndStandings(d), map(d), tally(d),
+    h("footer", h("p", `Checked ${when(Date.parse(d.updated))}. Checks every few hours, and Blizzard only updates a character after he logs out. `),
+      h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead.")),
+  ].filter(Boolean));
+}).catch(() => {
+  document.getElementById("app").replaceChildren(h("p.note", { style: "padding-top:3rem" }, "The character data did not load. Reload the page, or check the latest run under Actions in the GitHub repo."));
+});
+</script>
+<script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
+<script src="https://wow.zamimg.com/js/tooltips.js" async></script>
+</body>
+</html>
