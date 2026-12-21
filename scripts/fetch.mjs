@@ -1,7 +1,7 @@
 // Pulls one WoW: Forever character from Blizzard's API into data/raw/*.json.
 // Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET in the environment.
 // No dependencies: Node 20+ has fetch built in.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const REGION = process.env.WOW_REGION || "us";
 const CHARACTER = process.env.WOW_CHARACTER || "rommoirak-bombadil";
@@ -132,13 +132,19 @@ const REF = new URL("../data/ref/", import.meta.url);
 const MEDIA = new URL("../site/media/", import.meta.url);
 const DAY = 86400000;
 
+const exists = (url) => access(url).then(() => true, () => false);
+
 async function withCache(name, ids, lookup) {
   const url = new URL(`${name}.json`, REF);
   let cache = await readJson(url, null);
   if (!cache || Date.now() - Date.parse(cache.since) > 25 * DAY) {
     cache = { since: new Date().toISOString(), entries: {} };
   }
-  const missing = [...new Set(ids)].filter((id) => id && !cache.entries[id]);
+  const missing = [];
+  for (const id of new Set(ids)) {
+    const entry = cache.entries[id];
+    if (id && (!entry || (entry.icon && !(await exists(new URL(entry.icon, MEDIA)))))) missing.push(id);
+  }
   const queue = [...missing];
   await Promise.all(
     Array.from({ length: 8 }, async () => {
