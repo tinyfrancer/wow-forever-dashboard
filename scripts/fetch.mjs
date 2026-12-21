@@ -114,17 +114,8 @@ async function main() {
     await save(new URL(`${name}.json`, RAW), body);
   }
 
-  // Item icons rarely change, so only look up the ones we haven't seen.
-  const iconsUrl = new URL("icons.json", DATA);
-  const icons = await readJson(iconsUrl, {});
-  for (const slot of bodies.equipment?.equipped_items ?? []) {
-    const id = slot.item?.id;
-    if (!id || icons[id]) continue;
-    const { body } = await get(token, `/data/wow/media/item/${id}`, "static");
-    const icon = body?.assets?.find((a) => a.key === "icon")?.value;
-    if (icon) icons[id] = icon;
-  }
-  await save(iconsUrl, icons);
+  await updateReference(token, bodies);
+  await updateHistory(bodies);
 
   await save(new URL("status.json", DATA), {
     character: CHARACTER,
@@ -132,6 +123,142 @@ async function main() {
     fetched_at: new Date().toISOString(),
     endpoints: status,
   });
+}
+
+// ---------- game reference data (quest zones, area names, icons) ----------
+// Looked up once and cached in data/ref, then refreshed every 25 days: Blizzard's
+// terms ask for API data to be refreshed or dropped within 30.
+const REF = new URL("../data/ref/", import.meta.url);
+const MEDIA = new URL("../site/media/", import.meta.url);
+const DAY = 86400000;
+
+async function withCache(name, ids, lookup) {
+  const url = new URL(`${name}.json`, REF);
+  let cache = await readJson(url, null);
+  if (!cache || Date.now() - Date.parse(cache.since) > 25 * DAY) {
+    cache = { since: new Date().toISOString(), entries: {} };
+  }
+  const missing = [...new Set(ids)].filter((id) => id && !cache.entries[id]);
+  const queue = [...missing];
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      while (queue.length) {
+        const id = queue.shift();
+        const entry = await lookup(id);
+        if (entry) cache.entries[id] = entry;
+      }
+    })
+  );
+  console.log(`ref  ${name}: ${missing.length} looked up, ${Object.keys(cache.entries).length} cached`);
+  await save(url, cache);
+  return cache.entries;
+}
+
+async function saveImage(src, file) {
+  const url = new URL(file, MEDIA);
+  try {
+    const res = await fetch(src, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) return null;
+    await writeFile(url, Buffer.from(await res.arrayBuffer()));
+    return file;
+  } catch {
+    return null;
+  }
+}
+
+async function updateReference(token, bodies) {
+  await mkdir(REF, { recursive: true });
+  await mkdir(MEDIA, { recursive: true });
+  const game = (path) => get(token, `/data/wow/${path}`, "static").then((r) => r.body);
+  const iconUrl = (body) => body?.assets?.find((a) => a.key === "icon")?.value;
+
+  const quests = [...(bodies.quests?.in_progress ?? []), ...(bodies["quests-completed"]?.quests ?? [])];
+  await withCache("quests", quests.map((q) => q.id), async (id) => {
+    const q = await game(`quest/${id}`);
+    return (
+      q && {
+        name: q.title,
+        zone: q.area?.name,
+        category: q.category?.name,
+        type: q.type?.name,
+        xp: q.rewards?.experience,
+        money: q.rewards?.money?.value,
+        reputations: q.rewards?.reputations?.map((r) => ({ name: r.reward.name, value: r.value })),
+      }
+    );
+  });
+
+  const achievement = async (id) => {
+    const a = await game(`achievement/${id}`);
+    return (
+      a && {
+        name: a.name,
+        description: a.description,
+        category: a.category?.name,
+        reward: a.reward_description,
+        amount: a.criteria?.amount,
+        criteria: (a.criteria?.child_criteria ?? []).map((c) => ({
+          id: c.id,
+          name: c.description,
+          amount: c.amount,
+          achievement: c.achievement?.id,
+        })),
+      }
+    );
+  };
+  // 62353 and 62355 are "Explore Eastern Kingdoms" and "Explore Kalimdor": they list every zone.
+  const continents = [62353, 62355];
+  const ids = [...continents, ...(bodies.achievements?.achievements ?? []).map((a) => a.id)];
+  const known = await withCache("achievements", ids, achievement);
+  const zones = continents.flatMap((id) => known[id]?.criteria.map((c) => c.achievement) ?? []);
+  await withCache("achievements", [...ids, ...zones], achievement);
+
+  await withCache("items", (bodies.equipment?.equipped_items ?? []).map((e) => e.item?.id), async (id) => {
+    const [item, media] = await Promise.all([game(`item/${id}`), game(`media/item/${id}`)]);
+    const src = iconUrl(media);
+    return item && { level: item.level, icon: src ? await saveImage(src, `item-${id}.jpg`) : null };
+  });
+
+  const talents = (bodies.specializations?.specialization_groups ?? [])
+    .flatMap((g) => g.specializations ?? [])
+    .flatMap((s) => s.talents ?? []);
+  await withCache("spells", talents.map((t) => t.spell_tooltip?.spell?.id), async (id) => {
+    const src = iconUrl(await game(`media/spell/${id}`));
+    return { icon: src ? await saveImage(src, `spell-${id}.jpg`) : null };
+  });
+
+  const render = bodies.media?.assets?.find((a) => a.key === "main-raw")?.value;
+  if (render) await saveImage(render, "character.png");
+}
+
+// ---------- a small log, so the page can show what changed between sessions ----------
+async function updateHistory(bodies) {
+  const url = new URL("history.json", DATA);
+  const log = await readJson(url, []);
+  const p = bodies.profile;
+  const skills = {};
+  for (const group of ["primaries", "secondaries"]) {
+    for (const entry of bodies.professions?.[group] ?? []) {
+      const tier = entry.tiers?.[0] ?? entry;
+      skills[entry.profession.name] = tier.skill_points;
+    }
+  }
+  const snapshot = {
+    login: p.last_login_timestamp,
+    level: p.level,
+    xp: p.experience,
+    quests: bodies["quests-completed"]?.quests?.length,
+    skills,
+    reputations: Object.fromEntries(
+      (bodies.reputations?.reputations ?? []).map((r) => [r.faction.name, r.standing.raw])
+    ),
+  };
+  const last = log.at(-1);
+  const { seen, ...lastData } = last ?? {};
+  if (JSON.stringify(lastData) !== JSON.stringify(snapshot)) {
+    log.push({ seen: Date.now(), ...snapshot });
+  }
+  await save(url, log.filter((s) => Date.now() - s.seen < 30 * DAY));
 }
 
 main().catch((err) => {
