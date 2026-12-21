@@ -1,0 +1,3518 @@
+{
+  "since": "2026-12-21T23:46:06.605Z",
+  "entries": {
+    "627": {
+      "name": "Explore Dun Morogh",
+      "description": "Explore Dun Morogh, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126373,
+          "name": "Misty Pine Refuge",
+          "amount": 1
+        },
+        {
+          "id": 126374,
+          "name": "Iceflow Lake",
+          "amount": 1
+        },
+        {
+          "id": 126375,
+          "name": "Helm's Bed Lake",
+          "amount": 1
+        },
+        {
+          "id": 126376,
+          "name": "Shimmer Ridge",
+          "amount": 1
+        },
+        {
+          "id": 126377,
+          "name": "Anvilmar",
+          "amount": 1
+        },
+        {
+          "id": 126378,
+          "name": "Chill Breeze Valley",
+          "amount": 1
+        },
+        {
+          "id": 126379,
+          "name": "Kharanos",
+          "amount": 1
+        },
+        {
+          "id": 126380,
+          "name": "The Tundrid Hills",
+          "amount": 1
+        },
+        {
+          "id": 126381,
+          "name": "Amberstill Ranch",
+          "amount": 1
+        },
+        {
+          "id": 126382,
+          "name": "Coldridge Pass",
+          "amount": 1
+        },
+        {
+          "id": 126383,
+          "name": "Gol'Bolar Quarry",
+          "amount": 1
+        },
+        {
+          "id": 126384,
+          "name": "North Gate Outpost",
+          "amount": 1
+        },
+        {
+          "id": 126385,
+          "name": "Frostmane Hold",
+          "amount": 1
+        },
+        {
+          "id": 126386,
+          "name": "Brewnall Village",
+          "amount": 1
+        },
+        {
+          "id": 126387,
+          "name": "The Grizzled Den",
+          "amount": 1
+        },
+        {
+          "id": 126388,
+          "name": "Gnomeregan",
+          "amount": 1
+        },
+        {
+          "id": 126389,
+          "name": "Gates of Ironforge",
+          "amount": 1
+        },
+        {
+          "id": 126390,
+          "name": "South Gate Outpost",
+          "amount": 1
+        }
+      ]
+    },
+    "728": {
+      "name": "Explore Durotar",
+      "description": "Explore Durotar, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126895,
+          "name": "Skull Rock",
+          "amount": 1
+        },
+        {
+          "id": 126896,
+          "name": "Valley of Trials",
+          "amount": 1
+        },
+        {
+          "id": 126897,
+          "name": "Thunder Ridge",
+          "amount": 1
+        },
+        {
+          "id": 126898,
+          "name": "Tiragarde Keep",
+          "amount": 1
+        },
+        {
+          "id": 126899,
+          "name": "Echo Isles",
+          "amount": 1
+        },
+        {
+          "id": 126900,
+          "name": "Sen'jin Village",
+          "amount": 1
+        },
+        {
+          "id": 126901,
+          "name": "Kolkar Crag",
+          "amount": 1
+        },
+        {
+          "id": 126902,
+          "name": "Razor Hill",
+          "amount": 1
+        },
+        {
+          "id": 126903,
+          "name": "Drygulch Ravine",
+          "amount": 1
+        },
+        {
+          "id": 126904,
+          "name": "Orgrimmar",
+          "amount": 1
+        },
+        {
+          "id": 126905,
+          "name": "Razormane Grounds",
+          "amount": 1
+        }
+      ]
+    },
+    "736": {
+      "name": "Explore Mulgore",
+      "description": "Explore Mulgore, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 124128,
+          "name": "Palemane Rock",
+          "amount": 1
+        },
+        {
+          "id": 124129,
+          "name": "Winterhoof Water Well",
+          "amount": 1
+        },
+        {
+          "id": 124130,
+          "name": "Thunderhorn Water Well",
+          "amount": 1
+        },
+        {
+          "id": 124131,
+          "name": "The Golden Plains",
+          "amount": 1
+        },
+        {
+          "id": 124132,
+          "name": "Wildmane Water Well",
+          "amount": 1
+        },
+        {
+          "id": 124133,
+          "name": "The Rolling Plains",
+          "amount": 1
+        },
+        {
+          "id": 124134,
+          "name": "Bael'Dun Digsite",
+          "amount": 1
+        },
+        {
+          "id": 124135,
+          "name": "Red Cloud Mesa",
+          "amount": 1
+        },
+        {
+          "id": 124136,
+          "name": "Ravaged Caravan",
+          "amount": 1
+        },
+        {
+          "id": 124137,
+          "name": "Bloodhoof Village",
+          "amount": 1
+        },
+        {
+          "id": 124138,
+          "name": "Thunder Bluff",
+          "amount": 1
+        },
+        {
+          "id": 124139,
+          "name": "Windfury Ridge",
+          "amount": 1
+        },
+        {
+          "id": 124140,
+          "name": "The Venture Co. Mine",
+          "amount": 1
+        },
+        {
+          "id": 124141,
+          "name": "Red Rocks",
+          "amount": 1
+        }
+      ]
+    },
+    "750": {
+      "name": "Explore The Barrens",
+      "description": "Explore The Barrens, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 124143,
+          "name": "Grol'dom Farm",
+          "amount": 1
+        },
+        {
+          "id": 124144,
+          "name": "Boulder Lode Mine",
+          "amount": 1
+        },
+        {
+          "id": 124145,
+          "name": "Field of Giants",
+          "amount": 1
+        },
+        {
+          "id": 124146,
+          "name": "Camp Taurajo",
+          "amount": 1
+        },
+        {
+          "id": 124147,
+          "name": "Far Watch Post",
+          "amount": 1
+        },
+        {
+          "id": 124148,
+          "name": "Bramblescar",
+          "amount": 1
+        },
+        {
+          "id": 124149,
+          "name": "The Dry Hills",
+          "amount": 1
+        },
+        {
+          "id": 124150,
+          "name": "The Forgotten Pools",
+          "amount": 1
+        },
+        {
+          "id": 124151,
+          "name": "Northwatch Hold",
+          "amount": 1
+        },
+        {
+          "id": 124152,
+          "name": "Ratchet",
+          "amount": 1
+        },
+        {
+          "id": 124153,
+          "name": "Blackthorn Ridge",
+          "amount": 1
+        },
+        {
+          "id": 124154,
+          "name": "The Sludge Fen",
+          "amount": 1
+        },
+        {
+          "id": 124155,
+          "name": "The Mor'shan Rampart",
+          "amount": 1
+        },
+        {
+          "id": 124156,
+          "name": "Dreadmist Peak",
+          "amount": 1
+        },
+        {
+          "id": 124157,
+          "name": "The Crossroads",
+          "amount": 1
+        },
+        {
+          "id": 124158,
+          "name": "Lushwater Oasis",
+          "amount": 1
+        },
+        {
+          "id": 124159,
+          "name": "Agama'gor",
+          "amount": 1
+        },
+        {
+          "id": 124160,
+          "name": "Honor's Stand",
+          "amount": 1
+        },
+        {
+          "id": 124161,
+          "name": "The Stagnant Oasis",
+          "amount": 1
+        },
+        {
+          "id": 124162,
+          "name": "The Merchant Coast",
+          "amount": 1
+        },
+        {
+          "id": 124163,
+          "name": "Bael Modan",
+          "amount": 1
+        },
+        {
+          "id": 124164,
+          "name": "Razorfen Kraul",
+          "amount": 1
+        },
+        {
+          "id": 124165,
+          "name": "Razorfen Downs",
+          "amount": 1
+        },
+        {
+          "id": 124166,
+          "name": "Thorn Hill",
+          "amount": 1
+        },
+        {
+          "id": 124167,
+          "name": "Raptor Grounds",
+          "amount": 1
+        }
+      ]
+    },
+    "760": {
+      "name": "Explore Alterac Mountains",
+      "description": "Explore Alterac Mountains, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 121240,
+          "name": "Crushridge Hold",
+          "amount": 1
+        },
+        {
+          "id": 121243,
+          "name": "Corrahn's Dagger",
+          "amount": 1
+        },
+        {
+          "id": 121236,
+          "name": "Misty Shore",
+          "amount": 1
+        },
+        {
+          "id": 121238,
+          "name": "Lordamere Internment Camp",
+          "amount": 1
+        },
+        {
+          "id": 121244,
+          "name": "Dalaran",
+          "amount": 1
+        },
+        {
+          "id": 121245,
+          "name": "Dandred's Fold",
+          "amount": 1
+        },
+        {
+          "id": 121247,
+          "name": "The Headland",
+          "amount": 1
+        },
+        {
+          "id": 121234,
+          "name": "Ruins of Alterac",
+          "amount": 1
+        },
+        {
+          "id": 121241,
+          "name": "Growless Cave",
+          "amount": 1
+        },
+        {
+          "id": 121235,
+          "name": "Chillwind Point",
+          "amount": 1
+        },
+        {
+          "id": 121246,
+          "name": "Gavin's Naze",
+          "amount": 1
+        },
+        {
+          "id": 121242,
+          "name": "Sofera's Naze",
+          "amount": 1
+        },
+        {
+          "id": 121248,
+          "name": "The Uplands",
+          "amount": 1
+        },
+        {
+          "id": 121237,
+          "name": "Gallows' Corner",
+          "amount": 1
+        },
+        {
+          "id": 121239,
+          "name": "Strahnbrad",
+          "amount": 1
+        }
+      ]
+    },
+    "761": {
+      "name": "Explore Arathi Highlands",
+      "description": "Explore Arathi Highlands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127333,
+          "name": "Circle of Inner Binding",
+          "amount": 1
+        },
+        {
+          "id": 127334,
+          "name": "Thandol Span",
+          "amount": 1
+        },
+        {
+          "id": 127335,
+          "name": "Witherbark Village",
+          "amount": 1
+        },
+        {
+          "id": 127336,
+          "name": "Go'Shek Farm",
+          "amount": 1
+        },
+        {
+          "id": 127337,
+          "name": "Dabyrie's Farmstead",
+          "amount": 1
+        },
+        {
+          "id": 127338,
+          "name": "Circle of Outer Binding",
+          "amount": 1
+        },
+        {
+          "id": 127339,
+          "name": "Thoradin's Wall",
+          "amount": 1
+        },
+        {
+          "id": 127340,
+          "name": "Boulderfist Hall",
+          "amount": 1
+        },
+        {
+          "id": 127341,
+          "name": "Boulder'gor",
+          "amount": 1
+        },
+        {
+          "id": 127342,
+          "name": "Hammerfall",
+          "amount": 1
+        },
+        {
+          "id": 127343,
+          "name": "Faldir's Cove",
+          "amount": 1
+        },
+        {
+          "id": 127344,
+          "name": "Refuge Pointe",
+          "amount": 1
+        },
+        {
+          "id": 127345,
+          "name": "Circle of West Binding",
+          "amount": 1
+        },
+        {
+          "id": 127346,
+          "name": "Northfold Manor",
+          "amount": 1
+        },
+        {
+          "id": 127347,
+          "name": "Stromgarde Keep",
+          "amount": 1
+        },
+        {
+          "id": 127348,
+          "name": "Circle of East Binding",
+          "amount": 1
+        }
+      ]
+    },
+    "765": {
+      "name": "Explore Badlands",
+      "description": "Explore Badlands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127636,
+          "name": "Lethlor Ravine",
+          "amount": 1
+        },
+        {
+          "id": 127637,
+          "name": "Angor Fortress",
+          "amount": 1
+        },
+        {
+          "id": 127638,
+          "name": "Camp Cagg",
+          "amount": 1
+        },
+        {
+          "id": 127639,
+          "name": "Dustwind Gulch",
+          "amount": 1
+        },
+        {
+          "id": 127640,
+          "name": "Agmond's End",
+          "amount": 1
+        },
+        {
+          "id": 127641,
+          "name": "Apocryphan's Rest",
+          "amount": 1
+        },
+        {
+          "id": 127642,
+          "name": "The Dustbowl",
+          "amount": 1
+        },
+        {
+          "id": 127643,
+          "name": "Valley of Fangs",
+          "amount": 1
+        },
+        {
+          "id": 127644,
+          "name": "The Maker's Terrace",
+          "amount": 1
+        },
+        {
+          "id": 127645,
+          "name": "Camp Kosh",
+          "amount": 1
+        },
+        {
+          "id": 127646,
+          "name": "Hammertoe's Digsite",
+          "amount": 1
+        },
+        {
+          "id": 127647,
+          "name": "Mirage Flats",
+          "amount": 1
+        },
+        {
+          "id": 127648,
+          "name": "Kargath",
+          "amount": 1
+        },
+        {
+          "id": 127649,
+          "name": "Camp Boff",
+          "amount": 1
+        }
+      ]
+    },
+    "766": {
+      "name": "Explore Blasted Lands",
+      "description": "Explore Blasted Lands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 125313,
+          "name": "Rise of the Defiler",
+          "amount": 1
+        },
+        {
+          "id": 125314,
+          "name": "Altar of Storms",
+          "amount": 1
+        },
+        {
+          "id": 125315,
+          "name": "Nethergarde Keep",
+          "amount": 1
+        },
+        {
+          "id": 125316,
+          "name": "Dreadmaul Hold",
+          "amount": 1
+        },
+        {
+          "id": 125317,
+          "name": "Serpent's Coil",
+          "amount": 1
+        },
+        {
+          "id": 125318,
+          "name": "The Dark Portal",
+          "amount": 1
+        },
+        {
+          "id": 125319,
+          "name": "Dreadmaul Post",
+          "amount": 1
+        },
+        {
+          "id": 125320,
+          "name": "Garrison Armory",
+          "amount": 1
+        },
+        {
+          "id": 125321,
+          "name": "The Tainted Scar",
+          "amount": 1
+        }
+      ]
+    },
+    "768": {
+      "name": "Explore Tirisfal Glades",
+      "description": "Explore Tirisfal Glades, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 125989,
+          "name": "Deathknell",
+          "amount": 1
+        },
+        {
+          "id": 125990,
+          "name": "Agamand Mills",
+          "amount": 1
+        },
+        {
+          "id": 125991,
+          "name": "Brill",
+          "amount": 1
+        },
+        {
+          "id": 125992,
+          "name": "Garren's Haunt",
+          "amount": 1
+        },
+        {
+          "id": 125993,
+          "name": "Balnir Farmstead",
+          "amount": 1
+        },
+        {
+          "id": 125994,
+          "name": "Crusader Outpost",
+          "amount": 1
+        },
+        {
+          "id": 125995,
+          "name": "Whispering Gardens",
+          "amount": 1
+        },
+        {
+          "id": 125996,
+          "name": "Nightmare Vale",
+          "amount": 1
+        },
+        {
+          "id": 125997,
+          "name": "The Bulwark",
+          "amount": 1
+        },
+        {
+          "id": 125998,
+          "name": "Cold Hearth Manor",
+          "amount": 1
+        },
+        {
+          "id": 125999,
+          "name": "Solliden Farmstead",
+          "amount": 1
+        },
+        {
+          "id": 126000,
+          "name": "Brightwater Lake",
+          "amount": 1
+        },
+        {
+          "id": 126001,
+          "name": "Scarlet Watch Post",
+          "amount": 1
+        },
+        {
+          "id": 126002,
+          "name": "Venomweb Vale",
+          "amount": 1
+        },
+        {
+          "id": 126003,
+          "name": "Stillwater Pond",
+          "amount": 1
+        },
+        {
+          "id": 126004,
+          "name": "Undercity",
+          "amount": 1
+        }
+      ]
+    },
+    "769": {
+      "name": "Explore Silverpine Forest",
+      "description": "Explore Silverpine Forest, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126299,
+          "name": "North Tide's Hollow",
+          "amount": 1
+        },
+        {
+          "id": 126300,
+          "name": "The Dead Field",
+          "amount": 1
+        },
+        {
+          "id": 126301,
+          "name": "Deep Elem Mine",
+          "amount": 1
+        },
+        {
+          "id": 126302,
+          "name": "The Greymane Wall",
+          "amount": 1
+        },
+        {
+          "id": 126303,
+          "name": "Malden's Orchard",
+          "amount": 1
+        },
+        {
+          "id": 126304,
+          "name": "The Shining Strand",
+          "amount": 1
+        },
+        {
+          "id": 126305,
+          "name": "The Decrepit Ferry",
+          "amount": 1
+        },
+        {
+          "id": 126306,
+          "name": "The Sepulcher",
+          "amount": 1
+        },
+        {
+          "id": 126307,
+          "name": "Olsen's Farthing",
+          "amount": 1
+        },
+        {
+          "id": 126308,
+          "name": "Ambermill",
+          "amount": 1
+        },
+        {
+          "id": 126309,
+          "name": "Pyrewood Village",
+          "amount": 1
+        },
+        {
+          "id": 126310,
+          "name": "The Skittering Dark",
+          "amount": 1
+        },
+        {
+          "id": 126311,
+          "name": "Fenris Isle",
+          "amount": 1
+        },
+        {
+          "id": 126312,
+          "name": "Shadowfang Keep",
+          "amount": 1
+        },
+        {
+          "id": 126313,
+          "name": "Beren's Peril",
+          "amount": 1
+        }
+      ]
+    },
+    "770": {
+      "name": "Explore Western Plaguelands",
+      "description": "Explore Western Plaguelands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127597,
+          "name": "Sorrow Hill",
+          "amount": 1
+        },
+        {
+          "id": 127598,
+          "name": "Thondroril River",
+          "amount": 1
+        },
+        {
+          "id": 127599,
+          "name": "Northridge Lumber Camp",
+          "amount": 1
+        },
+        {
+          "id": 127600,
+          "name": "Dalson's Tears",
+          "amount": 1
+        },
+        {
+          "id": 127601,
+          "name": "Gahrron's Withering",
+          "amount": 1
+        },
+        {
+          "id": 127602,
+          "name": "Ruins of Andorhal",
+          "amount": 1
+        },
+        {
+          "id": 127603,
+          "name": "Darrowmere Lake",
+          "amount": 1
+        },
+        {
+          "id": 127604,
+          "name": "Caer Darrow",
+          "amount": 1
+        },
+        {
+          "id": 127605,
+          "name": "The Writhing Haunt",
+          "amount": 1
+        },
+        {
+          "id": 127606,
+          "name": "Felstone Field",
+          "amount": 1
+        },
+        {
+          "id": 127607,
+          "name": "The Weeping Cave",
+          "amount": 1
+        },
+        {
+          "id": 127608,
+          "name": "Hearthglen",
+          "amount": 1
+        },
+        {
+          "id": 127609,
+          "name": "The Bulwark",
+          "amount": 1
+        }
+      ]
+    },
+    "771": {
+      "name": "Explore Eastern Plaguelands",
+      "description": "Explore Eastern Plaguelands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 124279,
+          "name": "Plaguewood",
+          "amount": 1
+        },
+        {
+          "id": 124280,
+          "name": "Lake Mereldar",
+          "amount": 1
+        },
+        {
+          "id": 124278,
+          "name": "Corin's Crossing",
+          "amount": 1
+        },
+        {
+          "id": 124285,
+          "name": "Darrowshire",
+          "amount": 1
+        },
+        {
+          "id": 124293,
+          "name": "Stratholme",
+          "amount": 1
+        },
+        {
+          "id": 124273,
+          "name": "Tyr's Hand",
+          "amount": 1
+        },
+        {
+          "id": 124274,
+          "name": "Pestilent Scar",
+          "amount": 1
+        },
+        {
+          "id": 124282,
+          "name": "Eastwall Tower",
+          "amount": 1
+        },
+        {
+          "id": 124283,
+          "name": "Northdale",
+          "amount": 1
+        },
+        {
+          "id": 124290,
+          "name": "Blackwood Lake",
+          "amount": 1
+        },
+        {
+          "id": 124287,
+          "name": "Zul'Mashar",
+          "amount": 1
+        },
+        {
+          "id": 124291,
+          "name": "Quel'Lithien Lodge",
+          "amount": 1
+        },
+        {
+          "id": 124271,
+          "name": "Thondroril River",
+          "amount": 1
+        },
+        {
+          "id": 124275,
+          "name": "The Undercroft",
+          "amount": 1
+        },
+        {
+          "id": 124284,
+          "name": "Northpass Tower",
+          "amount": 1
+        },
+        {
+          "id": 124292,
+          "name": "Light's Hope Chapel",
+          "amount": 1
+        },
+        {
+          "id": 124288,
+          "name": "Terrordale",
+          "amount": 1
+        },
+        {
+          "id": 124272,
+          "name": "The Marris Stead",
+          "amount": 1
+        },
+        {
+          "id": 124276,
+          "name": "Crown Guard Tower",
+          "amount": 1
+        },
+        {
+          "id": 124277,
+          "name": "The Fungal Vale",
+          "amount": 1
+        },
+        {
+          "id": 124281,
+          "name": "The Noxious Glade",
+          "amount": 1
+        },
+        {
+          "id": 124286,
+          "name": "The Infectis Scar",
+          "amount": 1
+        }
+      ]
+    },
+    "772": {
+      "name": "Explore Hillsbrad Foothills",
+      "description": "Explore Hillsbrad Foothills, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 121990,
+          "name": "Southshore",
+          "amount": 1
+        },
+        {
+          "id": 121991,
+          "name": "Dun Garok",
+          "amount": 1
+        },
+        {
+          "id": 121992,
+          "name": "Hillsbrad Fields",
+          "amount": 1
+        },
+        {
+          "id": 121993,
+          "name": "Purgation Isle",
+          "amount": 1
+        },
+        {
+          "id": 121994,
+          "name": "Azurelode Mine",
+          "amount": 1
+        },
+        {
+          "id": 121995,
+          "name": "Darrow Hill",
+          "amount": 1
+        },
+        {
+          "id": 121996,
+          "name": "Tarren Mill",
+          "amount": 1
+        },
+        {
+          "id": 121997,
+          "name": "Durnholde Keep",
+          "amount": 1
+        },
+        {
+          "id": 121998,
+          "name": "Nethander Stead",
+          "amount": 1
+        },
+        {
+          "id": 121999,
+          "name": "Eastern Strand",
+          "amount": 1
+        },
+        {
+          "id": 122000,
+          "name": "Western Strand",
+          "amount": 1
+        },
+        {
+          "id": 122001,
+          "name": "Southpoint Tower",
+          "amount": 1
+        }
+      ]
+    },
+    "773": {
+      "name": "Explore The Hinterlands",
+      "description": "Explore The Hinterlands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126315,
+          "name": "Skulk Rock",
+          "amount": 1
+        },
+        {
+          "id": 126316,
+          "name": "The Overlook Cliffs",
+          "amount": 1
+        },
+        {
+          "id": 126317,
+          "name": "Agol'watha",
+          "amount": 1
+        },
+        {
+          "id": 126318,
+          "name": "Shadra'Alor",
+          "amount": 1
+        },
+        {
+          "id": 126319,
+          "name": "Quel'Danil Lodge",
+          "amount": 1
+        },
+        {
+          "id": 126320,
+          "name": "Seradane",
+          "amount": 1
+        },
+        {
+          "id": 126321,
+          "name": "Plaguemist Ravine",
+          "amount": 1
+        },
+        {
+          "id": 126322,
+          "name": "Shaol'watha",
+          "amount": 1
+        },
+        {
+          "id": 126323,
+          "name": "Aerie Peak",
+          "amount": 1
+        },
+        {
+          "id": 126324,
+          "name": "Hiri'watha",
+          "amount": 1
+        },
+        {
+          "id": 126325,
+          "name": "The Creeping Ruin",
+          "amount": 1
+        },
+        {
+          "id": 126326,
+          "name": "The Altar of Zul",
+          "amount": 1
+        },
+        {
+          "id": 126327,
+          "name": "Jintha'Alor",
+          "amount": 1
+        },
+        {
+          "id": 126328,
+          "name": "Valorwind Lake",
+          "amount": 1
+        }
+      ]
+    },
+    "774": {
+      "name": "Explore Searing Gorge",
+      "description": "Explore Searing Gorge, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 125548,
+          "name": "Firewatch Ridge",
+          "amount": 1
+        },
+        {
+          "id": 125549,
+          "name": "Dustfire Valley",
+          "amount": 1
+        },
+        {
+          "id": 125550,
+          "name": "Grimesilt Dig Site",
+          "amount": 1
+        },
+        {
+          "id": 125551,
+          "name": "Tanner Camp",
+          "amount": 1
+        },
+        {
+          "id": 125552,
+          "name": "The Cauldron",
+          "amount": 1
+        },
+        {
+          "id": 125553,
+          "name": "Blackchar Cave",
+          "amount": 1
+        },
+        {
+          "id": 125554,
+          "name": "The Sea of Cinders",
+          "amount": 1
+        }
+      ]
+    },
+    "775": {
+      "name": "Explore Burning Steppes",
+      "description": "Explore Burning Steppes, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127542,
+          "name": "Draco'dar",
+          "amount": 1
+        },
+        {
+          "id": 127543,
+          "name": "Blackrock Pass",
+          "amount": 1
+        },
+        {
+          "id": 127544,
+          "name": "The Pillar of Ash",
+          "amount": 1
+        },
+        {
+          "id": 127545,
+          "name": "Altar of Storms",
+          "amount": 1
+        },
+        {
+          "id": 127546,
+          "name": "Blackrock Mountain",
+          "amount": 1
+        },
+        {
+          "id": 127547,
+          "name": "Terror Wing Path",
+          "amount": 1
+        },
+        {
+          "id": 127548,
+          "name": "Ruins of Thaurissan",
+          "amount": 1
+        },
+        {
+          "id": 127549,
+          "name": "Dreadmaul Rock",
+          "amount": 1
+        },
+        {
+          "id": 127550,
+          "name": "Morgan's Vigil",
+          "amount": 1
+        },
+        {
+          "id": 127551,
+          "name": "Blackrock Stronghold",
+          "amount": 1
+        }
+      ]
+    },
+    "776": {
+      "name": "Explore Elwynn Forest",
+      "description": "Explore Elwynn Forest, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 123352,
+          "name": "Ridgepoint Tower",
+          "amount": 1
+        },
+        {
+          "id": 123353,
+          "name": "Eastvale Logging Camp",
+          "amount": 1
+        },
+        {
+          "id": 123354,
+          "name": "Jerod's Landing",
+          "amount": 1
+        },
+        {
+          "id": 123355,
+          "name": "Northshire Valley",
+          "amount": 1
+        },
+        {
+          "id": 123356,
+          "name": "Stormwind City",
+          "amount": 1
+        },
+        {
+          "id": 123357,
+          "name": "Forest's Edge",
+          "amount": 1
+        },
+        {
+          "id": 123358,
+          "name": "Tower of Azora",
+          "amount": 1
+        },
+        {
+          "id": 123359,
+          "name": "Brackwell Pumpkin Patch",
+          "amount": 1
+        },
+        {
+          "id": 123360,
+          "name": "Crystal Lake",
+          "amount": 1
+        },
+        {
+          "id": 123361,
+          "name": "Stone Cairn Lake",
+          "amount": 1
+        },
+        {
+          "id": 123362,
+          "name": "Goldshire",
+          "amount": 1
+        },
+        {
+          "id": 123363,
+          "name": "Fargodeep Mine",
+          "amount": 1
+        }
+      ]
+    },
+    "777": {
+      "name": "Explore Deadwind Pass",
+      "description": "Explore Deadwind Pass, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127902,
+          "name": "Deadman's Crossing",
+          "amount": 1
+        },
+        {
+          "id": 127903,
+          "name": "The Vice",
+          "amount": 1
+        },
+        {
+          "id": 127904,
+          "name": "Karazhan",
+          "amount": 1
+        }
+      ]
+    },
+    "778": {
+      "name": "Explore Duskwood",
+      "description": "Explore Duskwood, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 123365,
+          "name": "Twilight Grove",
+          "amount": 1
+        },
+        {
+          "id": 123366,
+          "name": "Manor Mistmantle",
+          "amount": 1
+        },
+        {
+          "id": 123367,
+          "name": "Darkshire",
+          "amount": 1
+        },
+        {
+          "id": 123368,
+          "name": "The Hushed Bank",
+          "amount": 1
+        },
+        {
+          "id": 123369,
+          "name": "Vul'Gol Ogre Mound",
+          "amount": 1
+        },
+        {
+          "id": 123370,
+          "name": "The Yorgen Farmstead",
+          "amount": 1
+        },
+        {
+          "id": 123371,
+          "name": "Brightwood Grove",
+          "amount": 1
+        },
+        {
+          "id": 123372,
+          "name": "Tranquil Gardens Cemetery",
+          "amount": 1
+        },
+        {
+          "id": 123373,
+          "name": "The Darkened Bank",
+          "amount": 1
+        },
+        {
+          "id": 123374,
+          "name": "Addle's Stead",
+          "amount": 1
+        },
+        {
+          "id": 123375,
+          "name": "Raven Hill",
+          "amount": 1
+        },
+        {
+          "id": 123376,
+          "name": "Raven Hill Cemetery",
+          "amount": 1
+        },
+        {
+          "id": 123377,
+          "name": "The Rotting Orchard",
+          "amount": 1
+        }
+      ]
+    },
+    "779": {
+      "name": "Explore Loch Modan",
+      "description": "Explore Loch Modan, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 123103,
+          "name": "Ironband's Excavation Site",
+          "amount": 1
+        },
+        {
+          "id": 123104,
+          "name": "Grizzlepaw Ridge",
+          "amount": 1
+        },
+        {
+          "id": 123105,
+          "name": "North Gate Pass",
+          "amount": 1
+        },
+        {
+          "id": 123106,
+          "name": "Stonewrought Dam",
+          "amount": 1
+        },
+        {
+          "id": 123107,
+          "name": "The Farstrider Lodge",
+          "amount": 1
+        },
+        {
+          "id": 123108,
+          "name": "Mo'grosh Stronghold",
+          "amount": 1
+        },
+        {
+          "id": 123109,
+          "name": "The Loch",
+          "amount": 1
+        },
+        {
+          "id": 123110,
+          "name": "Thelsamar",
+          "amount": 1
+        },
+        {
+          "id": 123111,
+          "name": "Stonesplinter Valley",
+          "amount": 1
+        },
+        {
+          "id": 123112,
+          "name": "Valley of Kings",
+          "amount": 1
+        },
+        {
+          "id": 123113,
+          "name": "Silver Stream Mine",
+          "amount": 1
+        }
+      ]
+    },
+    "780": {
+      "name": "Explore Redridge Mountains",
+      "description": "Explore Redridge Mountains, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 124739,
+          "name": "Lake Everstill",
+          "amount": 1
+        },
+        {
+          "id": 124740,
+          "name": "Galardell Valley",
+          "amount": 1
+        },
+        {
+          "id": 124741,
+          "name": "Stonewatch Falls",
+          "amount": 1
+        },
+        {
+          "id": 124742,
+          "name": "Stonewatch",
+          "amount": 1
+        },
+        {
+          "id": 124743,
+          "name": "Lakeshire",
+          "amount": 1
+        },
+        {
+          "id": 124744,
+          "name": "Three Corners",
+          "amount": 1
+        },
+        {
+          "id": 124745,
+          "name": "Render's Camp",
+          "amount": 1
+        },
+        {
+          "id": 124746,
+          "name": "Alther's Mill",
+          "amount": 1
+        },
+        {
+          "id": 124747,
+          "name": "Lakeridge Highway",
+          "amount": 1
+        },
+        {
+          "id": 124748,
+          "name": "Redridge Canyons",
+          "amount": 1
+        },
+        {
+          "id": 124749,
+          "name": "Render's Valley",
+          "amount": 1
+        }
+      ]
+    },
+    "781": {
+      "name": "Explore Stranglethorn Vale",
+      "description": "Explore Stranglethorn Vale, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 123711,
+          "name": "Lake Nazferiti",
+          "amount": 1
+        },
+        {
+          "id": 123712,
+          "name": "Booty Bay",
+          "amount": 1
+        },
+        {
+          "id": 123713,
+          "name": "Bloodsail Compound",
+          "amount": 1
+        },
+        {
+          "id": 123714,
+          "name": "Ruins of Zul'Mamwe",
+          "amount": 1
+        },
+        {
+          "id": 123715,
+          "name": "Kal'ai Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123716,
+          "name": "Jaguero Isle",
+          "amount": 1
+        },
+        {
+          "id": 123717,
+          "name": "Ruins of Aboraz",
+          "amount": 1
+        },
+        {
+          "id": 123718,
+          "name": "Balia'mah Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123719,
+          "name": "Mizjah Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123720,
+          "name": "Venture Co. Base Camp",
+          "amount": 1
+        },
+        {
+          "id": 123721,
+          "name": "Bal'lal Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123722,
+          "name": "The Vile Reef",
+          "amount": 1
+        },
+        {
+          "id": 123723,
+          "name": "Zul'Gurub",
+          "amount": 1
+        },
+        {
+          "id": 123724,
+          "name": "Zuuldaia Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123725,
+          "name": "Kurzen's Compound",
+          "amount": 1
+        },
+        {
+          "id": 123726,
+          "name": "Crystalvein Mine",
+          "amount": 1
+        },
+        {
+          "id": 123727,
+          "name": "Nesingwary's Expedition",
+          "amount": 1
+        },
+        {
+          "id": 123728,
+          "name": "Rebel Camp",
+          "amount": 1
+        },
+        {
+          "id": 123729,
+          "name": "Gurubashi Arena",
+          "amount": 1
+        },
+        {
+          "id": 123730,
+          "name": "Ruins of Zul'Kunda",
+          "amount": 1
+        },
+        {
+          "id": 123731,
+          "name": "Grom'gol Base Camp",
+          "amount": 1
+        },
+        {
+          "id": 123732,
+          "name": "Ziata'jai Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123733,
+          "name": "Wild Shore",
+          "amount": 1
+        },
+        {
+          "id": 123734,
+          "name": "Nek'mani Wellspring",
+          "amount": 1
+        },
+        {
+          "id": 123735,
+          "name": "Mistvale Valley",
+          "amount": 1
+        },
+        {
+          "id": 123736,
+          "name": "Ruins of Jubuwal",
+          "amount": 1
+        },
+        {
+          "id": 123737,
+          "name": "Mosh'Ogg Ogre Mound",
+          "amount": 1
+        }
+      ]
+    },
+    "782": {
+      "name": "Explore Swamp of Sorrows",
+      "description": "Explore Swamp of Sorrows, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 123739,
+          "name": "Stagalbog",
+          "amount": 1
+        },
+        {
+          "id": 123740,
+          "name": "The Shifting Mire",
+          "amount": 1
+        },
+        {
+          "id": 123741,
+          "name": "Misty Valley",
+          "amount": 1
+        },
+        {
+          "id": 123742,
+          "name": "The Harborage",
+          "amount": 1
+        },
+        {
+          "id": 123743,
+          "name": "Splinterspear Junction",
+          "amount": 1
+        },
+        {
+          "id": 123744,
+          "name": "Pool of Tears",
+          "amount": 1
+        },
+        {
+          "id": 123745,
+          "name": "Fallow Sanctuary",
+          "amount": 1
+        },
+        {
+          "id": 123746,
+          "name": "Itharius's Cave",
+          "amount": 1
+        },
+        {
+          "id": 123747,
+          "name": "Stonard",
+          "amount": 1
+        },
+        {
+          "id": 123748,
+          "name": "Sorrowmurk",
+          "amount": 1
+        },
+        {
+          "id": 123749,
+          "name": "Misty Reed Strand",
+          "amount": 1
+        }
+      ]
+    },
+    "802": {
+      "name": "Explore Westfall",
+      "description": "Explore Westfall, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126396,
+          "name": "Moonbrook",
+          "amount": 1
+        },
+        {
+          "id": 126397,
+          "name": "The Molsen Farm",
+          "amount": 1
+        },
+        {
+          "id": 126398,
+          "name": "Gold Coast Quarry",
+          "amount": 1
+        },
+        {
+          "id": 126399,
+          "name": "Sentinel Hill",
+          "amount": 1
+        },
+        {
+          "id": 126400,
+          "name": "The Jansen Stead",
+          "amount": 1
+        },
+        {
+          "id": 126401,
+          "name": "Jangolode Mine",
+          "amount": 1
+        },
+        {
+          "id": 126402,
+          "name": "Westfall Lighthouse",
+          "amount": 1
+        },
+        {
+          "id": 126403,
+          "name": "The Dust Plains",
+          "amount": 1
+        },
+        {
+          "id": 126404,
+          "name": "Alexston Farmstead",
+          "amount": 1
+        },
+        {
+          "id": 126405,
+          "name": "Saldean's Farm",
+          "amount": 1
+        },
+        {
+          "id": 126406,
+          "name": "The Dead Acre",
+          "amount": 1
+        },
+        {
+          "id": 126407,
+          "name": "The Dagger Hills",
+          "amount": 1
+        },
+        {
+          "id": 126408,
+          "name": "Demont's Place",
+          "amount": 1
+        },
+        {
+          "id": 126409,
+          "name": "Furlbrow's Pumpkin Farm",
+          "amount": 1
+        }
+      ]
+    },
+    "841": {
+      "name": "Explore Wetlands",
+      "description": "Explore Wetlands, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126141,
+          "name": "Saltspray Glen",
+          "amount": 1
+        },
+        {
+          "id": 126142,
+          "name": "Ironbeard's Tomb",
+          "amount": 1
+        },
+        {
+          "id": 126143,
+          "name": "Raptor Ridge",
+          "amount": 1
+        },
+        {
+          "id": 126144,
+          "name": "Whelgar's Excavation Site",
+          "amount": 1
+        },
+        {
+          "id": 126145,
+          "name": "Black Channel Marsh",
+          "amount": 1
+        },
+        {
+          "id": 126146,
+          "name": "Sundown Marsh",
+          "amount": 1
+        },
+        {
+          "id": 126147,
+          "name": "Dun Modr",
+          "amount": 1
+        },
+        {
+          "id": 126148,
+          "name": "Dun Algaz",
+          "amount": 1
+        },
+        {
+          "id": 126149,
+          "name": "The Green Belt",
+          "amount": 1
+        },
+        {
+          "id": 126150,
+          "name": "Mosshide Fen",
+          "amount": 1
+        },
+        {
+          "id": 126151,
+          "name": "Bluegill Marsh",
+          "amount": 1
+        },
+        {
+          "id": 126152,
+          "name": "Angerfang Encampment",
+          "amount": 1
+        },
+        {
+          "id": 126153,
+          "name": "Grim Batol",
+          "amount": 1
+        },
+        {
+          "id": 126154,
+          "name": "Menethil Harbor",
+          "amount": 1
+        },
+        {
+          "id": 126155,
+          "name": "Direforge Hill",
+          "amount": 1
+        }
+      ]
+    },
+    "842": {
+      "name": "Explore Teldrassil",
+      "description": "Explore Teldrassil, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 124237,
+          "name": "Rut'theran Village",
+          "amount": 1
+        },
+        {
+          "id": 124238,
+          "name": "Pools of Arlithrien",
+          "amount": 1
+        },
+        {
+          "id": 124239,
+          "name": "Lake Al'Ameth",
+          "amount": 1
+        },
+        {
+          "id": 124240,
+          "name": "Shadowglen",
+          "amount": 1
+        },
+        {
+          "id": 124241,
+          "name": "Ban'ethil Hollow",
+          "amount": 1
+        },
+        {
+          "id": 124242,
+          "name": "Dolanaar",
+          "amount": 1
+        },
+        {
+          "id": 124243,
+          "name": "Starbreeze Village",
+          "amount": 1
+        },
+        {
+          "id": 124244,
+          "name": "The Oracle Glade",
+          "amount": 1
+        },
+        {
+          "id": 124245,
+          "name": "Wellspring Lake",
+          "amount": 1
+        },
+        {
+          "id": 124246,
+          "name": "Darnassus",
+          "amount": 1
+        },
+        {
+          "id": 124247,
+          "name": "Gnarlpine Hold",
+          "amount": 1
+        }
+      ]
+    },
+    "844": {
+      "name": "Explore Darkshore",
+      "description": "Explore Darkshore, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127707,
+          "name": "Bashal'Aran",
+          "amount": 1
+        },
+        {
+          "id": 127708,
+          "name": "Ruins of Mathystra",
+          "amount": 1
+        },
+        {
+          "id": 127709,
+          "name": "Remtravel's Excavation",
+          "amount": 1
+        },
+        {
+          "id": 127710,
+          "name": "Auberdine",
+          "amount": 1
+        },
+        {
+          "id": 127711,
+          "name": "Tower of Althalaxx",
+          "amount": 1
+        },
+        {
+          "id": 127712,
+          "name": "Ameth'Aran",
+          "amount": 1
+        },
+        {
+          "id": 127713,
+          "name": "The Master's Glaive",
+          "amount": 1
+        },
+        {
+          "id": 127714,
+          "name": "Cliffspring River",
+          "amount": 1
+        },
+        {
+          "id": 127715,
+          "name": "Grove of the Ancients",
+          "amount": 1
+        }
+      ]
+    },
+    "845": {
+      "name": "Explore Ashenvale",
+      "description": "Explore Ashenvale, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126973,
+          "name": "Thistlefur Village",
+          "amount": 1
+        },
+        {
+          "id": 126974,
+          "name": "Astranaar",
+          "amount": 1
+        },
+        {
+          "id": 126975,
+          "name": "The Shrine of Aessina",
+          "amount": 1
+        },
+        {
+          "id": 126976,
+          "name": "The Ruins of Stardust",
+          "amount": 1
+        },
+        {
+          "id": 126977,
+          "name": "Mystral Lake",
+          "amount": 1
+        },
+        {
+          "id": 126978,
+          "name": "Satyrnaar",
+          "amount": 1
+        },
+        {
+          "id": 126979,
+          "name": "Bough Shadow",
+          "amount": 1
+        },
+        {
+          "id": 126980,
+          "name": "Warsong Lumber Camp",
+          "amount": 1
+        },
+        {
+          "id": 126981,
+          "name": "Fire Scar Shrine",
+          "amount": 1
+        },
+        {
+          "id": 126982,
+          "name": "Iris Lake",
+          "amount": 1
+        },
+        {
+          "id": 126983,
+          "name": "Splintertree Post",
+          "amount": 1
+        },
+        {
+          "id": 126984,
+          "name": "The Howling Vale",
+          "amount": 1
+        },
+        {
+          "id": 126985,
+          "name": "Lake Falathim",
+          "amount": 1
+        },
+        {
+          "id": 126986,
+          "name": "Fallen Sky Lake",
+          "amount": 1
+        },
+        {
+          "id": 126987,
+          "name": "Maestra's Post",
+          "amount": 1
+        },
+        {
+          "id": 126988,
+          "name": "Raynewood Retreat",
+          "amount": 1
+        },
+        {
+          "id": 126989,
+          "name": "Felfire Hill",
+          "amount": 1
+        },
+        {
+          "id": 126990,
+          "name": "The Zoram Strand",
+          "amount": 1
+        }
+      ]
+    },
+    "846": {
+      "name": "Explore Thousand Needles",
+      "description": "Explore Thousand Needles, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 126992,
+          "name": "Darkcloud Pinnacle",
+          "amount": 1
+        },
+        {
+          "id": 126993,
+          "name": "The Screeching Canyon",
+          "amount": 1
+        },
+        {
+          "id": 126994,
+          "name": "Splithoof Crag",
+          "amount": 1
+        },
+        {
+          "id": 126995,
+          "name": "Highperch",
+          "amount": 1
+        },
+        {
+          "id": 126996,
+          "name": "The Great Lift",
+          "amount": 1
+        },
+        {
+          "id": 126997,
+          "name": "Windbreak Canyon",
+          "amount": 1
+        },
+        {
+          "id": 126998,
+          "name": "The Shimmering Flats",
+          "amount": 1
+        },
+        {
+          "id": 126999,
+          "name": "Camp E'thok",
+          "amount": 1
+        },
+        {
+          "id": 127000,
+          "name": "Freewind Post",
+          "amount": 1
+        }
+      ]
+    },
+    "847": {
+      "name": "Explore Stonetalon Mountains",
+      "description": "Explore Stonetalon Mountains, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127489,
+          "name": "Grimtotem Post",
+          "amount": 1
+        },
+        {
+          "id": 127490,
+          "name": "Boulderslide Ravine",
+          "amount": 1
+        },
+        {
+          "id": 127491,
+          "name": "Mirkfallon Lake",
+          "amount": 1
+        },
+        {
+          "id": 127492,
+          "name": "The Charred Vale",
+          "amount": 1
+        },
+        {
+          "id": 127493,
+          "name": "Camp Aparaje",
+          "amount": 1
+        },
+        {
+          "id": 127494,
+          "name": "Sishir Canyon",
+          "amount": 1
+        },
+        {
+          "id": 127495,
+          "name": "Windshear Crag",
+          "amount": 1
+        },
+        {
+          "id": 127496,
+          "name": "Sun Rock Retreat",
+          "amount": 1
+        },
+        {
+          "id": 127497,
+          "name": "Webwinder Path",
+          "amount": 1
+        },
+        {
+          "id": 127498,
+          "name": "Malaka'jin",
+          "amount": 1
+        },
+        {
+          "id": 127499,
+          "name": "Stonetalon Peak",
+          "amount": 1
+        }
+      ]
+    },
+    "848": {
+      "name": "Explore Desolace",
+      "description": "Explore Desolace, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127002,
+          "name": "Nijel's Point",
+          "amount": 1
+        },
+        {
+          "id": 127003,
+          "name": "Sargeron",
+          "amount": 1
+        },
+        {
+          "id": 127004,
+          "name": "Thunder Axe Fortress",
+          "amount": 1
+        },
+        {
+          "id": 127005,
+          "name": "Kormek's Hut",
+          "amount": 1
+        },
+        {
+          "id": 127006,
+          "name": "Kolkar Village",
+          "amount": 1
+        },
+        {
+          "id": 127007,
+          "name": "Valley of Spears",
+          "amount": 1
+        },
+        {
+          "id": 127008,
+          "name": "Mannoroc Coven",
+          "amount": 1
+        },
+        {
+          "id": 127009,
+          "name": "Ethel Rethor",
+          "amount": 1
+        },
+        {
+          "id": 127010,
+          "name": "Kodo Graveyard",
+          "amount": 1
+        },
+        {
+          "id": 127011,
+          "name": "Shadowbreak Ravine",
+          "amount": 1
+        },
+        {
+          "id": 127012,
+          "name": "Ranazjar Isle",
+          "amount": 1
+        },
+        {
+          "id": 127013,
+          "name": "Tethris Aran",
+          "amount": 1
+        },
+        {
+          "id": 127014,
+          "name": "Shadowprey Village",
+          "amount": 1
+        },
+        {
+          "id": 127015,
+          "name": "Gelkis Village",
+          "amount": 1
+        },
+        {
+          "id": 127016,
+          "name": "Magram Village",
+          "amount": 1
+        }
+      ]
+    },
+    "849": {
+      "name": "Explore Feralas",
+      "description": "Explore Feralas, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127553,
+          "name": "Grimtotem Compound",
+          "amount": 1
+        },
+        {
+          "id": 127554,
+          "name": "Dire Maul",
+          "amount": 1
+        },
+        {
+          "id": 127555,
+          "name": "The Writhing Deep",
+          "amount": 1
+        },
+        {
+          "id": 127556,
+          "name": "Feral Scar Vale",
+          "amount": 1
+        },
+        {
+          "id": 127557,
+          "name": "Dream Bough",
+          "amount": 1
+        },
+        {
+          "id": 127558,
+          "name": "The Forgotten Coast",
+          "amount": 1
+        },
+        {
+          "id": 127559,
+          "name": "Ruins of Isildien",
+          "amount": 1
+        },
+        {
+          "id": 127560,
+          "name": "Isle of Dread",
+          "amount": 1
+        },
+        {
+          "id": 127561,
+          "name": "Lower Wilds",
+          "amount": 1
+        },
+        {
+          "id": 127562,
+          "name": "Camp Mojache",
+          "amount": 1
+        },
+        {
+          "id": 127563,
+          "name": "Ruins of Ravenwind",
+          "amount": 1
+        },
+        {
+          "id": 127564,
+          "name": "Oneiros",
+          "amount": 1
+        },
+        {
+          "id": 127565,
+          "name": "Frayfeather Highlands",
+          "amount": 1
+        },
+        {
+          "id": 127566,
+          "name": "Gordunni Outpost",
+          "amount": 1
+        },
+        {
+          "id": 127567,
+          "name": "Sardor Isle",
+          "amount": 1
+        },
+        {
+          "id": 127568,
+          "name": "The Twin Colossals",
+          "amount": 1
+        }
+      ]
+    },
+    "850": {
+      "name": "Explore Dustwallow Marsh",
+      "description": "Explore Dustwallow Marsh, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127354,
+          "name": "Brackenwall Village",
+          "amount": 1
+        },
+        {
+          "id": 127355,
+          "name": "The Quagmire",
+          "amount": 1
+        },
+        {
+          "id": 127356,
+          "name": "Alcaz Island",
+          "amount": 1
+        },
+        {
+          "id": 127357,
+          "name": "The Den of Flame",
+          "amount": 1
+        },
+        {
+          "id": 127358,
+          "name": "Theramore Isle",
+          "amount": 1
+        },
+        {
+          "id": 127359,
+          "name": "Witch Hill",
+          "amount": 1
+        },
+        {
+          "id": 127360,
+          "name": "Wyrmbog",
+          "amount": 1
+        }
+      ]
+    },
+    "851": {
+      "name": "Explore Tanaris",
+      "description": "Explore Tanaris, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 123941,
+          "name": "Broken Pillar",
+          "amount": 1
+        },
+        {
+          "id": 123942,
+          "name": "Southmoon Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123943,
+          "name": "Valley of the Watchers",
+          "amount": 1
+        },
+        {
+          "id": 123944,
+          "name": "Noonshade Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123945,
+          "name": "Lost Rigger Cove",
+          "amount": 1
+        },
+        {
+          "id": 123946,
+          "name": "The Noxious Lair",
+          "amount": 1
+        },
+        {
+          "id": 123947,
+          "name": "Dunemaul Compound",
+          "amount": 1
+        },
+        {
+          "id": 123948,
+          "name": "The Gaping Chasm",
+          "amount": 1
+        },
+        {
+          "id": 123949,
+          "name": "Waterspring Field",
+          "amount": 1
+        },
+        {
+          "id": 123950,
+          "name": "Thistleshrub Valley",
+          "amount": 1
+        },
+        {
+          "id": 123951,
+          "name": "Zul'Farrak",
+          "amount": 1
+        },
+        {
+          "id": 123952,
+          "name": "Land's End Beach",
+          "amount": 1
+        },
+        {
+          "id": 123953,
+          "name": "Steamwheedle Port",
+          "amount": 1
+        },
+        {
+          "id": 123954,
+          "name": "Eastmoon Ruins",
+          "amount": 1
+        },
+        {
+          "id": 123955,
+          "name": "Sandsorrow Watch",
+          "amount": 1
+        },
+        {
+          "id": 123956,
+          "name": "Abyssal Sands",
+          "amount": 1
+        },
+        {
+          "id": 123957,
+          "name": "Southbreak Shore",
+          "amount": 1
+        },
+        {
+          "id": 123958,
+          "name": "Gadgetzan",
+          "amount": 1
+        },
+        {
+          "id": 123959,
+          "name": "Zalashji's Den",
+          "amount": 1
+        },
+        {
+          "id": 123960,
+          "name": "Caverns of Time",
+          "amount": 1
+        }
+      ]
+    },
+    "852": {
+      "name": "Explore Azshara",
+      "description": "Explore Azshara, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127906,
+          "name": "Shadowsong Shrine",
+          "amount": 1
+        },
+        {
+          "id": 127907,
+          "name": "Legash Encampment",
+          "amount": 1
+        },
+        {
+          "id": 127908,
+          "name": "Ursolan",
+          "amount": 1
+        },
+        {
+          "id": 127909,
+          "name": "Timbermaw Hold",
+          "amount": 1
+        },
+        {
+          "id": 127910,
+          "name": "Valormok",
+          "amount": 1
+        },
+        {
+          "id": 127911,
+          "name": "Ravencrest Monument",
+          "amount": 1
+        },
+        {
+          "id": 127912,
+          "name": "Forlorn Ridge",
+          "amount": 1
+        },
+        {
+          "id": 127913,
+          "name": "The Shattered Strand",
+          "amount": 1
+        },
+        {
+          "id": 127914,
+          "name": "Jagged Reef",
+          "amount": 1
+        },
+        {
+          "id": 127915,
+          "name": "Southridge Beach",
+          "amount": 1
+        },
+        {
+          "id": 127916,
+          "name": "Bay of Storms",
+          "amount": 1
+        },
+        {
+          "id": 127917,
+          "name": "Bitter Reaches",
+          "amount": 1
+        },
+        {
+          "id": 127918,
+          "name": "Thalassian Base Camp",
+          "amount": 1
+        },
+        {
+          "id": 127919,
+          "name": "Tower of Eldara",
+          "amount": 1
+        },
+        {
+          "id": 127920,
+          "name": "Temple of Arkkoran",
+          "amount": 1
+        },
+        {
+          "id": 127921,
+          "name": "Haldarr Encampment",
+          "amount": 1
+        },
+        {
+          "id": 127922,
+          "name": "Ruins of Eldarath",
+          "amount": 1
+        },
+        {
+          "id": 127923,
+          "name": "Lake Mennar",
+          "amount": 1
+        },
+        {
+          "id": 127924,
+          "name": "The Ruined Reaches",
+          "amount": 1
+        }
+      ]
+    },
+    "853": {
+      "name": "Explore Felwood",
+      "description": "Explore Felwood, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 125346,
+          "name": "Bloodvenom Falls",
+          "amount": 1
+        },
+        {
+          "id": 125347,
+          "name": "Jadefire Run",
+          "amount": 1
+        },
+        {
+          "id": 125348,
+          "name": "Jaedenar",
+          "amount": 1
+        },
+        {
+          "id": 125349,
+          "name": "Emerald Sanctuary",
+          "amount": 1
+        },
+        {
+          "id": 125350,
+          "name": "Deadwood Village",
+          "amount": 1
+        },
+        {
+          "id": 125351,
+          "name": "Morlos'Aran",
+          "amount": 1
+        },
+        {
+          "id": 125352,
+          "name": "Irontree Woods",
+          "amount": 1
+        },
+        {
+          "id": 125353,
+          "name": "Ruins of Constellas",
+          "amount": 1
+        },
+        {
+          "id": 125354,
+          "name": "Felpaw Village",
+          "amount": 1
+        },
+        {
+          "id": 125355,
+          "name": "Talonbranch Glade",
+          "amount": 1
+        },
+        {
+          "id": 125356,
+          "name": "Shatter Scar Vale",
+          "amount": 1
+        },
+        {
+          "id": 125357,
+          "name": "Jadefire Glen",
+          "amount": 1
+        }
+      ]
+    },
+    "854": {
+      "name": "Explore Un'Goro Crater",
+      "description": "Explore Un'Goro Crater, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 121721,
+          "name": "Terror Run",
+          "amount": 1
+        },
+        {
+          "id": 121722,
+          "name": "Golakka Hot Springs",
+          "amount": 1
+        },
+        {
+          "id": 121723,
+          "name": "The Slithering Scar",
+          "amount": 1
+        },
+        {
+          "id": 121724,
+          "name": "The Marshlands",
+          "amount": 1
+        },
+        {
+          "id": 121725,
+          "name": "Fire Plume Ridge",
+          "amount": 1
+        },
+        {
+          "id": 121726,
+          "name": "Lakkari Tar Pits",
+          "amount": 1
+        },
+        {
+          "id": 121727,
+          "name": "Ironstone Plateau",
+          "amount": 1
+        }
+      ]
+    },
+    "855": {
+      "name": "Explore Moonglade",
+      "description": "Explore Moonglade, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 127085,
+          "name": "Lake Elune'ara",
+          "amount": 1
+        }
+      ]
+    },
+    "856": {
+      "name": "Explore Silithus",
+      "description": "Explore Silithus, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 125178,
+          "name": "Cenarion Hold",
+          "amount": 1
+        },
+        {
+          "id": 125177,
+          "name": "Valor's Rest",
+          "amount": 1
+        },
+        {
+          "id": 125172,
+          "name": "The Crystal Vale",
+          "amount": 1
+        },
+        {
+          "id": 125174,
+          "name": "The Scarab Wall",
+          "amount": 1
+        },
+        {
+          "id": 125176,
+          "name": "Hive'Zora",
+          "amount": 1
+        },
+        {
+          "id": 125175,
+          "name": "Hive'Regal",
+          "amount": 1
+        }
+      ]
+    },
+    "857": {
+      "name": "Explore Winterspring",
+      "description": "Explore Winterspring, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 121729,
+          "name": "Starfall Village",
+          "amount": 1
+        },
+        {
+          "id": 121730,
+          "name": "Lake Kel'Theril",
+          "amount": 1
+        },
+        {
+          "id": 121731,
+          "name": "Ice Thistle Hills",
+          "amount": 1
+        },
+        {
+          "id": 121732,
+          "name": "Owl Wing Thicket",
+          "amount": 1
+        },
+        {
+          "id": 121733,
+          "name": "Darkwhisper Gorge",
+          "amount": 1
+        },
+        {
+          "id": 121734,
+          "name": "Frostfire Hot Springs",
+          "amount": 1
+        },
+        {
+          "id": 121735,
+          "name": "Timbermaw Post",
+          "amount": 1
+        },
+        {
+          "id": 121736,
+          "name": "Frostwhisper Gorge",
+          "amount": 1
+        },
+        {
+          "id": 121737,
+          "name": "Winterfall Village",
+          "amount": 1
+        },
+        {
+          "id": 121738,
+          "name": "Frostsaber Rock",
+          "amount": 1
+        },
+        {
+          "id": 121739,
+          "name": "The Hidden Grove",
+          "amount": 1
+        },
+        {
+          "id": 121740,
+          "name": "Mazthoril",
+          "amount": 1
+        },
+        {
+          "id": 121741,
+          "name": "Everlook",
+          "amount": 1
+        }
+      ]
+    },
+    "61994": {
+      "name": "Novice Mage",
+      "description": "Reach level 25 for the first time on a Mage.",
+      "category": "Mage",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62018": {
+      "name": "Journeyman Enchanter",
+      "description": "Reach 150 skill in Enchanting for the first time.",
+      "category": "Enchanting",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221516,
+          "name": "150 Enchanting Skill",
+          "amount": 150
+        }
+      ]
+    },
+    "62019": {
+      "name": "Expert Enchanter",
+      "description": "Reach 225 skill in Enchanting for the first time.",
+      "category": "Enchanting",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221518,
+          "name": "225 Enchanting Skill",
+          "amount": 225
+        }
+      ]
+    },
+    "62020": {
+      "name": "Artisan Enchanter",
+      "description": "Reach 300 skill in Enchanting for the first time.",
+      "category": "Enchanting",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221520,
+          "name": "300 Enchanting Skill",
+          "amount": 300
+        }
+      ]
+    },
+    "62028": {
+      "name": "Journeyman Tailor",
+      "description": "Reach 150 skill in Tailoring for the first time.",
+      "category": "Tailoring",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221534,
+          "name": "150 Tailoring Skill",
+          "amount": 150
+        }
+      ]
+    },
+    "62029": {
+      "name": "Expert Tailor",
+      "description": "Reach 225 skill in Tailoring for the first time.",
+      "category": "Tailoring",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221536,
+          "name": "225 Tailoring Skill",
+          "amount": 225
+        }
+      ]
+    },
+    "62030": {
+      "name": "Artisan Tailor",
+      "description": "Reach 300 skill in Tailoring for the first time.",
+      "category": "Tailoring",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221538,
+          "name": "300 Tailoring Skill",
+          "amount": 300
+        }
+      ]
+    },
+    "62031": {
+      "name": "Novice Spelunker",
+      "description": "Complete the following dungeons.",
+      "category": "Dungeons",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 230766,
+          "name": "Ragefire Chasm or Hall of Thanes",
+          "amount": 1
+        },
+        {
+          "id": 230760,
+          "name": "Ruins of Lordaeron",
+          "amount": 1
+        },
+        {
+          "id": 230763,
+          "name": "Wailing Caverns",
+          "amount": 1
+        },
+        {
+          "id": 230762,
+          "name": "The Deadmines",
+          "amount": 1
+        },
+        {
+          "id": 231426,
+          "name": "Shadowfang Keep",
+          "amount": 1
+        },
+        {
+          "id": 230761,
+          "name": "Excavation Site: Wetlands",
+          "amount": 1
+        }
+      ]
+    },
+    "62048": {
+      "name": "Master of Warsong Gulch",
+      "description": "Reach exalted reputation with the Warsong Outriders or Silverwing Sentinels.",
+      "category": "Reputations",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 1,
+      "criteria": [
+        {
+          "id": 221572,
+          "name": "Reach exalted reputation with the Warsong Outriders",
+          "amount": 42000
+        },
+        {
+          "id": 221573,
+          "name": "Reach exalted reputation with the Silverwing Sentinels",
+          "amount": 42000
+        }
+      ]
+    },
+    "62353": {
+      "name": "Explore Eastern Kingdoms",
+      "description": "Complete the maps of Eastern Kingdoms on a single character:",
+      "category": "Explorer",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 223430,
+          "name": "Alterac Mountains",
+          "amount": 1,
+          "achievement": 760
+        },
+        {
+          "id": 223431,
+          "name": "Arathi Highlands",
+          "amount": 1,
+          "achievement": 761
+        },
+        {
+          "id": 223432,
+          "name": "Badlands",
+          "amount": 1,
+          "achievement": 765
+        },
+        {
+          "id": 223433,
+          "name": "Blasted Lands",
+          "amount": 1,
+          "achievement": 766
+        },
+        {
+          "id": 223434,
+          "name": "Burning Steppes",
+          "amount": 1,
+          "achievement": 775
+        },
+        {
+          "id": 223435,
+          "name": "Deadwind Pass",
+          "amount": 1,
+          "achievement": 777
+        },
+        {
+          "id": 223436,
+          "name": "Dun Morogh",
+          "amount": 1,
+          "achievement": 627
+        },
+        {
+          "id": 223437,
+          "name": "Duskwood",
+          "amount": 1,
+          "achievement": 778
+        },
+        {
+          "id": 223438,
+          "name": "Eastern Plaguelands",
+          "amount": 1,
+          "achievement": 771
+        },
+        {
+          "id": 223452,
+          "name": "Elwynn Forest",
+          "amount": 1,
+          "achievement": 776
+        },
+        {
+          "id": 223439,
+          "name": "Hillsbrad Foothills",
+          "amount": 1,
+          "achievement": 772
+        },
+        {
+          "id": 223440,
+          "name": "The Hinterlands",
+          "amount": 1,
+          "achievement": 773
+        },
+        {
+          "id": 223441,
+          "name": "Loch Modan",
+          "amount": 1,
+          "achievement": 779
+        },
+        {
+          "id": 223442,
+          "name": "Redridge Mountains",
+          "amount": 1,
+          "achievement": 780
+        },
+        {
+          "id": 223451,
+          "name": "Riverglades",
+          "amount": 1,
+          "achievement": 62354
+        },
+        {
+          "id": 223443,
+          "name": "Searing Gorge",
+          "amount": 1,
+          "achievement": 774
+        },
+        {
+          "id": 223444,
+          "name": "Silverpine Forest",
+          "amount": 1,
+          "achievement": 769
+        },
+        {
+          "id": 223445,
+          "name": "Stranglethorn Vale",
+          "amount": 1,
+          "achievement": 781
+        },
+        {
+          "id": 223446,
+          "name": "Swamp of Sorrows",
+          "amount": 1,
+          "achievement": 782
+        },
+        {
+          "id": 223447,
+          "name": "Tirisfal Glades",
+          "amount": 1,
+          "achievement": 768
+        },
+        {
+          "id": 223448,
+          "name": "Western Plaguelands",
+          "amount": 1,
+          "achievement": 770
+        },
+        {
+          "id": 223449,
+          "name": "Westfall",
+          "amount": 1,
+          "achievement": 802
+        },
+        {
+          "id": 223450,
+          "name": "Wetlands",
+          "amount": 1,
+          "achievement": 841
+        }
+      ]
+    },
+    "62354": {
+      "name": "Explore Riverglades",
+      "description": "Explore Riverglades, revealing the covered areas of the world map.",
+      "category": "Eastern Kingdoms",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 232120,
+          "name": "Bolder'ok",
+          "amount": 1
+        },
+        {
+          "id": 232121,
+          "name": "Bristle Hills",
+          "amount": 1
+        },
+        {
+          "id": 232122,
+          "name": "Farholde Keep",
+          "amount": 1
+        },
+        {
+          "id": 232123,
+          "name": "Meadowsbrook",
+          "amount": 1
+        },
+        {
+          "id": 232124,
+          "name": "Powderfuse Port",
+          "amount": 1
+        },
+        {
+          "id": 232125,
+          "name": "Rog'mar",
+          "amount": 1
+        },
+        {
+          "id": 232126,
+          "name": "Sunnyglade",
+          "amount": 1
+        },
+        {
+          "id": 232127,
+          "name": "Terral's Watch",
+          "amount": 1
+        },
+        {
+          "id": 232128,
+          "name": "Turner's Logging Camp",
+          "amount": 1
+        },
+        {
+          "id": 232129,
+          "name": "Twilight's Shroud",
+          "amount": 1
+        },
+        {
+          "id": 232130,
+          "name": "Wheeler's Grange",
+          "amount": 1
+        },
+        {
+          "id": 232131,
+          "name": "Windstead",
+          "amount": 1
+        }
+      ]
+    },
+    "62355": {
+      "name": "Explore Kalimdor",
+      "description": "Complete the maps of Kalimdor on a single character:",
+      "category": "Explorer",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 223454,
+          "name": "Ashenvale",
+          "amount": 1,
+          "achievement": 845
+        },
+        {
+          "id": 223455,
+          "name": "Azshara",
+          "amount": 1,
+          "achievement": 852
+        },
+        {
+          "id": 223456,
+          "name": "The Barrens",
+          "amount": 1,
+          "achievement": 750
+        },
+        {
+          "id": 223457,
+          "name": "Darkshore",
+          "amount": 1,
+          "achievement": 844
+        },
+        {
+          "id": 223458,
+          "name": "Desolace",
+          "amount": 1,
+          "achievement": 848
+        },
+        {
+          "id": 223459,
+          "name": "Durotar",
+          "amount": 1,
+          "achievement": 728
+        },
+        {
+          "id": 223460,
+          "name": "Dustwallow Marsh",
+          "amount": 1,
+          "achievement": 850
+        },
+        {
+          "id": 223461,
+          "name": "Felwood",
+          "amount": 1,
+          "achievement": 853
+        },
+        {
+          "id": 223462,
+          "name": "Feralas",
+          "amount": 1,
+          "achievement": 849
+        },
+        {
+          "id": 223463,
+          "name": "Moonglade",
+          "amount": 1,
+          "achievement": 855
+        },
+        {
+          "id": 223472,
+          "name": "Mount Hyjal",
+          "amount": 1,
+          "achievement": 62356
+        },
+        {
+          "id": 223464,
+          "name": "Mulgore",
+          "amount": 1,
+          "achievement": 736
+        },
+        {
+          "id": 232149,
+          "name": "Shen'dralas",
+          "amount": 1,
+          "achievement": 63684
+        },
+        {
+          "id": 223465,
+          "name": "Silithus",
+          "amount": 1,
+          "achievement": 856
+        },
+        {
+          "id": 223466,
+          "name": "Stonetalon Mountains",
+          "amount": 0,
+          "achievement": 847
+        },
+        {
+          "id": 223467,
+          "name": "Tanaris",
+          "amount": 1,
+          "achievement": 851
+        },
+        {
+          "id": 223468,
+          "name": "Teldrassil",
+          "amount": 1,
+          "achievement": 842
+        },
+        {
+          "id": 223469,
+          "name": "Thousand Needles",
+          "amount": 1,
+          "achievement": 846
+        },
+        {
+          "id": 223470,
+          "name": "Un'goro Crater",
+          "amount": 1,
+          "achievement": 854
+        },
+        {
+          "id": 223471,
+          "name": "Winterspring",
+          "amount": 1,
+          "achievement": 857
+        }
+      ]
+    },
+    "62356": {
+      "name": "Explore Mount Hyjal",
+      "description": "Explore Mount Hyjal, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 232133,
+          "name": "Cradle of Tranquility",
+          "amount": 1
+        },
+        {
+          "id": 232134,
+          "name": "Dae'gun",
+          "amount": 1
+        },
+        {
+          "id": 232135,
+          "name": "Elderwild",
+          "amount": 1
+        },
+        {
+          "id": 232136,
+          "name": "Felblood Scar",
+          "amount": 1
+        },
+        {
+          "id": 232137,
+          "name": "Malorne's Retreat",
+          "amount": 1
+        },
+        {
+          "id": 232138,
+          "name": "Mourning's Rest",
+          "amount": 1
+        },
+        {
+          "id": 232139,
+          "name": "Shrine of Aviana",
+          "amount": 1
+        },
+        {
+          "id": 232140,
+          "name": "Summit of Eternity",
+          "amount": 1
+        },
+        {
+          "id": 232141,
+          "name": "Tainted Foothills",
+          "amount": 1
+        }
+      ]
+    },
+    "63684": {
+      "name": "Explore Shen'dralas",
+      "description": "Explore Shen'dralas, revealing the covered areas of the world map.",
+      "category": "Kalimdor",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 232143,
+          "name": "Bristleback Retreat",
+          "amount": 1
+        },
+        {
+          "id": 232144,
+          "name": "Evenshade's Overlook",
+          "amount": 1
+        },
+        {
+          "id": 232145,
+          "name": "Forlorn Gardens",
+          "amount": 1
+        },
+        {
+          "id": 232146,
+          "name": "Magram Front",
+          "amount": 1
+        },
+        {
+          "id": 232147,
+          "name": "Outcast Hideaway",
+          "amount": 1
+        },
+        {
+          "id": 232148,
+          "name": "Valley of Bones",
+          "amount": 1
+        }
+      ]
+    }
+  }
+}

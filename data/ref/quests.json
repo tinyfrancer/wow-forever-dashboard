@@ -1,0 +1,7698 @@
+{
+  "since": "2026-12-21T23:45:55.193Z",
+  "entries": {
+    "2": {
+      "name": "Sharptalon's Claw",
+      "zone": "Ashenvale",
+      "xp": 2450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "8": {
+      "name": "A Rogue's Deal",
+      "zone": "Deathknell",
+      "xp": 110,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "23": {
+      "name": "Ursangous's Paw",
+      "zone": "Ashenvale",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "24": {
+      "name": "Shadumbra's Head",
+      "zone": "Ashenvale",
+      "xp": 2200,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "25": {
+      "name": "Stonetalon Standstill",
+      "zone": "Ashenvale",
+      "xp": 2000,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "99": {
+      "name": "Arugal's Folly",
+      "zone": "Silverpine Forest",
+      "type": "Elite",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "103": {
+      "name": "Keeper of the Flame",
+      "zone": "Westfall",
+      "xp": 1150,
+      "money": 600
+    },
+    "104": {
+      "name": "The Coastal Menace",
+      "zone": "Westfall",
+      "xp": 1550
+    },
+    "136": {
+      "name": "Captain Sander's Hidden Treasure",
+      "zone": "Westfall",
+      "xp": 575
+    },
+    "138": {
+      "name": "Captain Sander's Hidden Treasure",
+      "zone": "Westfall",
+      "xp": 575
+    },
+    "139": {
+      "name": "Captain Sander's Hidden Treasure",
+      "zone": "Westfall",
+      "xp": 575
+    },
+    "140": {
+      "name": "Captain Sander's Hidden Treasure",
+      "zone": "Westfall",
+      "xp": 1150,
+      "money": 800
+    },
+    "152": {
+      "name": "The Coast Isn't Clear",
+      "zone": "Westfall",
+      "xp": 1450,
+      "money": 1100
+    },
+    "185": {
+      "name": "Tiger Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 1250
+    },
+    "186": {
+      "name": "Tiger Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 1300
+    },
+    "190": {
+      "name": "Panther Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 1250
+    },
+    "191": {
+      "name": "Panther Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 1300
+    },
+    "194": {
+      "name": "Raptor Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 1350
+    },
+    "201": {
+      "name": "Investigate the Camp",
+      "zone": "Stranglethorn Vale",
+      "xp": 260,
+      "money": 1600,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 50
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -250
+        }
+      ]
+    },
+    "216": {
+      "name": "Between a Rock and a Thistlefur",
+      "zone": "Ashenvale",
+      "xp": 1950,
+      "money": 1700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "235": {
+      "name": "The Ashenvale Hunt",
+      "zone": "Orgrimmar",
+      "xp": 160,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "247": {
+      "name": "The Hunt Completed",
+      "zone": "Ashenvale",
+      "xp": 3050,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "264": {
+      "name": "Until Death Do Us Part",
+      "zone": "Thunder Bluff",
+      "xp": 550
+    },
+    "338": {
+      "name": "The Green Hills of Stranglethorn",
+      "zone": "Stranglethorn Vale",
+      "xp": 4700
+    },
+    "354": {
+      "name": "Deaths in the Family",
+      "zone": "Tirisfal Glades",
+      "xp": 875,
+      "money": 400,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "355": {
+      "name": "Speak with Sevren",
+      "zone": "Tirisfal Glades",
+      "xp": 85,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 10
+        }
+      ]
+    },
+    "356": {
+      "name": "Rear Guard Patrol",
+      "zone": "Tirisfal Glades",
+      "xp": 650,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "357": {
+      "name": "The Lich's Identity",
+      "zone": "Undercity",
+      "xp": 525,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "358": {
+      "name": "Graverobbers",
+      "zone": "Tirisfal Glades",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "359": {
+      "name": "Forsaken Duties",
+      "zone": "Tirisfal Glades",
+      "xp": 200,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "360": {
+      "name": "Return to the Magistrate",
+      "zone": "Tirisfal Glades",
+      "xp": 390,
+      "money": 150,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "361": {
+      "name": "A Letter Undelivered",
+      "zone": "Tirisfal Glades",
+      "xp": 480,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "362": {
+      "name": "The Haunted Mills",
+      "zone": "Tirisfal Glades",
+      "xp": 420,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "363": {
+      "name": "Rude Awakening",
+      "zone": "Deathknell",
+      "xp": 40,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "364": {
+      "name": "The Mindless Ones",
+      "zone": "Deathknell",
+      "xp": 170,
+      "money": 17,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "365": {
+      "name": "Fields of Grief",
+      "zone": "Tirisfal Glades",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "366": {
+      "name": "Return the Book",
+      "zone": "Tirisfal Glades",
+      "xp": 350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "367": {
+      "name": "A New Plague",
+      "zone": "Tirisfal Glades",
+      "xp": 550,
+      "money": 125,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "368": {
+      "name": "A New Plague",
+      "zone": "Tirisfal Glades",
+      "xp": 775,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "369": {
+      "name": "A New Plague",
+      "zone": "Tirisfal Glades",
+      "xp": 220,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "370": {
+      "name": "At War With The Scarlet Crusade",
+      "zone": "Tirisfal Glades",
+      "xp": 775,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "371": {
+      "name": "At War With The Scarlet Crusade",
+      "zone": "Tirisfal Glades",
+      "xp": 850,
+      "money": 350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "372": {
+      "name": "At War With The Scarlet Crusade",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "374": {
+      "name": "Proof of Demise",
+      "zone": "Tirisfal Glades",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "375": {
+      "name": "The Chill of Death",
+      "zone": "Tirisfal Glades",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "376": {
+      "name": "The Damned",
+      "zone": "Deathknell",
+      "xp": 170,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "380": {
+      "name": "Night Web's Hollow",
+      "zone": "Deathknell",
+      "xp": 360,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "381": {
+      "name": "The Scarlet Crusade",
+      "zone": "Deathknell",
+      "xp": 360,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "382": {
+      "name": "The Red Messenger",
+      "zone": "Deathknell",
+      "xp": 675,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 200
+        }
+      ]
+    },
+    "383": {
+      "name": "Vital Intelligence",
+      "zone": "Deathknell",
+      "xp": 340,
+      "money": 75,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "398": {
+      "name": "WANTED: Maggot Eye",
+      "zone": "Tirisfal Glades",
+      "xp": 850,
+      "money": 350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "404": {
+      "name": "A Putrid Task",
+      "zone": "Tirisfal Glades",
+      "xp": 410,
+      "money": 100,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "405": {
+      "name": "The Prodigal Lich",
+      "zone": "Tirisfal Glades",
+      "xp": 180,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "407": {
+      "name": "Fields of Grief",
+      "zone": "Tirisfal Glades",
+      "xp": 160,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "408": {
+      "name": "The Family Crypt",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "409": {
+      "name": "Proving Allegiance",
+      "zone": "Tirisfal Glades",
+      "xp": 675,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "411": {
+      "name": "The Prodigal Lich Returns",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "421": {
+      "name": "Prove Your Worth",
+      "zone": "Silverpine Forest",
+      "xp": 875,
+      "money": 400,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "422": {
+      "name": "Arugal's Folly",
+      "zone": "Silverpine Forest",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "423": {
+      "name": "Arugal's Folly",
+      "zone": "Silverpine Forest",
+      "xp": 975,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "424": {
+      "name": "Arugal's Folly",
+      "zone": "Silverpine Forest",
+      "xp": 1050,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "425": {
+      "name": "Ivar the Foul",
+      "zone": "Silverpine Forest",
+      "xp": 675,
+      "money": 350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "426": {
+      "name": "The Mills Overrun",
+      "zone": "Tirisfal Glades",
+      "xp": 875,
+      "money": 450,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "427": {
+      "name": "At War With The Scarlet Crusade",
+      "zone": "Tirisfal Glades",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "428": {
+      "name": "Lost Deathstalkers",
+      "zone": "Silverpine Forest",
+      "xp": 230,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "429": {
+      "name": "Wild Hearts",
+      "zone": "Silverpine Forest",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "430": {
+      "name": "Return to Quinn",
+      "zone": "Silverpine Forest",
+      "xp": 650,
+      "money": 40,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "435": {
+      "name": "Escorting Erland",
+      "zone": "Silverpine Forest",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "437": {
+      "name": "The Dead Fields",
+      "zone": "Silverpine Forest",
+      "xp": 975,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "438": {
+      "name": "The Decrepit Ferry",
+      "zone": "Silverpine Forest",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "439": {
+      "name": "Rot Hide Clues",
+      "zone": "Silverpine Forest",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "440": {
+      "name": "The Engraved Ring",
+      "zone": "Silverpine Forest",
+      "xp": 575,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "441": {
+      "name": "Raleigh and the Undercity",
+      "zone": "Silverpine Forest",
+      "xp": 575,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "442": {
+      "name": "Assault on Fenris Isle",
+      "zone": "Silverpine Forest",
+      "type": "Elite",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "443": {
+      "name": "Rot Hide Ichor",
+      "zone": "Silverpine Forest",
+      "xp": 1250,
+      "money": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "444": {
+      "name": "Rot Hide Origins",
+      "zone": "Silverpine Forest",
+      "xp": 320,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "445": {
+      "name": "Delivery to Silverpine Forest",
+      "zone": "Tirisfal Glades",
+      "xp": 625,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "446": {
+      "name": "Thule Ravenclaw",
+      "zone": "Silverpine Forest",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "447": {
+      "name": "A Recipe For Death",
+      "zone": "Silverpine Forest",
+      "xp": 900,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "448": {
+      "name": "Report to Hadrec",
+      "zone": "Silverpine Forest",
+      "xp": 575,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "449": {
+      "name": "The Deathstalkers' Report",
+      "zone": "Silverpine Forest",
+      "xp": 440,
+      "money": 200,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "450": {
+      "name": "A Recipe For Death",
+      "zone": "Silverpine Forest",
+      "type": "Elite",
+      "xp": 1350,
+      "money": 1400,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "451": {
+      "name": "A Recipe For Death",
+      "zone": "Silverpine Forest",
+      "xp": 2050,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 200
+        }
+      ]
+    },
+    "452": {
+      "name": "Pyrewood Ambush",
+      "zone": "Silverpine Forest",
+      "type": "Elite",
+      "xp": 1350,
+      "money": 1400,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "460": {
+      "name": "Resting in Pieces",
+      "zone": "Silverpine Forest",
+      "xp": 625,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "461": {
+      "name": "The Hidden Niche",
+      "zone": "Silverpine Forest",
+      "xp": 675,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "477": {
+      "name": "Border Crossings",
+      "zone": "Silverpine Forest",
+      "xp": 975,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "478": {
+      "name": "Maps and Runes",
+      "zone": "Silverpine Forest",
+      "xp": 750,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "479": {
+      "name": "Ambermill Investigations",
+      "zone": "Silverpine Forest",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "480": {
+      "name": "The Weaver",
+      "zone": "Silverpine Forest",
+      "xp": 1750,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "481": {
+      "name": "Dalar's Analysis",
+      "zone": "Silverpine Forest",
+      "xp": 100,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 10
+        }
+      ]
+    },
+    "482": {
+      "name": "Dalaran's Intentions",
+      "zone": "Silverpine Forest",
+      "xp": 100,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 10
+        }
+      ]
+    },
+    "491": {
+      "name": "Wand to Bethor",
+      "zone": "Silverpine Forest",
+      "xp": 1700,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "492": {
+      "name": "A New Plague",
+      "zone": "Tirisfal Glades",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "493": {
+      "name": "Journey to Hillsbrad Foothills",
+      "zone": "Silverpine Forest",
+      "xp": 1150,
+      "money": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "494": {
+      "name": "Time To Strike",
+      "zone": "Hillsbrad Foothills",
+      "xp": 775,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "495": {
+      "name": "The Crown of Will",
+      "zone": "Undercity",
+      "xp": 300
+    },
+    "496": {
+      "name": "Elixir of Suffering",
+      "zone": "Hillsbrad Foothills",
+      "xp": 180,
+      "money": 150,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "498": {
+      "name": "The Rescue",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2200,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "499": {
+      "name": "Elixir of Suffering",
+      "zone": "Hillsbrad Foothills",
+      "xp": 1750,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "501": {
+      "name": "Elixir of Pain",
+      "zone": "Hillsbrad Foothills",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "502": {
+      "name": "Elixir of Pain",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "503": {
+      "name": "Gol'dir",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "509": {
+      "name": "Elixir of Agony",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2300,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "513": {
+      "name": "Elixir of Agony",
+      "zone": "Hillsbrad Foothills",
+      "xp": 1150,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "515": {
+      "name": "Elixir of Agony",
+      "zone": "Hillsbrad Foothills",
+      "xp": 3050,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "516": {
+      "name": "Beren's Peril",
+      "zone": "Silverpine Forest",
+      "xp": 1250,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "517": {
+      "name": "Elixir of Agony",
+      "zone": "Hillsbrad Foothills",
+      "type": "Elite",
+      "xp": 1200,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "518": {
+      "name": "The Crown of Will",
+      "zone": "Hillsbrad Foothills",
+      "type": "Elite",
+      "xp": 2250,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "527": {
+      "name": "Battle of Hillsbrad",
+      "zone": "Hillsbrad Foothills",
+      "xp": 1950,
+      "money": 1700,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "528": {
+      "name": "Battle of Hillsbrad",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2000,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "529": {
+      "name": "Battle of Hillsbrad",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "530": {
+      "name": "A Husband's Revenge",
+      "zone": "Silverpine Forest",
+      "xp": 1550,
+      "money": 1200,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "532": {
+      "name": "Battle of Hillsbrad",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "533": {
+      "name": "Infiltration",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2700,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "535": {
+      "name": "Valik",
+      "zone": "Alterac Mountains",
+      "xp": 270
+    },
+    "539": {
+      "name": "Battle of Hillsbrad",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2300,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "541": {
+      "name": "Battle of Hillsbrad",
+      "zone": "Hillsbrad Foothills",
+      "type": "Elite",
+      "xp": 2450,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "544": {
+      "name": "Prison Break In",
+      "zone": "Hillsbrad Foothills",
+      "xp": 3300,
+      "money": 6500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "545": {
+      "name": "Dalaran Patrols",
+      "zone": "Alterac Mountains",
+      "xp": 2050,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "546": {
+      "name": "Souvenirs of Death",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2550,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "547": {
+      "name": "Humbert's Sword",
+      "zone": "Hillsbrad Foothills",
+      "type": "Elite",
+      "xp": 3050,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "549": {
+      "name": "WANTED: Syndicate Personnel",
+      "zone": "Hillsbrad Foothills",
+      "xp": 1750,
+      "money": 1400,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "552": {
+      "name": "Helcular's Revenge",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "553": {
+      "name": "Helcular's Revenge",
+      "zone": "Hillsbrad Foothills",
+      "xp": 3300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "555": {
+      "name": "Soothing Turtle Bisque",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2500,
+      "money": 3000,
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 100
+        }
+      ]
+    },
+    "556": {
+      "name": "Stone Tokens",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2650,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "557": {
+      "name": "Bracers of Binding",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2650,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "567": {
+      "name": "Dangerous!",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "575": {
+      "name": "Supply and Demand",
+      "zone": "Stranglethorn Vale",
+      "xp": 1250,
+      "money": 2200,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 100
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -500
+        }
+      ]
+    },
+    "581": {
+      "name": "Hunt for Yenniku",
+      "zone": "Stranglethorn Vale",
+      "xp": 2000,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "583": {
+      "name": "Welcome to the Jungle",
+      "zone": "Stranglethorn Vale",
+      "xp": 250
+    },
+    "590": {
+      "name": "A Rogue's Deal",
+      "zone": "Deathknell",
+      "xp": 110,
+      "money": 25,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "655": {
+      "name": "Hammerfall",
+      "zone": "Arathi Highlands",
+      "xp": 270,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "671": {
+      "name": "Foul Magics",
+      "zone": "Arathi Highlands",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "672": {
+      "name": "Raising Spirits",
+      "zone": "Arathi Highlands",
+      "xp": 2700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "676": {
+      "name": "The Hammer May Fall",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2550,
+      "money": 3000,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "677": {
+      "name": "Call to Arms",
+      "zone": "Arathi Highlands",
+      "xp": 2550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "742": {
+      "name": "The Ashenvale Hunt",
+      "zone": "Thunder Bluff",
+      "xp": 160,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "743": {
+      "name": "Dangers of the Windfury",
+      "zone": "Mulgore",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "744": {
+      "name": "Preparation for Ceremony",
+      "zone": "Thunder Bluff",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "745": {
+      "name": "Sharing the Land",
+      "zone": "Mulgore",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "746": {
+      "name": "Dwarven Digging",
+      "zone": "Mulgore",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "747": {
+      "name": "The Hunt Begins",
+      "zone": "Red Cloud Mesa",
+      "xp": 170,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "749": {
+      "name": "The Ravaged Caravan",
+      "zone": "Mulgore",
+      "xp": 525,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "750": {
+      "name": "The Hunt Continues",
+      "zone": "Red Cloud Mesa",
+      "xp": 250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "751": {
+      "name": "The Ravaged Caravan",
+      "zone": "Mulgore",
+      "xp": 525,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "752": {
+      "name": "A Humble Task",
+      "zone": "Red Cloud Mesa",
+      "xp": 85,
+      "money": 17,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "753": {
+      "name": "A Humble Task",
+      "zone": "Red Cloud Mesa",
+      "xp": 250,
+      "money": 40,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "755": {
+      "name": "Rites of the Earthmother",
+      "zone": "Red Cloud Mesa",
+      "xp": 250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "757": {
+      "name": "Rite of Strength",
+      "zone": "Red Cloud Mesa",
+      "xp": 450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "761": {
+      "name": "Swoop Hunting",
+      "zone": "Mulgore",
+      "xp": 675,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "763": {
+      "name": "Rites of the Earthmother",
+      "zone": "Red Cloud Mesa",
+      "xp": 340,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "764": {
+      "name": "The Venture Co.",
+      "zone": "Mulgore",
+      "xp": 625,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "765": {
+      "name": "Supervisor Fizsprocket",
+      "zone": "Mulgore",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "766": {
+      "name": "Mazzranache",
+      "zone": "Mulgore",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "767": {
+      "name": "Rite of Vision",
+      "zone": "Mulgore",
+      "xp": 55,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "770": {
+      "name": "The Demon Scarred Cloak",
+      "zone": "Mulgore",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "771": {
+      "name": "Rite of Vision",
+      "zone": "Mulgore",
+      "xp": 625,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "772": {
+      "name": "Rite of Vision",
+      "zone": "Mulgore",
+      "xp": 480,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "773": {
+      "name": "Rite of Wisdom",
+      "zone": "Mulgore",
+      "xp": 850,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "775": {
+      "name": "Journey into Thunder Bluff",
+      "zone": "Mulgore",
+      "xp": 420,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "776": {
+      "name": "Rites of the Earthmother",
+      "zone": "Mulgore",
+      "xp": 1250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "780": {
+      "name": "The Battleboars",
+      "zone": "Red Cloud Mesa",
+      "xp": 450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "781": {
+      "name": "Attack on Camp Narache",
+      "zone": "Red Cloud Mesa",
+      "xp": 360,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "784": {
+      "name": "Vanquish the Betrayers",
+      "zone": "Durotar",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "786": {
+      "name": "Thwarting Kolkar Aggression",
+      "zone": "Durotar",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "788": {
+      "name": "Cutting Teeth",
+      "zone": "Valley of Trials",
+      "xp": 170,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "789": {
+      "name": "Sting of the Scorpid",
+      "zone": "Valley of Trials",
+      "xp": 250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "790": {
+      "name": "Sarkoth",
+      "zone": "Valley of Trials",
+      "xp": 450,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "791": {
+      "name": "Carry Your Weight",
+      "zone": "Durotar",
+      "xp": 625,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "792": {
+      "name": "Vile Familiars",
+      "zone": "Valley of Trials",
+      "xp": 450,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 150
+        }
+      ]
+    },
+    "794": {
+      "name": "Burning Blade Medallion",
+      "zone": "Valley of Trials",
+      "xp": 675,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 200
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 200
+        }
+      ]
+    },
+    "804": {
+      "name": "Sarkoth",
+      "zone": "Valley of Trials",
+      "xp": 110,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 25
+        }
+      ]
+    },
+    "805": {
+      "name": "Report to Sen'jin Village",
+      "zone": "Valley of Trials",
+      "xp": 230,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "806": {
+      "name": "Dark Storms",
+      "zone": "Durotar",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "808": {
+      "name": "Minshina's Skull",
+      "zone": "Durotar",
+      "xp": 775,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "809": {
+      "name": "Ak'Zeloth",
+      "zone": "Durotar",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "812": {
+      "name": "Need for a Cure",
+      "zone": "Durotar",
+      "xp": 975,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 150
+        }
+      ]
+    },
+    "815": {
+      "name": "Break a Few Eggs",
+      "zone": "Durotar",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "816": {
+      "name": "Lost But Not Forgotten",
+      "zone": "Durotar",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "817": {
+      "name": "Practical Prey",
+      "zone": "Durotar",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "818": {
+      "name": "A Solvent Spirit",
+      "zone": "Durotar",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "819": {
+      "name": "Chen's Empty Keg",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "821": {
+      "name": "Chen's Empty Keg",
+      "zone": "The Barrens",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "823": {
+      "name": "Report to Orgnil",
+      "zone": "Durotar",
+      "xp": 320,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "824": {
+      "name": "Je'neu of the Earthen Ring",
+      "zone": "Ashenvale",
+      "xp": 2200,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "825": {
+      "name": "From The Wreckage....",
+      "zone": "Durotar",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "826": {
+      "name": "Zalazane",
+      "zone": "Durotar",
+      "xp": 850,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "827": {
+      "name": "Skull Rock",
+      "zone": "Durotar",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "828": {
+      "name": "Margoz",
+      "zone": "Durotar",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 10
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 10
+        }
+      ]
+    },
+    "829": {
+      "name": "Neeru Fireblade",
+      "zone": "Durotar",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "830": {
+      "name": "The Admiral's Orders",
+      "zone": "Durotar",
+      "xp": 625,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "831": {
+      "name": "The Admiral's Orders",
+      "zone": "Durotar",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "832": {
+      "name": "Burning Shadows",
+      "zone": "Durotar",
+      "xp": 675,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 75
+        }
+      ]
+    },
+    "833": {
+      "name": "A Sacred Burial",
+      "zone": "Mulgore",
+      "xp": 625,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "834": {
+      "name": "Winds in the Desert",
+      "zone": "Durotar",
+      "xp": 775,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        },
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "835": {
+      "name": "Securing the Lines",
+      "zone": "Durotar",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        },
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "837": {
+      "name": "Encroachment",
+      "zone": "Durotar",
+      "xp": 625,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 75
+        }
+      ]
+    },
+    "840": {
+      "name": "Conscript of the Horde",
+      "zone": "Durotar",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "842": {
+      "name": "Crossroads Conscription",
+      "zone": "Durotar",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "843": {
+      "name": "Gann's Reclamation",
+      "zone": "The Barrens",
+      "xp": 1850,
+      "money": 1500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "844": {
+      "name": "Plainstrider Menace",
+      "zone": "The Barrens",
+      "xp": 900,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "845": {
+      "name": "The Zhevra",
+      "zone": "The Barrens",
+      "xp": 900,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "846": {
+      "name": "Revenge of Gann",
+      "zone": "The Barrens",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "848": {
+      "name": "Fungal Spores",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "849": {
+      "name": "Revenge of Gann",
+      "zone": "The Barrens",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "850": {
+      "name": "Kolkar Leaders",
+      "zone": "The Barrens",
+      "xp": 875,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "851": {
+      "name": "Verog the Dervish",
+      "zone": "The Barrens",
+      "xp": 1000,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "852": {
+      "name": "Hezrul Bloodmark",
+      "zone": "The Barrens",
+      "xp": 1100,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "853": {
+      "name": "Apothecary Zamah",
+      "zone": "The Barrens",
+      "xp": 800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "855": {
+      "name": "Centaur Bracers",
+      "zone": "The Barrens",
+      "xp": 1250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "857": {
+      "name": "The Tear of the Moons",
+      "zone": "The Barrens",
+      "xp": 2450,
+      "money": 2500
+    },
+    "858": {
+      "name": "Ignition",
+      "zone": "The Barrens",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "862": {
+      "name": "Dig Rat Stew",
+      "category": "Cooking",
+      "xp": 1850,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "863": {
+      "name": "The Escape",
+      "zone": "The Barrens",
+      "xp": 1700,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "865": {
+      "name": "Raptor Horns",
+      "zone": "The Barrens",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "867": {
+      "name": "Harpy Raiders",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "868": {
+      "name": "Egg Hunt",
+      "zone": "The Barrens",
+      "xp": 1750,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "869": {
+      "name": "Raptor Thieves",
+      "zone": "The Barrens",
+      "xp": 900,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "870": {
+      "name": "The Forgotten Pools",
+      "zone": "The Barrens",
+      "xp": 675,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "871": {
+      "name": "Disrupt the Attacks",
+      "zone": "The Barrens",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "872": {
+      "name": "The Disruption Ends",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "873": {
+      "name": "Isha Awak",
+      "zone": "The Barrens",
+      "xp": 2750,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "874": {
+      "name": "Mahren Skyseer",
+      "zone": "The Barrens",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "875": {
+      "name": "Harpy Lieutenants",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "876": {
+      "name": "Serena Bloodfeather",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "877": {
+      "name": "The Stagnant Oasis",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "878": {
+      "name": "Tribes at War",
+      "zone": "The Barrens",
+      "xp": 1650,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "879": {
+      "name": "Betrayal from Within",
+      "zone": "The Barrens",
+      "xp": 1500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "880": {
+      "name": "Altered Beings",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "881": {
+      "name": "Echeyakee",
+      "zone": "The Barrens",
+      "xp": 1450,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "882": {
+      "name": "Ishamuhale",
+      "zone": "The Barrens",
+      "xp": 1800,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "883": {
+      "name": "Lakota'mani",
+      "zone": "The Barrens",
+      "xp": 1300,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "884": {
+      "name": "Owatanka",
+      "zone": "The Barrens",
+      "xp": 1450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "885": {
+      "name": "Washte Pawne",
+      "zone": "The Barrens",
+      "xp": 1500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "886": {
+      "name": "The Barrens Oases",
+      "zone": "The Barrens",
+      "xp": 85,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "887": {
+      "name": "Southsea Freebooters",
+      "zone": "The Barrens",
+      "xp": 750,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "888": {
+      "name": "Stolen Booty",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "890": {
+      "name": "The Missing Shipment",
+      "zone": "The Barrens",
+      "xp": 100,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        }
+      ]
+    },
+    "891": {
+      "name": "The Guns of Northwatch",
+      "zone": "The Barrens",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        },
+        {
+          "name": "Horde",
+          "value": 50
+        }
+      ]
+    },
+    "892": {
+      "name": "The Missing Shipment",
+      "zone": "The Barrens",
+      "xp": 100,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        }
+      ]
+    },
+    "893": {
+      "name": "Weapons of Choice",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "894": {
+      "name": "Samophlange",
+      "zone": "The Barrens",
+      "xp": 750,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "895": {
+      "name": "WANTED: Baron Longshore",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "896": {
+      "name": "Miner's Fortune",
+      "zone": "The Barrens",
+      "xp": 1700,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "898": {
+      "name": "Free From the Hold",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "899": {
+      "name": "Consumed by Hatred",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "900": {
+      "name": "Samophlange",
+      "zone": "The Barrens",
+      "xp": 490,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        }
+      ]
+    },
+    "901": {
+      "name": "Samophlange",
+      "zone": "The Barrens",
+      "xp": 750,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "902": {
+      "name": "Samophlange",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "903": {
+      "name": "Prowlers of the Barrens",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "905": {
+      "name": "The Angry Scytheclaws",
+      "zone": "The Barrens",
+      "xp": 1250,
+      "money": 900,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "906": {
+      "name": "Betrayal from Within",
+      "zone": "The Barrens",
+      "xp": 3050,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 200
+        }
+      ]
+    },
+    "907": {
+      "name": "Enraged Thunder Lizards",
+      "zone": "The Barrens",
+      "xp": 1700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "913": {
+      "name": "Cry of the Thunderhawk",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "914": {
+      "name": "Leaders of the Fang",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 4300,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "924": {
+      "name": "The Demon Seed",
+      "zone": "Durotar",
+      "xp": 1250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "959": {
+      "name": "Trouble at the Docks",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 2650,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "962": {
+      "name": "Serpentbloom",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 3300,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "1013": {
+      "name": "The Book of Ur",
+      "zone": "Shadowfang Keep",
+      "type": "Dungeon",
+      "xp": 5600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1014": {
+      "name": "Arugal Must Die",
+      "zone": "Shadowfang Keep",
+      "type": "Dungeon",
+      "xp": 8850,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 200
+        }
+      ]
+    },
+    "1058": {
+      "name": "Jin'Zil's Forest Magic",
+      "zone": "Stonetalon Mountains",
+      "xp": 2100,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "1060": {
+      "name": "Letter to Jin'Zil",
+      "zone": "The Barrens",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "1061": {
+      "name": "The Spirits of Stonetalon",
+      "zone": "Stonetalon Mountains",
+      "xp": 320,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "1062": {
+      "name": "Goblin Invaders",
+      "zone": "Stonetalon Mountains",
+      "xp": 1450,
+      "money": 1100,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "1063": {
+      "name": "The Elder Crone",
+      "zone": "Stonetalon Mountains",
+      "xp": 675
+    },
+    "1064": {
+      "name": "Forsaken Aid",
+      "zone": "Thunder Bluff",
+      "xp": 340,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "1065": {
+      "name": "Journey to Tarren Mill",
+      "zone": "Thunder Bluff",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "1066": {
+      "name": "Blood of Innocents",
+      "zone": "Thunder Bluff",
+      "xp": 1850,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1067": {
+      "name": "Return to Thunder Bluff",
+      "zone": "Thunder Bluff",
+      "xp": 1400,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "1068": {
+      "name": "Shredding Machines",
+      "zone": "Stonetalon Mountains",
+      "xp": 1850,
+      "money": 1500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "1069": {
+      "name": "Deepmoss Spider Eggs",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "1086": {
+      "name": "The Flying Machine Airport",
+      "zone": "Thunder Bluff",
+      "xp": 2300,
+      "money": 3000,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "1087": {
+      "name": "Cenarius' Legacy",
+      "zone": "Stonetalon Mountains",
+      "xp": 1500
+    },
+    "1088": {
+      "name": "Ordanus",
+      "zone": "Stonetalon Mountains",
+      "xp": 2350
+    },
+    "1089": {
+      "name": "The Den",
+      "zone": "Stonetalon Mountains",
+      "type": "Elite",
+      "xp": 2950
+    },
+    "1090": {
+      "name": "Gerenzo's Orders",
+      "zone": "Stonetalon Mountains",
+      "type": "Elite",
+      "xp": 2200,
+      "money": 1400,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "1092": {
+      "name": "Gerenzo's Orders",
+      "zone": "Stonetalon Mountains",
+      "xp": 1300,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 75
+        }
+      ]
+    },
+    "1093": {
+      "name": "Super Reaper 6000",
+      "zone": "Stonetalon Mountains",
+      "xp": 1650,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "1094": {
+      "name": "Further Instructions",
+      "zone": "Stonetalon Mountains",
+      "xp": 825,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        }
+      ]
+    },
+    "1095": {
+      "name": "Further Instructions",
+      "zone": "Stonetalon Mountains",
+      "xp": 1100,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        }
+      ]
+    },
+    "1096": {
+      "name": "Gerenzo Wrenchwhistle",
+      "zone": "Stonetalon Mountains",
+      "xp": 2200,
+      "money": 2200,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "1098": {
+      "name": "Deathstalkers in Shadowfang",
+      "zone": "Shadowfang Keep",
+      "type": "Dungeon",
+      "xp": 5350,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1104": {
+      "name": "Salt Flat Venom",
+      "zone": "Thousand Needles",
+      "xp": 1850,
+      "money": 2500
+    },
+    "1105": {
+      "name": "Hardened Shells",
+      "zone": "Thousand Needles",
+      "xp": 2450,
+      "money": 2500
+    },
+    "1106": {
+      "name": "Martek the Exiled",
+      "zone": "Thousand Needles",
+      "xp": 1350
+    },
+    "1110": {
+      "name": "Rocket Car Parts",
+      "zone": "Thousand Needles",
+      "xp": 2500,
+      "money": 3000
+    },
+    "1111": {
+      "name": "Wharfmaster Dizzywig",
+      "zone": "Thousand Needles",
+      "xp": 1400
+    },
+    "1112": {
+      "name": "Parts for Kravel",
+      "zone": "Thousand Needles",
+      "xp": 1400,
+      "money": 2000
+    },
+    "1130": {
+      "name": "Melor Sends Word",
+      "zone": "Thunder Bluff"
+    },
+    "1131": {
+      "name": "Steelsnap",
+      "zone": "Thunder Bluff",
+      "xp": 2450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "1136": {
+      "name": "Frostmaw",
+      "zone": "Thunder Bluff",
+      "xp": 4250,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 200
+        }
+      ]
+    },
+    "1145": {
+      "name": "The Swarm Grows",
+      "zone": "The Barrens",
+      "xp": 1300,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "1146": {
+      "name": "The Swarm Grows",
+      "zone": "Orgrimmar",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "1147": {
+      "name": "The Swarm Grows",
+      "zone": "Thousand Needles",
+      "xp": 2750,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "1148": {
+      "name": "Parts of the Swarm",
+      "zone": "Thousand Needles",
+      "xp": 2750,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "1149": {
+      "name": "Test of Faith",
+      "zone": "Thousand Needles",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "1150": {
+      "name": "Test of Endurance",
+      "zone": "Thousand Needles",
+      "xp": 2450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "1151": {
+      "name": "Test of Strength",
+      "zone": "Thousand Needles",
+      "type": "Elite",
+      "xp": 3050,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "1152": {
+      "name": "Test of Lore",
+      "zone": "Thousand Needles",
+      "xp": 1200,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "1153": {
+      "name": "A New Ore Sample",
+      "zone": "The Barrens",
+      "xp": 2350,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "1154": {
+      "name": "Test of Lore",
+      "zone": "Thousand Needles",
+      "xp": 1850,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "1159": {
+      "name": "Test of Lore",
+      "zone": "Thousand Needles",
+      "xp": 1200,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "1164": {
+      "name": "To Steal From Thieves",
+      "zone": "Undercity",
+      "xp": 2800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1175": {
+      "name": "A Bump in the Road",
+      "zone": "Thousand Needles",
+      "xp": 2650,
+      "money": 3500
+    },
+    "1176": {
+      "name": "Load Lightening",
+      "zone": "Thousand Needles",
+      "xp": 1850,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "1178": {
+      "name": "Goblin Sponsorship",
+      "zone": "Thousand Needles",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 25
+        }
+      ]
+    },
+    "1180": {
+      "name": "Goblin Sponsorship",
+      "zone": "Thousand Needles",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 25
+        },
+        {
+          "name": "Booty Bay",
+          "value": 25
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -125
+        }
+      ]
+    },
+    "1181": {
+      "name": "Goblin Sponsorship",
+      "zone": "Thousand Needles",
+      "xp": 290
+    },
+    "1184": {
+      "name": "Parts of the Swarm",
+      "zone": "Thousand Needles",
+      "xp": 1350,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "1195": {
+      "name": "The Sacred Flame",
+      "zone": "Thunder Bluff",
+      "xp": 2550,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "1196": {
+      "name": "The Sacred Flame",
+      "zone": "Thunder Bluff",
+      "xp": 600,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "1197": {
+      "name": "The Sacred Flame",
+      "zone": "Thunder Bluff",
+      "xp": 2350,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "1358": {
+      "name": "Sample for Helbrim",
+      "zone": "Undercity",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1359": {
+      "name": "Zinge's Delivery",
+      "zone": "Undercity",
+      "xp": 110,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 10
+        }
+      ]
+    },
+    "1361": {
+      "name": "Regthar Deathgate",
+      "zone": "Desolace",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "1362": {
+      "name": "The Kolkar of Desolace",
+      "zone": "Desolace",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "1365": {
+      "name": "Khan Dez'hepah",
+      "zone": "Desolace",
+      "xp": 3450,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "1367": {
+      "name": "Magram Alliance",
+      "zone": "Desolace",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 250
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -1250
+        }
+      ]
+    },
+    "1369": {
+      "name": "Broken Tears",
+      "zone": "Desolace",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 500
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -2500
+        }
+      ]
+    },
+    "1371": {
+      "name": "Gizmo for Warug",
+      "zone": "Desolace",
+      "xp": 2050,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 1000
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -5000
+        }
+      ]
+    },
+    "1431": {
+      "name": "Alliance Relations",
+      "zone": "Orgrimmar",
+      "xp": 600,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "1432": {
+      "name": "Alliance Relations",
+      "zone": "Orgrimmar",
+      "xp": 1200,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "1433": {
+      "name": "Alliance Relations",
+      "zone": "Desolace",
+      "xp": 270
+    },
+    "1434": {
+      "name": "Befouled by Satyr",
+      "zone": "Desolace",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1435": {
+      "name": "The Burning of Spirits",
+      "zone": "Desolace",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1436": {
+      "name": "Alliance Relations",
+      "zone": "Orgrimmar",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "1480": {
+      "name": "The Corrupter",
+      "zone": "Desolace",
+      "xp": 1300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "1481": {
+      "name": "The Corrupter",
+      "zone": "Desolace",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1483": {
+      "name": "Ziz Fizziks",
+      "zone": "The Barrens",
+      "xp": 420,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 25
+        }
+      ]
+    },
+    "1486": {
+      "name": "Deviate Hides",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 3100,
+      "money": 1800
+    },
+    "1487": {
+      "name": "Deviate Eradication",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 4000,
+      "money": 2500
+    },
+    "1489": {
+      "name": "Hamuul Runetotem",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "1490": {
+      "name": "Nara Wildmane",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 120,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "1491": {
+      "name": "Smart Drinks",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 2650,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "1492": {
+      "name": "Wharfmaster Dizzywig",
+      "zone": "The Barrens",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        }
+      ]
+    },
+    "1656": {
+      "name": "A Task Unfinished",
+      "zone": "Red Cloud Mesa",
+      "xp": 110,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "1881": {
+      "name": "Speak with Anastasia",
+      "category": "Mage",
+      "xp": 85
+    },
+    "1882": {
+      "name": "The Balnir Farmstead",
+      "category": "Mage",
+      "xp": 850
+    },
+    "1884": {
+      "name": "Ju-Ju Heaps",
+      "category": "Mage",
+      "xp": 850
+    },
+    "1918": {
+      "name": "The Befouled Element",
+      "zone": "Ashenvale",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "1943": {
+      "name": "Speak with Deino",
+      "category": "Mage",
+      "xp": 210
+    },
+    "1944": {
+      "name": "Waters of Xavian",
+      "category": "Mage",
+      "xp": 2100
+    },
+    "1945": {
+      "name": "Laughing Sisters",
+      "category": "Mage",
+      "xp": 1600
+    },
+    "1946": {
+      "name": "Nether-lace Garment",
+      "category": "Mage",
+      "xp": 2100
+    },
+    "1959": {
+      "name": "Report to Anastasia",
+      "category": "Mage",
+      "xp": 110
+    },
+    "1960": {
+      "name": "Investigate the Alchemist Shop",
+      "category": "Mage",
+      "xp": 1150
+    },
+    "1961": {
+      "name": "Gathering Materials",
+      "category": "Mage",
+      "xp": 800
+    },
+    "1962": {
+      "name": "Spellfire Robes",
+      "category": "Mage",
+      "xp": 1050
+    },
+    "2161": {
+      "name": "A Peon's Burden",
+      "zone": "Durotar",
+      "xp": 110,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 25
+        }
+      ]
+    },
+    "3098": {
+      "name": "Glyphic Scroll",
+      "category": "Mage",
+      "xp": 40,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "3221": {
+      "name": "Speak with Renferrel",
+      "zone": "Silverpine Forest",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 10
+        }
+      ]
+    },
+    "3261": {
+      "name": "Jorn Skyseer",
+      "zone": "The Barrens",
+      "xp": 140,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "3281": {
+      "name": "Stolen Silver",
+      "zone": "The Barrens",
+      "xp": 1350,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "3301": {
+      "name": "Mura Runetotem",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "3366": {
+      "name": "The Glowing Shard",
+      "zone": "Wailing Caverns",
+      "xp": 2550
+    },
+    "3369": {
+      "name": "In Nightmares",
+      "zone": "The Barrens",
+      "xp": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "3376": {
+      "name": "Break Sharptusk!",
+      "zone": "Red Cloud Mesa",
+      "xp": 675,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 200
+        }
+      ]
+    },
+    "3513": {
+      "name": "The Runed Scroll",
+      "zone": "The Barrens",
+      "xp": 2550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "3514": {
+      "name": "Horde Presence",
+      "zone": "The Barrens",
+      "type": "Elite",
+      "xp": 2950,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "3741": {
+      "name": "Hilary's Necklace",
+      "zone": "Redridge Mountains",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 100
+        }
+      ]
+    },
+    "3901": {
+      "name": "Rattling the Rattlecages",
+      "zone": "Deathknell",
+      "xp": 250,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "3902": {
+      "name": "Scavenging Deathknell",
+      "zone": "Deathknell",
+      "xp": 320,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "3911": {
+      "name": "The Last Element",
+      "zone": "Blackrock Depths",
+      "type": "Elite",
+      "xp": 5450,
+      "money": 24500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "3921": {
+      "name": "Wenikee Boltbucket",
+      "zone": "The Barrens",
+      "xp": 490,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 50
+        },
+        {
+          "name": "Horde",
+          "value": 25
+        }
+      ]
+    },
+    "3922": {
+      "name": "Nugget Slugs",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        },
+        {
+          "name": "Horde",
+          "value": 50
+        }
+      ]
+    },
+    "3923": {
+      "name": "Rilli Greasygob",
+      "zone": "The Barrens",
+      "xp": 340,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 25
+        },
+        {
+          "name": "Horde",
+          "value": 10
+        }
+      ]
+    },
+    "3924": {
+      "name": "Samophlange Manual",
+      "zone": "The Barrens",
+      "xp": 1800,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        },
+        {
+          "name": "Horde",
+          "value": 75
+        }
+      ]
+    },
+    "4021": {
+      "name": "Counterattack!",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "4402": {
+      "name": "Galgar's Cactus Apple Surprise",
+      "zone": "Valley of Trials",
+      "xp": 380,
+      "money": 50,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 200
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 200
+        }
+      ]
+    },
+    "4542": {
+      "name": "Message to Freewind Post",
+      "zone": "Thousand Needles",
+      "xp": 500,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "4641": {
+      "name": "Your Place in the World",
+      "zone": "Valley of Trials",
+      "xp": 40,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "4767": {
+      "name": "Wind Rider",
+      "zone": "Thousand Needles",
+      "xp": 1750,
+      "money": 1900,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "4770": {
+      "name": "Homeward Bound",
+      "zone": "Thousand Needles",
+      "xp": 2350,
+      "money": 1900,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "4821": {
+      "name": "Alien Egg",
+      "zone": "Thousand Needles",
+      "xp": 2100,
+      "money": 1500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "4841": {
+      "name": "Pacify the Centaur",
+      "zone": "Thousand Needles",
+      "xp": 2000,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "4865": {
+      "name": "Serpent Wild",
+      "zone": "Thousand Needles",
+      "xp": 1050,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "4881": {
+      "name": "Assassination Plot",
+      "zone": "Thousand Needles",
+      "xp": 2300,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "4904": {
+      "name": "Free at Last",
+      "zone": "Thousand Needles",
+      "xp": 2350,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "4921": {
+      "name": "Lost in Battle",
+      "zone": "The Barrens",
+      "xp": 1150,
+      "money": 900,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "4966": {
+      "name": "Protect Kanati Greycloud",
+      "zone": "Thousand Needles",
+      "xp": 2300,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "5041": {
+      "name": "Supplies for the Crossroads",
+      "zone": "The Barrens",
+      "xp": 975,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "5052": {
+      "name": "Blood Shards of Agamaggan",
+      "zone": "The Barrens",
+      "xp": 1250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "5062": {
+      "name": "Sacred Fire",
+      "zone": "Thousand Needles",
+      "xp": 2200,
+      "money": 2200
+    },
+    "5064": {
+      "name": "Grimtotem Spying",
+      "zone": "Thousand Needles",
+      "xp": 2300,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "5088": {
+      "name": "Arikara",
+      "zone": "Thousand Needles",
+      "type": "Elite",
+      "xp": 2300,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "5147": {
+      "name": "WANTED: Arnak Grimtotem",
+      "zone": "Thousand Needles",
+      "xp": 2350,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "5151": {
+      "name": "Hypercapacitor Gizmo",
+      "zone": "Thousand Needles",
+      "type": "Elite",
+      "xp": 3050
+    },
+    "5361": {
+      "name": "Family Tree",
+      "zone": "Thousand Needles",
+      "xp": 2050,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "5386": {
+      "name": "Catch of the Day",
+      "zone": "Desolace",
+      "xp": 2100,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "5441": {
+      "name": "Lazy Peons",
+      "zone": "Valley of Trials",
+      "xp": 450,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 150
+        }
+      ]
+    },
+    "5481": {
+      "name": "Gordo's Task",
+      "zone": "Tirisfal Glades",
+      "xp": 230,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "5482": {
+      "name": "Doom Weed",
+      "zone": "Tirisfal Glades",
+      "xp": 550,
+      "money": 125,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "5561": {
+      "name": "Kodo Roundup",
+      "zone": "Desolace",
+      "xp": 2000,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 75
+        }
+      ]
+    },
+    "5722": {
+      "name": "Searching for the Lost Satchel",
+      "zone": "Ragefire Chasm",
+      "type": "Dungeon",
+      "xp": 1800
+    },
+    "5723": {
+      "name": "Testing an Enemy's Strength",
+      "zone": "Ragefire Chasm",
+      "type": "Dungeon",
+      "xp": 2150,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "5724": {
+      "name": "Returning the Lost Satchel",
+      "zone": "Ragefire Chasm",
+      "type": "Dungeon",
+      "xp": 2950,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "5725": {
+      "name": "The Power to Destroy...",
+      "zone": "Ragefire Chasm",
+      "type": "Dungeon",
+      "xp": 2950,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "5726": {
+      "name": "Hidden Enemies",
+      "zone": "Orgrimmar",
+      "xp": 900,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "5727": {
+      "name": "Hidden Enemies",
+      "zone": "Orgrimmar",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "5728": {
+      "name": "Hidden Enemies",
+      "zone": "Ragefire Chasm",
+      "type": "Dungeon",
+      "xp": 2350,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "5729": {
+      "name": "Hidden Enemies",
+      "zone": "Orgrimmar",
+      "xp": 110
+    },
+    "5730": {
+      "name": "Hidden Enemies",
+      "zone": "Orgrimmar",
+      "xp": 1450,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "5761": {
+      "name": "Slaying the Beast",
+      "zone": "Ragefire Chasm",
+      "type": "Dungeon",
+      "xp": 2350,
+      "money": 800
+    },
+    "5762": {
+      "name": "Hemet Nesingwary",
+      "zone": "Thousand Needles",
+      "xp": 1250,
+      "money": 3000
+    },
+    "5763": {
+      "name": "Hunting in Stranglethorn",
+      "zone": "Desolace",
+      "xp": 1250
+    },
+    "5881": {
+      "name": "Calling in the Reserves",
+      "zone": "Stonetalon Mountains",
+      "xp": 1150,
+      "money": 1200,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "6142": {
+      "name": "Clam Bait",
+      "zone": "Desolace",
+      "xp": 2750,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "6282": {
+      "name": "Harpies Threaten",
+      "zone": "Stonetalon Mountains",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6283": {
+      "name": "Bloodfury Bloodline",
+      "zone": "Stonetalon Mountains",
+      "type": "Elite",
+      "xp": 2100,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6284": {
+      "name": "Arachnophobia",
+      "zone": "Stonetalon Mountains",
+      "type": "Elite",
+      "xp": 1650,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6301": {
+      "name": "Cycle of Rebirth",
+      "zone": "Stonetalon Mountains",
+      "xp": 1400,
+      "money": 1200,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "6321": {
+      "name": "Supplying the Sepulcher",
+      "zone": "Silverpine Forest",
+      "xp": 210,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "6322": {
+      "name": "Michael Garrett",
+      "zone": "Silverpine Forest",
+      "xp": 210,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "6323": {
+      "name": "Ride to the Undercity",
+      "zone": "Silverpine Forest",
+      "xp": 420,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "6324": {
+      "name": "Return to Podrig",
+      "zone": "Silverpine Forest",
+      "xp": 1050,
+      "money": 350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "6381": {
+      "name": "New Life",
+      "zone": "Stonetalon Mountains",
+      "xp": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6382": {
+      "name": "The Ashenvale Hunt",
+      "zone": "The Barrens",
+      "xp": 390,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
+    "6383": {
+      "name": "The Ashenvale Hunt",
+      "zone": "Ashenvale"
+    },
+    "6393": {
+      "name": "Elemental War",
+      "zone": "Stonetalon Mountains",
+      "xp": 2000,
+      "money": 1800
+    },
+    "6394": {
+      "name": "Thazz'ril's Pick",
+      "zone": "Valley of Trials",
+      "xp": 450,
+      "money": 150,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 150
+        }
+      ]
+    },
+    "6395": {
+      "name": "Marla's Last Wish",
+      "zone": "Deathknell",
+      "xp": 450,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "6401": {
+      "name": "Kaya's Alive",
+      "zone": "Stonetalon Mountains",
+      "xp": 1000,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "6421": {
+      "name": "Boulderslide Ravine",
+      "zone": "Stonetalon Mountains",
+      "xp": 1350,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6441": {
+      "name": "Satyr Horns",
+      "zone": "Ashenvale",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "6442": {
+      "name": "Naga at the Zoram Strand",
+      "zone": "Ashenvale",
+      "xp": 1450,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "6461": {
+      "name": "Blood Feeders",
+      "zone": "Stonetalon Mountains",
+      "xp": 1450,
+      "money": 1100,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "6462": {
+      "name": "Troll Charm",
+      "zone": "Ashenvale",
+      "xp": 1950,
+      "money": 1700,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "6481": {
+      "name": "Earthen Arise",
+      "zone": "Stonetalon Mountains",
+      "type": "Elite",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6482": {
+      "name": "Freedom to Ruul",
+      "zone": "Ashenvale",
+      "xp": 2400,
+      "money": 1700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "6503": {
+      "name": "Ashenvale Outrunners",
+      "zone": "Ashenvale",
+      "xp": 1950,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "6504": {
+      "name": "The Lost Pages",
+      "zone": "Ashenvale",
+      "xp": 3650,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "6523": {
+      "name": "Protect Kaya",
+      "zone": "Stonetalon Mountains",
+      "xp": 1350,
+      "money": 1000
+    },
+    "6541": {
+      "name": "Report to Kadrak",
+      "zone": "The Barrens",
+      "xp": 150
+    },
+    "6542": {
+      "name": "Report to Kadrak",
+      "zone": "Stonetalon Mountains",
+      "xp": 150
+    },
+    "6543": {
+      "name": "The Warsong Reports",
+      "zone": "The Barrens",
+      "xp": 1800,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "6544": {
+      "name": "Torek's Assault",
+      "zone": "Ashenvale",
+      "xp": 2400,
+      "money": 1700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "6548": {
+      "name": "Avenge My Village",
+      "zone": "Stonetalon Mountains",
+      "xp": 1350,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "6562": {
+      "name": "Trouble in the Deeps",
+      "zone": "Blackfathom Deeps",
+      "type": "Dungeon",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 25
+        },
+        {
+          "name": "Earthen Ring",
+          "value": 100
+        }
+      ]
+    },
+    "6563": {
+      "name": "The Essence of Aku'Mai",
+      "zone": "Blackfathom Deeps",
+      "type": "Dungeon",
+      "xp": 1750,
+      "money": 1400,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        },
+        {
+          "name": "Earthen Ring",
+          "value": 150
+        }
+      ]
+    },
+    "6571": {
+      "name": "Warsong Supplies",
+      "zone": "Ashenvale",
+      "xp": 2750,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
+    "6621": {
+      "name": "King of the Foulweald",
+      "zone": "Ashenvale",
+      "xp": 2650,
+      "money": 2000
+    },
+    "6627": {
+      "name": "Test of Lore",
+      "zone": "Thousand Needles",
+      "xp": 250
+    },
+    "6629": {
+      "name": "Kill Grundig Darkcloud",
+      "zone": "Stonetalon Mountains",
+      "xp": 1350,
+      "money": 1000
+    },
+    "6641": {
+      "name": "Vorsha the Lasher",
+      "zone": "Ashenvale",
+      "xp": 2300
+    },
+    "6921": {
+      "name": "Amongst the Ruins",
+      "zone": "Blackfathom Deeps",
+      "type": "Dungeon",
+      "xp": 6550,
+      "money": 4500,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 150
+        },
+        {
+          "name": "Earthen Ring",
+          "value": 150
+        }
+      ]
+    },
+    "6962": {
+      "name": "Treats for Great-father Winter",
+      "category": "Seasonal",
+      "xp": 180,
+      "reputations": [
+        {
+          "name": "Steamwheedle Cartel",
+          "value": 25
+        }
+      ]
+    },
+    "6963": {
+      "name": "Stolen Winter Veil Treats",
+      "category": "Seasonal",
+      "xp": 180,
+      "reputations": [
+        {
+          "name": "Steamwheedle Cartel",
+          "value": 50
+        }
+      ]
+    },
+    "6964": {
+      "name": "The Reason for the Season",
+      "category": "Seasonal",
+      "xp": 75
+    },
+    "6981": {
+      "name": "The Glowing Shard",
+      "zone": "Wailing Caverns",
+      "type": "Dungeon",
+      "xp": 5150
+    },
+    "6983": {
+      "name": "You're a Mean One...",
+      "category": "Seasonal",
+      "type": "Elite",
+      "xp": 370
+    },
+    "6984": {
+      "name": "A Smokywood Pastures' Thank You!",
+      "category": "Seasonal",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Steamwheedle Cartel",
+          "value": 100
+        }
+      ]
+    },
+    "7061": {
+      "name": "The Feast of Winter Veil",
+      "category": "Seasonal",
+      "xp": 75,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 200
+        }
+      ]
+    },
+    "7321": {
+      "name": "Soothing Turtle Bisque",
+      "category": "Cooking",
+      "xp": 2500,
+      "money": 3000,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "7926": {
+      "name": "The Darkmoon Faire",
+      "zone": "Orgrimmar",
+      "xp": 75,
+      "reputations": [
+        {
+          "name": "Darkmoon Faire",
+          "value": 50
+        }
+      ]
+    },
+    "8368": {
+      "name": "Battle of Warsong Gulch",
+      "zone": "Warsong Gulch",
+      "type": "PvP",
+      "xp": 725,
+      "money": 1100,
+      "reputations": [
+        {
+          "name": "Warsong Outriders",
+          "value": 150
+        }
+      ]
+    },
+    "8426": {
+      "name": "Battle of Warsong Gulch",
+      "zone": "Warsong Gulch",
+      "type": "PvP",
+      "xp": 1200,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Warsong Outriders",
+          "value": 150
+        }
+      ]
+    },
+    "8427": {
+      "name": "Battle of Warsong Gulch",
+      "zone": "Warsong Gulch",
+      "type": "PvP",
+      "xp": 1500,
+      "money": 4500,
+      "reputations": [
+        {
+          "name": "Warsong Outriders",
+          "value": 150
+        }
+      ]
+    },
+    "8428": {
+      "name": "Battle of Warsong Gulch",
+      "zone": "Warsong Gulch",
+      "type": "PvP",
+      "money": 7000,
+      "reputations": [
+        {
+          "name": "Warsong Outriders",
+          "value": 150
+        }
+      ]
+    },
+    "8429": {
+      "name": "Battle of Warsong Gulch",
+      "zone": "Warsong Gulch",
+      "type": "PvP",
+      "xp": 6400,
+      "money": 22713,
+      "reputations": [
+        {
+          "name": "Warsong Outriders",
+          "value": 150
+        }
+      ]
+    },
+    "8430": {
+      "name": "Battle of Warsong Gulch",
+      "zone": "Warsong Gulch",
+      "type": "PvP",
+      "xp": 725,
+      "money": 24300,
+      "reputations": [
+        {
+          "name": "Warsong Outriders",
+          "value": 150
+        }
+      ]
+    },
+    "78127": {
+      "name": "The Dalaran Digest",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "78143": {
+      "name": "Secrets of the Dreamers",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "78149": {
+      "name": "Fury of the Land",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "79007": {
+      "name": "... and that note you found",
+      "zone": "The Barrens",
+      "xp": 1750,
+      "money": 700
+    },
+    "79094": {
+      "name": "The Lessons of Ta'zo",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "79095": {
+      "name": "The Apothecary's Metaphysical Primer",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "79096": {
+      "name": "Ataeric: On Arcane Curiosities",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "79097": {
+      "name": "Baxtan: On Destructive Magics",
+      "category": "Special",
+      "xp": 160,
+      "money": 125
+    },
+    "79192": {
+      "name": "Stepping Stones",
+      "zone": "The Barrens",
+      "xp": 1950,
+      "money": 400
+    },
+    "79624": {
+      "name": "Anyone Can Cook",
+      "zone": "Arathi Highlands",
+      "xp": 1550
+    },
+    "79947": {
+      "name": "Geomancy: The Stone-Cold Truth",
+      "category": "Special",
+      "xp": 280,
+      "money": 350
+    },
+    "79974": {
+      "name": "Wet Job",
+      "zone": "Stonetalon Mountains",
+      "xp": 2550,
+      "money": 3000
+    },
+    "79975": {
+      "name": "Eagle's Fist",
+      "zone": "Stonewrought Dam",
+      "xp": 2550,
+      "money": 3000
+    },
+    "79976": {
+      "name": "This Must Be The Place",
+      "zone": "Thoradin's Wall",
+      "xp": 1950,
+      "money": 800
+    },
+    "79980": {
+      "name": "Scramble",
+      "zone": "Stonetalon Mountains",
+      "xp": 200,
+      "money": 3500
+    },
+    "86576": {
+      "name": "Bloodfury Trinkets",
+      "zone": "Stonetalon Mountains",
+      "xp": 2100,
+      "money": 2000
+    },
+    "86784": {
+      "name": "Sticks and Bones",
+      "zone": "Tirisfal Glades",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "91920": {
+      "name": "Wild Eyes",
+      "zone": "Silverpine Forest",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 50
+        }
+      ]
+    },
+    "91921": {
+      "name": "Return to Quinn (Again)",
+      "zone": "Silverpine Forest",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "92401": {
+      "name": "A Frightened Request",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 4600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "92421": {
+      "name": "Light's Justice",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 4600,
+      "money": 4500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "92422": {
+      "name": "The Wrath of Rath'mael",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 4600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "92434": {
+      "name": "Blood in the Streets",
+      "zone": "Dalaran",
+      "xp": 270
+    },
+    "92460": {
+      "name": "Coming of Age",
+      "zone": "Zephras Isle",
+      "xp": 40,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 25
+        },
+        {
+          "name": "High Order",
+          "value": 25
+        }
+      ]
+    },
+    "92461": {
+      "name": "Harmony in Balance",
+      "zone": "Zephras Isle",
+      "xp": 80,
+      "money": 15,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92462": {
+      "name": "Infestation Investigation",
+      "zone": "Zephras Isle",
+      "xp": 170,
+      "money": 35,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92463": {
+      "name": "The Cirrusfly Queen",
+      "zone": "Zephras Isle",
+      "xp": 320,
+      "money": 100,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92464": {
+      "name": "Elemental Unrest",
+      "zone": "Zephras Isle",
+      "xp": 25,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92465": {
+      "name": "Agitators",
+      "zone": "Zephras Isle",
+      "xp": 250,
+      "money": 50,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92469": {
+      "name": "Return to Rorian",
+      "zone": "Zephras Isle",
+      "xp": 35
+    },
+    "92470": {
+      "name": "Foul Matriarch",
+      "zone": "Zephras Isle",
+      "xp": 550,
+      "money": 100,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92471": {
+      "name": "Aetheen of the Gales",
+      "zone": "Zephras Isle",
+      "xp": 35,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 10
+        },
+        {
+          "name": "High Order",
+          "value": 10
+        }
+      ]
+    },
+    "92472": {
+      "name": "The Next Step",
+      "zone": "Zephras Isle",
+      "xp": 230
+    },
+    "92473": {
+      "name": "Aggressive Encroachment",
+      "zone": "Zephras Isle",
+      "xp": 360,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92514": {
+      "name": "Welcome to Shen'dar Village",
+      "zone": "Zephras Isle",
+      "xp": 140,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "92515": {
+      "name": "The Problem With Prideclaws",
+      "zone": "Zephras Isle",
+      "xp": 550,
+      "money": 125,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92516": {
+      "name": "Hippogryph Harassment",
+      "zone": "Zephras Isle",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92517": {
+      "name": "The Criminal Element",
+      "zone": "Zephras Isle",
+      "xp": 480,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92528": {
+      "name": "Among the Faithful",
+      "zone": "Zephras Isle",
+      "xp": 350
+    },
+    "92529": {
+      "name": "Falaath Village",
+      "zone": "Zephras Isle",
+      "xp": 350
+    },
+    "92544": {
+      "name": "Al'Aketh Thugs",
+      "zone": "Zephras Isle",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92550": {
+      "name": "Havoc in the Highlands",
+      "zone": "Zephras Isle",
+      "xp": 700,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92551": {
+      "name": "Stolen Supplies",
+      "zone": "Zephras Isle",
+      "xp": 525,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92553": {
+      "name": "Restocking the Larders",
+      "zone": "Zephras Isle",
+      "xp": 410,
+      "money": 65,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92579": {
+      "name": "To Valanaar",
+      "zone": "Zephras Isle",
+      "xp": 180,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 10
+        },
+        {
+          "name": "High Order",
+          "value": 10
+        }
+      ]
+    },
+    "92595": {
+      "name": "The Windshapers",
+      "zone": "Zephras Isle",
+      "xp": 140,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "92640": {
+      "name": "Desperate Times",
+      "zone": "Zephras Isle",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92642": {
+      "name": "Disrupting Logistics",
+      "zone": "Zephras Isle",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92643": {
+      "name": "The Turncoat",
+      "zone": "Zephras Isle",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92644": {
+      "name": "Unfortunate News",
+      "zone": "Zephras Isle",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 10
+        },
+        {
+          "name": "High Order",
+          "value": 10
+        }
+      ]
+    },
+    "92645": {
+      "name": "Breaking the Breaker",
+      "zone": "Zephras Isle",
+      "xp": 650,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "92646": {
+      "name": "Confront Lorthuna",
+      "zone": "Zephras Isle",
+      "xp": 460,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 100
+        }
+      ]
+    },
+    "92679": {
+      "name": "Blood Tithe",
+      "zone": "Zephras Isle",
+      "xp": 390
+    },
+    "92682": {
+      "name": "Make Yourself Useful",
+      "zone": "Zephras Isle",
+      "xp": 775
+    },
+    "92683": {
+      "name": "Flutterfly Dust",
+      "zone": "Zephras Isle",
+      "xp": 600
+    },
+    "92684": {
+      "name": "Ornery Ornery Galestriders",
+      "zone": "Zephras Isle",
+      "xp": 600
+    },
+    "92685": {
+      "name": "The Hills Have Eyes",
+      "zone": "Zephras Isle",
+      "xp": 775
+    },
+    "92693": {
+      "name": "Standing Our Ground",
+      "zone": "Zephras Isle",
+      "xp": 200
+    },
+    "92698": {
+      "name": "What Is My Purpose?",
+      "zone": "Zephras Isle",
+      "xp": 200
+    },
+    "92700": {
+      "name": "The Grand Skyseer",
+      "zone": "Zephras Isle",
+      "xp": 80,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "92703": {
+      "name": "Deliver the News",
+      "zone": "Zephras Isle",
+      "xp": 600,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 100
+        },
+        {
+          "name": "High Order",
+          "value": 100
+        }
+      ]
+    },
+    "92706": {
+      "name": "WANTED: Bruuz",
+      "zone": "The Barrens",
+      "type": "Elite",
+      "xp": 1950,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "92708": {
+      "name": "A Grand Adventure",
+      "zone": "Zephras Isle",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 10
+        }
+      ]
+    },
+    "92743": {
+      "name": "A Conqueror's Crown",
+      "zone": "Desolace",
+      "xp": 3150,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 1000
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -5000
+        }
+      ]
+    },
+    "92871": {
+      "name": "In Service of Zephras",
+      "zone": "Zephras Isle",
+      "xp": 220,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "92880": {
+      "name": "Return to Valanaar",
+      "zone": "Zephras Isle",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 25
+        },
+        {
+          "name": "High Order",
+          "value": 25
+        }
+      ]
+    },
+    "92881": {
+      "name": "The High Elder's Request",
+      "zone": "Zephras Isle",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 10
+        },
+        {
+          "name": "High Order",
+          "value": 10
+        }
+      ]
+    },
+    "92947": {
+      "name": "Making Our Move",
+      "zone": "Zephras Isle",
+      "xp": 900,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93036": {
+      "name": "Infiltrating the Cult",
+      "zone": "Zephras Isle",
+      "xp": 70,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93065": {
+      "name": "Prepare for Battle",
+      "zone": "Zephras Isle",
+      "xp": 460
+    },
+    "93090": {
+      "name": "What Comes Next",
+      "zone": "Zephras Isle",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 25
+        }
+      ]
+    },
+    "93159": {
+      "name": "The Strange Hermit",
+      "zone": "Zephras Isle",
+      "xp": 230
+    },
+    "93160": {
+      "name": "The Forest's Bounty",
+      "zone": "Zephras Isle",
+      "xp": 675
+    },
+    "93161": {
+      "name": "The Ancient Hilt",
+      "zone": "Zephras Isle"
+    },
+    "93165": {
+      "name": "Mercy Falls on Deaf Ears",
+      "zone": "Zephras Isle",
+      "xp": 900,
+      "money": 400,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 1000
+        }
+      ]
+    },
+    "93172": {
+      "name": "Free the Hollows",
+      "zone": "Zephras Isle",
+      "xp": 675
+    },
+    "93224": {
+      "name": "Carved Centaur Totems",
+      "zone": "Desolace",
+      "xp": 2350
+    },
+    "93225": {
+      "name": "Carved Centaur Totems",
+      "zone": "Desolace",
+      "xp": 2350
+    },
+    "93226": {
+      "name": "Buying Friendship: Magram",
+      "zone": "Desolace",
+      "xp": 390,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 3000
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -15000
+        }
+      ]
+    },
+    "93227": {
+      "name": "Buying Friendship: Gelkis",
+      "zone": "Desolace",
+      "xp": 390,
+      "reputations": [
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": 3000
+        },
+        {
+          "name": "Magram Clan Centaur",
+          "value": -15000
+        }
+      ]
+    },
+    "93317": {
+      "name": "Crab Season",
+      "zone": "Zephras Isle",
+      "xp": 600,
+      "money": 200
+    },
+    "93318": {
+      "name": "WANTED: Vulgara the Insatiable",
+      "zone": "Zephras Isle",
+      "type": "Elite",
+      "xp": 775,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93319": {
+      "name": "Pilfered Windstones",
+      "zone": "Zephras Isle",
+      "xp": 480,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93320": {
+      "name": "Tower Defense",
+      "zone": "Zephras Isle",
+      "xp": 440,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93552": {
+      "name": "Harvesting Windstones",
+      "zone": "Zephras Isle",
+      "xp": 360,
+      "money": 75,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93680": {
+      "name": "Key to the City",
+      "zone": "Dalaran"
+    },
+    "93735": {
+      "name": "The Broken Construct",
+      "zone": "Zephras Isle",
+      "xp": 600,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 100
+        }
+      ]
+    },
+    "93736": {
+      "name": "Unwelcome Spirits",
+      "zone": "Zephras Isle",
+      "xp": 775,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "93737": {
+      "name": "The Broken Construct",
+      "zone": "Zephras Isle",
+      "xp": 775,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 100
+        }
+      ]
+    },
+    "93738": {
+      "name": "The Broken Construct",
+      "zone": "Zephras Isle",
+      "xp": 600,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 100
+        }
+      ]
+    },
+    "93740": {
+      "name": "Blood for Blood",
+      "zone": "Zephras Isle",
+      "xp": 650,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "93746": {
+      "name": "A Firm Response",
+      "zone": "Zephras Isle",
+      "xp": 600,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        }
+      ]
+    },
+    "93835": {
+      "name": "Confront Lorthuna",
+      "zone": "Zephras Isle",
+      "xp": 460,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 150
+        },
+        {
+          "name": "High Order",
+          "value": 150
+        }
+      ]
+    },
+    "93836": {
+      "name": "The Fate of Zephras",
+      "zone": "Zephras Isle",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 25
+        }
+      ]
+    },
+    "93926": {
+      "name": "The Western Watch",
+      "zone": "Zephras Isle",
+      "xp": 350,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93927": {
+      "name": "A Last Request",
+      "zone": "Zephras Isle",
+      "xp": 525,
+      "money": 225,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93948": {
+      "name": "Deliver the Signet",
+      "zone": "Zephras Isle",
+      "xp": 390,
+      "money": 150,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93949": {
+      "name": "Bugged",
+      "zone": "Zephras Isle",
+      "xp": 700,
+      "money": 225
+    },
+    "93951": {
+      "name": "A Little Beauty",
+      "zone": "Zephras Isle",
+      "xp": 480,
+      "money": 125,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "93958": {
+      "name": "The Inner Sanctum",
+      "zone": "Zephras Isle",
+      "xp": 900,
+      "money": 500,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "94213": {
+      "name": "Craftsman's Writ: Lesser Mana Potion",
+      "zone": "Crafting",
+      "reputations": [
+        {
+          "name": "Azeroth Commerce Authority",
+          "value": 175
+        },
+        {
+          "name": "Durotar Supply and Logistics",
+          "value": 175
+        }
+      ]
+    },
+    "94411": {
+      "name": "Meddlesome Mages",
+      "zone": "Zephras Isle",
+      "xp": 410,
+      "money": 100,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 100
+        }
+      ]
+    },
+    "94414": {
+      "name": "The Anchors of Zephras",
+      "zone": "Zephras Isle",
+      "xp": 85,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 10
+        },
+        {
+          "name": "High Order",
+          "value": 10
+        }
+      ]
+    },
+    "94484": {
+      "name": "Unnerving Silence",
+      "zone": "Zephras Isle",
+      "xp": 220,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 100
+        }
+      ]
+    },
+    "94485": {
+      "name": "Tears of the Lady",
+      "zone": "Zephras Isle",
+      "xp": 230,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 500
+        }
+      ]
+    },
+    "94486": {
+      "name": "Feathers for Binding",
+      "zone": "Zephras Isle",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 500
+        }
+      ]
+    },
+    "94487": {
+      "name": "Unwanted and Unworthy",
+      "zone": "Zephras Isle",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 500
+        }
+      ]
+    },
+    "94488": {
+      "name": "The Ties That Bind",
+      "zone": "Zephras Isle",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 1000
+        }
+      ]
+    },
+    "94489": {
+      "name": "The Wounds of Betrayal",
+      "zone": "Zephras Isle",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 500
+        }
+      ]
+    },
+    "94490": {
+      "name": "Ripped Missive",
+      "zone": "Zephras Isle",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 500
+        }
+      ]
+    },
+    "94491": {
+      "name": "The Fate of the Den",
+      "zone": "Zephras Isle",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Nightclaw Druids",
+          "value": 500
+        }
+      ]
+    },
+    "94568": {
+      "name": "The Cult's True Plans",
+      "zone": "Zephras Isle",
+      "xp": 440,
+      "money": 400,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "94872": {
+      "name": "Buying Friendship: Magram",
+      "zone": "Desolace",
+      "xp": 390,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 3000
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -15000
+        }
+      ]
+    },
+    "94873": {
+      "name": "Buying Friendship: Gelkis",
+      "zone": "Desolace",
+      "xp": 390,
+      "reputations": [
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": 3000
+        },
+        {
+          "name": "Magram Clan Centaur",
+          "value": -15000
+        }
+      ]
+    },
+    "94896": {
+      "name": "Aid For The Refugees",
+      "zone": "Zephras Isle",
+      "xp": 875
+    },
+    "94897": {
+      "name": "The Fate of a Loved One",
+      "zone": "Zephras Isle",
+      "xp": 875
+    },
+    "95189": {
+      "name": "Crest of Lordaeron",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 6200
+    },
+    "95204": {
+      "name": "Crest of Lordaeron",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 5450
+    },
+    "95216": {
+      "name": "The New Plague",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 5450
+    },
+    "95314": {
+      "name": "That Shadowvale Green Elixir",
+      "zone": "Tirisfal Glades",
+      "xp": 850,
+      "money": 350,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "95328": {
+      "name": "Whispering Horror Residue",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "money": 600,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "95349": {
+      "name": "The Earthen Ring",
+      "zone": "Zephras Isle",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Earthen Ring",
+          "value": 100
+        }
+      ]
+    },
+    "95494": {
+      "name": "Bruised Pride and Lion Hides",
+      "zone": "The Barrens",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "95495": {
+      "name": "The Hermit Tanner",
+      "zone": "The Barrens",
+      "xp": 140,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 10
+        }
+      ]
+    },
+    "95507": {
+      "name": "Vrang's Game",
+      "zone": "The Barrens",
+      "xp": 1000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "95508": {
+      "name": "Unwelcome Guests",
+      "zone": "The Barrens",
+      "xp": 1350,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "95621": {
+      "name": "Trouble in the Valley",
+      "zone": "The Barrens",
+      "xp": 1000,
+      "money": 1000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "95697": {
+      "name": "Changing Tastes",
+      "zone": "Excavation Site: Wetlands",
+      "type": "Dungeon",
+      "xp": 6950
+    },
+    "95774": {
+      "name": "Her Name Is Olgra",
+      "zone": "The Barrens",
+      "xp": 1550,
+      "money": 900
+    },
+    "95805": {
+      "name": "Grace of An'she and Mu'sha",
+      "zone": "Red Cloud Mesa",
+      "xp": 360,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "95883": {
+      "name": "The Tortured Soul",
+      "zone": "Silverpine Forest",
+      "xp": 1400
+    },
+    "95884": {
+      "name": "The Offering Stone",
+      "zone": "Silverpine Forest",
+      "xp": 190
+    },
+    "95885": {
+      "name": "The Offering of Blood",
+      "zone": "Silverpine Forest",
+      "type": "Elite",
+      "xp": 1850
+    },
+    "95981": {
+      "name": "Watching the Roads",
+      "zone": "Silverpine Forest",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "95998": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96047": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96050": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96057": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96059": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96101": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96102": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96130": {
+      "name": "Chakuyak",
+      "zone": "Mulgore",
+      "xp": 340,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 50
+        }
+      ]
+    },
+    "96241": {
+      "name": "Talkin' bout Toxins, Mon",
+      "zone": "Mulgore",
+      "xp": 2350,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        },
+        {
+          "name": "Earthen Ring",
+          "value": 100
+        }
+      ]
+    },
+    "96259": {
+      "name": "Defending the Dead",
+      "zone": "Mulgore",
+      "xp": 2350,
+      "reputations": [
+        {
+          "name": "Earthen Ring",
+          "value": 150
+        },
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "96260": {
+      "name": "Stronger than Steel",
+      "zone": "Mulgore",
+      "xp": 1750,
+      "reputations": [
+        {
+          "name": "Earthen Ring",
+          "value": 100
+        },
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "96261": {
+      "name": "The Broodmother",
+      "zone": "Mulgore",
+      "type": "Elite",
+      "xp": 3050
+    },
+    "96294": {
+      "name": "A Darker Truth",
+      "zone": "Mulgore",
+      "xp": 1850,
+      "money": 1400,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Earthen Ring",
+          "value": 100
+        },
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "96604": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96605": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96606": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96607": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96608": {
+      "name": "The Great Outdoors",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96626": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96627": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96628": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96629": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96630": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96634": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96638": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96646": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96652": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96655": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96656": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96658": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96659": {
+      "name": "The Adventurer",
+      "category": "Camping",
+      "xp": 410
+    },
+    "96661": {
+      "name": "Camping 101: Cooking",
+      "category": "Camping",
+      "xp": 270
+    },
+    "96821": {
+      "name": "Legging It",
+      "zone": "Durotar",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "96822": {
+      "name": "For Honor",
+      "zone": "Durotar",
+      "xp": 480,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "96825": {
+      "name": "This Fruit Could Bite Back",
+      "zone": "Durotar",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "96873": {
+      "name": "A Pain in the Neck",
+      "zone": "Durotar",
+      "xp": 525,
+      "money": 110,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "96876": {
+      "name": "Ukor's Lost Pack",
+      "zone": "Durotar",
+      "type": "Elite",
+      "xp": 875,
+      "money": 110,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "96877": {
+      "name": "Halikor's Hoof",
+      "zone": "Durotar",
+      "xp": 1150,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "96895": {
+      "name": "The Argent Emissary",
+      "zone": "Tirisfal Glades",
+      "xp": 460,
+      "money": 250,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        }
+      ]
+    },
+    "96896": {
+      "name": "A Righteous Cause",
+      "zone": "Tirisfal Glades",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        }
+      ]
+    },
+    "96897": {
+      "name": "The Cult of the Damned",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        }
+      ]
+    },
+    "96898": {
+      "name": "Remnants of War",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        }
+      ]
+    },
+    "96899": {
+      "name": "Bandarion Keep",
+      "zone": "Tirisfal Glades",
+      "xp": 460,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        }
+      ]
+    },
+    "97003": {
+      "name": "Chol'aruk the Ravener",
+      "zone": "The Barrens",
+      "type": "Elite",
+      "xp": 4100,
+      "money": 5000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        },
+        {
+          "name": "Ratchet",
+          "value": 150
+        }
+      ]
+    },
+    "97223": {
+      "name": "Bloodtalon Matriarch",
+      "zone": "Durotar",
+      "xp": 775,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "97225": {
+      "name": "Forgotten Loa Idols",
+      "zone": "Durotar",
+      "xp": 775,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "97242": {
+      "name": "Yelmak's Medley",
+      "zone": "Orgrimmar",
+      "xp": 110
+    },
+    "97246": {
+      "name": "Meal Appeal",
+      "zone": "Orgrimmar",
+      "xp": 110
+    },
+    "97249": {
+      "name": "Favorite Food",
+      "zone": "Orgrimmar",
+      "xp": 110
+    },
+    "97250": {
+      "name": "Wrongly Blamed, Justly Corrected",
+      "zone": "The Barrens",
+      "type": "Elite",
+      "xp": 2300
+    },
+    "97253": {
+      "name": "Parts and Pieces",
+      "zone": "The Barrens",
+      "xp": 1050,
+      "money": 700,
+      "reputations": [
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "97265": {
+      "name": "Hate the Hatefury",
+      "zone": "Desolace",
+      "xp": 2650,
+      "money": 3500
+    },
+    "97275": {
+      "name": "Whuut's the Rush",
+      "zone": "Orgrimmar",
+      "xp": 800
+    },
+    "97279": {
+      "name": "Wayward Weapons",
+      "zone": "Valley of Trials",
+      "xp": 170,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "97281": {
+      "name": "A Simmering Storm",
+      "zone": "Durotar",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        },
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "97282": {
+      "name": "Stormy Potential",
+      "zone": "Durotar",
+      "xp": 850,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        },
+        {
+          "name": "Ratchet",
+          "value": 100
+        }
+      ]
+    },
+    "97286": {
+      "name": "Research Access",
+      "category": "Mage"
+    },
+    "97288": {
+      "name": "Unending Torment",
+      "zone": "Ruins of Lordaeron",
+      "type": "Dungeon",
+      "xp": 3450
+    },
+    "97289": {
+      "name": "Unending Torment",
+      "zone": "Ruins of Lordaeron",
+      "xp": 1650,
+      "money": 1300
+    },
+    "97290": {
+      "name": "Unending Torment",
+      "zone": "Undercity",
+      "xp": 1650,
+      "money": 1300
+    },
+    "97291": {
+      "name": "Unending Torment",
+      "zone": "Ruins of Lordaeron",
+      "xp": 1650,
+      "money": 1300
+    },
+    "97292": {
+      "name": "Unending Torment",
+      "zone": "Ruins of Lordaeron",
+      "xp": 1650,
+      "money": 1300
+    },
+    "97326": {
+      "name": "Rocks to Rests",
+      "zone": "Orgrimmar",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        }
+      ]
+    },
+    "97328": {
+      "name": "Anything of Value",
+      "zone": "Stranglethorn Vale",
+      "xp": 2750,
+      "money": 1800
+    },
+    "97485": {
+      "name": "Traditions of the Bluff",
+      "zone": "Thunder Bluff",
+      "xp": 420,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "97538": {
+      "name": "Pigments for Paints",
+      "zone": "Stonetalon Mountains",
+      "xp": 2100,
+      "money": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "97558": {
+      "name": "Hides for the Forsaken",
+      "zone": "Tirisfal Glades",
+      "xp": 650,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 75
+        }
+      ]
+    },
+    "97891": {
+      "name": "Prompt Potion Runner",
+      "zone": "Undercity",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "97901": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97903": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97904": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97917": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97919": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97920": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97925": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97929": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97931": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97932": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97937": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97940": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97942": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97943": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97950": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97953": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97955": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97956": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97961": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97965": {
+      "name": "Camping 101: First Aid",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97967": {
+      "name": "Camping 101: Fishing",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97972": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97973": {
+      "name": "Camping 101: Tailoring",
+      "category": "Camping",
+      "xp": 270
+    },
+    "97985": {
+      "name": "Thundering Hearts",
+      "zone": "Undercity",
+      "type": "Elite",
+      "xp": 3300,
+      "money": 6500,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 150
+        }
+      ]
+    },
+    "98069": {
+      "name": "Stolen Freewind Supplies",
+      "zone": "Thousand Needles",
+      "xp": 2450,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "98070": {
+      "name": "Stop the Screeching",
+      "zone": "Thousand Needles",
+      "xp": 2450,
+      "money": 2500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "98093": {
+      "name": "Field to Clear",
+      "zone": "The Barrens",
+      "xp": 1850,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "98094": {
+      "name": "Scout Support",
+      "zone": "Hillsbrad Foothills",
+      "xp": 1000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "98095": {
+      "name": "Valuable Vantages",
+      "zone": "Hillsbrad Foothills",
+      "xp": 2000,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "98247": {
+      "name": "Shipping Label",
+      "zone": "Redridge Mountains",
+      "xp": 75,
+      "reputations": [
+        {
+          "name": "Azeroth Commerce Authority",
+          "value": 2000
+        }
+      ]
+    },
+    "98248": {
+      "name": "Shipping Label",
+      "zone": "The Barrens",
+      "xp": 75,
+      "reputations": [
+        {
+          "name": "Durotar Supply and Logistics",
+          "value": 2000
+        }
+      ]
+    },
+    "98251": {
+      "name": "Never Coming Back",
+      "zone": "Thunder Bluff",
+      "xp": 1400,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "98252": {
+      "name": "A Void Path",
+      "zone": "Ashenvale",
+      "xp": 925,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "98284": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "98286": {
+      "name": "Camping 101: Enchanting",
+      "category": "Camping",
+      "xp": 270
+    },
+    "98298": {
+      "name": "Arugal's Folly",
+      "zone": "Silverpine Forest",
+      "xp": 1150,
+      "money": 800,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "98299": {
+      "name": "Stop the Spread",
+      "zone": "Silverpine Forest",
+      "xp": 1550,
+      "money": 1200,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "98372": {
+      "name": "An Unfortunate End"
+    },
+    "98389": {
+      "name": "A Light in the Darkness",
+      "zone": "Deathknell",
+      "xp": 360,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "98424": {
+      "name": "Fizsprocket's Notes",
+      "zone": "Mulgore",
+      "xp": 850,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "98427": {
+      "name": "Ceasing Operations",
+      "zone": "Mulgore",
+      "type": "Elite",
+      "xp": 1150,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
+        }
+      ]
+    },
+    "98430": {
+      "name": "The Longwalkers",
+      "zone": "Mulgore",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "98512": {
+      "name": "Al'Aketh Assassins",
+      "zone": "Zephras Isle",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Windshapers",
+          "value": 50
+        },
+        {
+          "name": "High Order",
+          "value": 50
+        }
+      ]
+    },
+    "98545": {
+      "name": "Leonid's Letter",
+      "zone": "Tirisfal Glades",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 100
+        }
+      ]
+    },
+    "99048": {
+      "name": "A Missing Hand",
+      "zone": "Durotar",
+      "xp": 80,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 10
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 10
+        }
+      ]
+    },
+    "99049": {
+      "name": "Threat from Below",
+      "zone": "Durotar",
+      "xp": 390,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 50
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 50
+        }
+      ]
+    },
+    "99051": {
+      "name": "Threat from Below",
+      "zone": "Durotar",
+      "xp": 875,
+      "money": 300,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "99052": {
+      "name": "Threat from Below",
+      "zone": "Durotar",
+      "type": "Elite",
+      "xp": 1100,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "99079": {
+      "name": "Longwalker Malah",
+      "zone": "Mulgore",
+      "xp": 80,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "99080": {
+      "name": "Drive Them Out",
+      "zone": "Mulgore",
+      "xp": 875,
+      "money": 200,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "99081": {
+      "name": "Grim Tidings",
+      "zone": "Mulgore",
+      "xp": 80,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "99082": {
+      "name": "The High Chieftain",
+      "zone": "Mulgore",
+      "xp": 90,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "99101": {
+      "name": "Our Ancient Enemy",
+      "zone": "Mulgore",
+      "xp": 80,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 10
+        }
+      ]
+    },
+    "99108": {
+      "name": "Sparring Match",
+      "zone": "Mulgore",
+      "xp": 270,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 75
+        }
+      ]
+    },
+    "99123": {
+      "name": "Lost in the Shadows",
+      "zone": "Durotar",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        },
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "99134": {
+      "name": "Discipline",
+      "zone": "Tirisfal Glades",
+      "xp": 410,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99141": {
+      "name": "Patience",
+      "zone": "Tirisfal Glades",
+      "xp": 410,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99142": {
+      "name": "Tomb Weed",
+      "zone": "Tirisfal Glades",
+      "xp": 875,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99144": {
+      "name": "Seeking Refuge",
+      "zone": "Tirisfal Glades",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99152": {
+      "name": "As Above, So Below",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99153": {
+      "name": "The One That Got Away",
+      "zone": "Tirisfal Glades",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99156": {
+      "name": "Rear Guard Patrol",
+      "zone": "Tirisfal Glades",
+      "type": "Elite",
+      "xp": 900,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "99411": {
+      "name": "Kyle's Gone Missing!",
+      "zone": "Mulgore",
+      "xp": 625,
+      "money": 175,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    }
+  }
+}

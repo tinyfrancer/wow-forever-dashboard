@@ -1,0 +1,65 @@
+{
+  "since": "2026-12-21T23:46:07.366Z",
+  "entries": {
+    "3342": {
+      "level": 15,
+      "icon": "item-3342.jpg"
+    },
+    "3739": {
+      "level": 25,
+      "icon": "item-3739.jpg"
+    },
+    "4320": {
+      "level": 25,
+      "icon": "item-4320.jpg"
+    },
+    "4326": {
+      "level": 37,
+      "icon": "item-4326.jpg"
+    },
+    "5250": {
+      "level": 28,
+      "icon": "item-5250.jpg"
+    },
+    "7050": {
+      "level": 32,
+      "icon": "item-7050.jpg"
+    },
+    "7054": {
+      "level": 38,
+      "icon": "item-7054.jpg"
+    },
+    "7057": {
+      "level": 36,
+      "icon": "item-7057.jpg"
+    },
+    "7064": {
+      "level": 42,
+      "icon": "item-7064.jpg"
+    },
+    "10009": {
+      "level": 43,
+      "icon": "item-10009.jpg"
+    },
+    "16975": {
+      "level": 27,
+      "icon": "item-16975.jpg"
+    },
+    "16981": {
+      "level": 20,
+      "icon": "item-16981.jpg"
+    },
+    "276895": {
+      "level": 30,
+      "icon": "item-276895.jpg"
+    },
+    "281265": {
+      "level": 20,
+      "icon": "item-281265.jpg"
+    },
+    "281673": {
+      "level": 28,
+      "icon": "item-281673.jpg"
+    }
+  }
+}
