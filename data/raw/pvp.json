@@ -1,0 +1,31 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/pvp-summary?namespace=profile-forever-us"
+    }
+  },
+  "pvp_map_statistics": [
+    {
+      "world_map": {
+        "name": "Warsong Gulch",
+        "id": 489
+      },
+      "match_statistics": {
+        "played": 2,
+        "won": 1,
+        "lost": 1
+      }
+    }
+  ],
+  "honorable_kills": 123,
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil?namespace=profile-forever-us"
+    },
+    "name": "Rommoirak",
+    "id": 662178,
+    "surname": "Bombadil",
+    "slug": "rommoirak-bombadil"
+  },
+  "pvp_rank": 0
+}

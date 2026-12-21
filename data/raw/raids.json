@@ -1,0 +1,16 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/encounters/raids?namespace=profile-forever-us"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil?namespace=profile-forever-us"
+    },
+    "name": "Rommoirak",
+    "id": 662178,
+    "surname": "Bombadil",
+    "slug": "rommoirak-bombadil"
+  }
+}

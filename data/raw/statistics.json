@@ -1,0 +1,184 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/statistics?namespace=profile-forever-us"
+    }
+  },
+  "health": 1212,
+  "power": 2706,
+  "power_type": {
+    "key": {
+      "href": "https://us.api.blizzard.com/data/wow/power-type/0?namespace=static-1.60.1_70399-forever-us"
+    },
+    "name": "Mana",
+    "id": 0
+  },
+  "speed": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "strength": {
+    "base": 24,
+    "effective": 27
+  },
+  "agility": {
+    "base": 26,
+    "effective": 33
+  },
+  "intellect": {
+    "base": 76,
+    "effective": 145
+  },
+  "stamina": {
+    "base": 34,
+    "effective": 61
+  },
+  "melee_crit": {
+    "rating_bonus": 0,
+    "value": 2.4819002,
+    "rating_normalized": 0
+  },
+  "melee_haste": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "mastery": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "bonus_armor": 0,
+  "lifesteal": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "versatility": 0,
+  "versatility_damage_done_bonus": 0,
+  "versatility_healing_done_bonus": 0,
+  "versatility_damage_taken_bonus": 0,
+  "avoidance": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "attack_power": 17,
+  "main_hand_damage_min": 38.52143,
+  "main_hand_damage_max": 56.52143,
+  "main_hand_speed": 2.9,
+  "main_hand_dps": 16.3867,
+  "off_hand_damage_min": 1.7142859,
+  "off_hand_damage_max": 1.7142859,
+  "off_hand_speed": 2,
+  "off_hand_dps": 0.8571429,
+  "spell_power": 98,
+  "spell_penetration": 0,
+  "spell_crit": {
+    "rating_bonus": 0,
+    "value": 4.4195,
+    "rating_normalized": 0
+  },
+  "mana_regen": 88,
+  "mana_regen_combat": 0,
+  "armor": {
+    "base": 0,
+    "effective": 370
+  },
+  "dodge": {
+    "rating_bonus": 0,
+    "value": 4.7219,
+    "rating_normalized": 0
+  },
+  "parry": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "block": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "ranged_crit": {
+    "rating_bonus": 0,
+    "value": 4.6419,
+    "rating_normalized": 0
+  },
+  "ranged_haste": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "spell_haste": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil?namespace=profile-forever-us"
+    },
+    "name": "Rommoirak",
+    "id": 662178,
+    "surname": "Bombadil",
+    "slug": "rommoirak-bombadil"
+  },
+  "spirit": {
+    "base": 80,
+    "effective": 91
+  },
+  "defense": {
+    "base": 175,
+    "effective": 175
+  },
+  "fire_resistance": {
+    "base": 0,
+    "effective": 0
+  },
+  "shadow_resistance": {
+    "base": 0,
+    "effective": 0
+  },
+  "nature_resistance": {
+    "base": 0,
+    "effective": 0
+  },
+  "arcane_resistance": {
+    "base": 0,
+    "effective": 0
+  },
+  "frost_resistance": {
+    "base": 0,
+    "effective": 0
+  },
+  "movement_speed": 100,
+  "ranged_attack_power": 0,
+  "ranged_damage_min": 28,
+  "ranged_damage_max": 52,
+  "expertise": 0,
+  "off_hand_expertise": 0,
+  "armor_penetration": 0,
+  "spell_healing": 98,
+  "melee_hit": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "off_hand_hit": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "ranged_hit": {
+    "rating_bonus": 0,
+    "value": 0,
+    "rating_normalized": 0
+  },
+  "spell_hit": {
+    "rating_bonus": 0,
+    "value": 6,
+    "rating_normalized": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/character-media?namespace=profile-forever-us"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil?namespace=profile-forever-us"
+    },
+    "name": "Rommoirak",
+    "id": 662178,
+    "surname": "Bombadil",
+    "slug": "rommoirak-bombadil"
+  },
+  "assets": [
+    {
+      "key": "main-raw",
+      "value": "https://render.worldofwarcraft.com/forever-us/character/6796/162/662178-main-raw.png"
+    },
+    {
+      "key": "main-sd-raw",
+      "value": "https://render.worldofwarcraft.com/forever-us/character/6796/162/662178-main-sd-raw.png"
+    },
+    {
+      "key": "avatar",
+      "value": "https://render.worldofwarcraft.com/forever-us/character/6796/162/662178-avatar.jpg"
+    },
+    {
+      "key": "avatar-sd",
+      "value": "https://render.worldofwarcraft.com/forever-us/character/6796/162/662178-avatar-sd.jpg"
+    }
+  ]
+}

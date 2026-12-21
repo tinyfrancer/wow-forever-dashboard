@@ -1,0 +1,241 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/specializations?namespace=profile-forever-us"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil?namespace=profile-forever-us"
+    },
+    "name": "Rommoirak",
+    "id": 662178,
+    "surname": "Bombadil",
+    "slug": "rommoirak-bombadil"
+  },
+  "specialization_groups": [
+    {
+      "is_active": true,
+      "specializations": [
+        {
+          "specialization": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/playable-specialization/8?namespace=static-1.60.1_70399-forever-us"
+            },
+            "name": "Fire",
+            "id": 8
+          },
+          "talents": [
+            {
+              "talent": {
+                "name": "Incineration",
+                "id": 135326
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Incineration",
+                  "id": 18459
+                },
+                "description": "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 4%.",
+                "cast_time": "Passive"
+              },
+              "talent_rank": 2
+            },
+            {
+              "talent": {
+                "name": "Accelerant",
+                "id": 135325
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Accelerant",
+                  "id": 11069
+                },
+                "description": "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.5 sec.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 5
+            },
+            {
+              "talent": {
+                "name": "Ignite",
+                "id": 135324
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Ignite",
+                  "id": 11119
+                },
+                "description": "Your critical strikes from Fire damage spells cause the target to burn for an additional 40% of your spell's damage over 4 sec.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 5
+            },
+            {
+              "talent": {
+                "name": "Flame Throwing",
+                "id": 135323
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Flame Throwing",
+                  "id": 11100
+                },
+                "description": "Increases the range of your Fire spells by 6 yards.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 2
+            },
+            {
+              "talent": {
+                "name": "Burning Soul",
+                "id": 135319
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Burning Soul",
+                  "id": 11083
+                },
+                "description": "Gives your Fire spells a 70% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 30%.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 3
+            },
+            {
+              "talent": {
+                "name": "Pyroblast",
+                "id": 135320
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Pyroblast",
+                  "id": 11366
+                },
+                "description": "Hurls an immense fiery boulder that causes 215 to 237 Fire damage and an additional 111 Fire damage over 12 sec.",
+                "cast_time": "6 sec cast",
+                "power_cost": "125 Mana",
+                "range": "35 yd range"
+              },
+              "talent_rank": 1
+            },
+            {
+              "talent": {
+                "name": "Improved Fire Blast",
+                "id": 135327
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Improved Fire Blast",
+                  "id": 11078
+                },
+                "description": "Reduces the cooldown of your Fire Blast spell by 2 sec and increases its range by 15 yards.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 2
+            },
+            {
+              "talent": {
+                "name": "Heating Up",
+                "id": 135316
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Heating Up",
+                  "id": 400624
+                },
+                "description": "Non-periodic critical strikes with Fireball, Frostfire Bolt, Fire Blast, and Scorch reduce the cast time of your next Pyroblast cast within 20 sec by 25%, stacking up to 3 times. Fire Blast grants an additional stack every time it deals damage.",
+                "cast_time": "Passive"
+              },
+              "talent_rank": 1
+            },
+            {
+              "talent": {
+                "name": "Critical Mass",
+                "id": 135314
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Critical Mass",
+                  "id": 11115
+                },
+                "description": "Increases the critical strike chance of your Fire spells by 6%.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 3
+            },
+            {
+              "talent": {
+                "name": "Blast Wave",
+                "id": 135313
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Blast Wave",
+                  "id": 11113
+                },
+                "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 169 to 199 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
+                "cast_time": "Instant",
+                "power_cost": "215 Mana",
+                "cooldown": "45 sec cooldown"
+              },
+              "talent_rank": 1
+            },
+            {
+              "talent": {
+                "name": "Fire Power",
+                "id": 135312
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Fire Power",
+                  "id": 11124
+                },
+                "description": "Increases the damage done by your Fire spells by 1% per your Fire effects on the target, up to a maximum increase of 4%. Effects which mix multiple schools of magic do not qualify.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 1
+            }
+          ],
+          "specialization_name": "Fire",
+          "spent_points": 26
+        },
+        {
+          "specialization": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/playable-specialization/6?namespace=static-1.60.1_70399-forever-us"
+            },
+            "name": "Frost",
+            "id": 6
+          },
+          "talents": [
+            {
+              "talent": {
+                "name": "Precision",
+                "id": 135308
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Precision",
+                  "id": 29438
+                },
+                "description": "Improves your chance to hit with all spells by 6%.",
+                "cast_time": "Passive",
+                "power_cost": null
+              },
+              "talent_rank": 3
+            }
+          ],
+          "specialization_name": "Frost",
+          "spent_points": 3
+        }
+      ]
+    }
+  ]
+}

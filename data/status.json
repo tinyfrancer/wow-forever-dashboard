@@ -1,0 +1,26 @@
+{
+  "character": "rommoirak-bombadil",
+  "region": "us",
+  "fetched_at": "2026-12-21T23:42:16.642Z",
+  "endpoints": {
+    "profile": 200,
+    "equipment": 200,
+    "statistics": 200,
+    "media": 200,
+    "specializations": 200,
+    "professions": 200,
+    "reputations": 200,
+    "quests": 200,
+    "quests-completed": 200,
+    "achievements": 200,
+    "achievement-statistics": 200,
+    "collections": 200,
+    "mounts": 200,
+    "pets": 200,
+    "encounters": 200,
+    "dungeons": 200,
+    "raids": 200,
+    "pvp": 200,
+    "titles": 200
+  }
+}

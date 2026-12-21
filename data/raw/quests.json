@@ -1,0 +1,217 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/quests?namespace=profile-forever-us"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil?namespace=profile-forever-us"
+    },
+    "name": "Rommoirak",
+    "id": 662178,
+    "surname": "Bombadil",
+    "slug": "rommoirak-bombadil"
+  },
+  "in_progress": [
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/338?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Green Hills of Stranglethorn",
+      "id": 338
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1106?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Martek the Exiled",
+      "id": 1106
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1089?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Den",
+      "id": 1089
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/79624?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Anyone Can Cook",
+      "id": 79624
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/541?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Battle of Hillsbrad",
+      "id": 541
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1371?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Gizmo for Warug",
+      "id": 1371
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95697?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Changing Tastes",
+      "id": 95697
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6921?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Amongst the Ruins",
+      "id": 6921
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6142?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Clam Bait",
+      "id": 6142
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/547?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Humbert's Sword",
+      "id": 547
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1164?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "To Steal From Thieves",
+      "id": 1164
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/517?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Elixir of Agony",
+      "id": 517
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1112?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Parts for Kravel",
+      "id": 1112
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1481?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Corrupter",
+      "id": 1481
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/672?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Raising Spirits",
+      "id": 672
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92743?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Conqueror's Crown",
+      "id": 92743
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92434?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Blood in the Streets",
+      "id": 92434
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/518?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Crown of Will",
+      "id": 518
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97328?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Anything of Value",
+      "id": 97328
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/671?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Foul Magics",
+      "id": 671
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92401?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Frightened Request",
+      "id": 92401
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6563?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Essence of Aku'Mai",
+      "id": 6563
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1365?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Khan Dez'hepah",
+      "id": 1365
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/677?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Call to Arms",
+      "id": 677
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95216?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The New Plague",
+      "id": 95216
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/503?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Gol'dir",
+      "id": 503
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1136?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Frostmaw",
+      "id": 1136
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/5386?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Catch of the Day",
+      "id": 5386
+    }
+  ],
+  "completed": {
+    "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/quests/completed?namespace=profile-forever-us"
+  }
+}

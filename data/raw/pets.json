@@ -1,0 +1,253 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/collections/pets?namespace=profile-forever-us"
+    }
+  },
+  "pets": [
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5160?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Zergling",
+        "id": 5160
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/146954?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 146954
+      },
+      "id": 380342
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5159?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Panda Cub",
+        "id": 5159
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/146955?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 146955
+      },
+      "id": 380343
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5161?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Mini Diablo",
+        "id": 5161
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/146956?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 146956
+      },
+      "id": 380344
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5138?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Pachimari",
+        "id": 5138
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/146839?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 146839
+      },
+      "id": 380345
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5179?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Azurky",
+        "id": 5179
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/148274?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 148274
+      },
+      "id": 380349
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5075?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Excitable Slime",
+        "id": 5075
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/144879?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 144879
+      },
+      "id": 2712050
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/39?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Mechanical Squirrel",
+        "id": 39
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/7937?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 7937
+      },
+      "id": 2941321
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/5005?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Musical Gustjumper",
+        "id": 5005
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/6296?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 6296
+      },
+      "id": 3756302
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/50?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Green Wing Macaw",
+        "id": 50
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/5207?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 5207
+      },
+      "id": 3853191
+    }
+  ],
+  "unlocked_battle_pet_slots": 0
+}
