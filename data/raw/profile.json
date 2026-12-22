@@ -29,7 +29,7 @@
     "id": 8
   },
   "level": 38,
-  "experience": 13026,
+  "experience": 38021,
   "achievement_points": 0,
   "achievements": {
     "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/achievements?namespace=profile-forever-us"
@@ -46,7 +46,7 @@
   "media": {
     "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/character-media?namespace=profile-forever-us"
   },
-  "last_login_timestamp": 1797834526000,
+  "last_login_timestamp": 1797914861000,
   "specializations": {
     "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/specializations?namespace=profile-forever-us"
   },

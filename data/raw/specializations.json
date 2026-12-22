@@ -115,7 +115,7 @@
                   "name": "Pyroblast",
                   "id": 11366
                 },
-                "description": "Hurls an immense fiery boulder that causes 215 to 237 Fire damage and an additional 111 Fire damage over 12 sec.",
+                "description": "Hurls an immense fiery boulder that causes 198 to 257 Fire damage and an additional 111 Fire damage over 12 sec.",
                 "cast_time": "6 sec cast",
                 "power_cost": "125 Mana",
                 "range": "35 yd range"
@@ -179,7 +179,7 @@
                   "name": "Blast Wave",
                   "id": 11113
                 },
-                "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 169 to 199 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
+                "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 167 to 200 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
                 "cast_time": "Instant",
                 "power_cost": "215 Mana",
                 "cooldown": "45 sec cooldown"

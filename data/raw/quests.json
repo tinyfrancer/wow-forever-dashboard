@@ -51,13 +51,6 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1371?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Gizmo for Warug",
-      "id": 1371
-    },
-    {
-      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/95697?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Changing Tastes",
@@ -69,6 +62,13 @@
       },
       "name": "Amongst the Ruins",
       "id": 6921
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1366?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Centaur Bounty",
+      "id": 1366
     },
     {
       "key": {
@@ -107,13 +107,6 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1481?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "The Corrupter",
-      "id": 1481
-    },
-    {
-      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/672?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Raising Spirits",
@@ -139,6 +132,13 @@
       },
       "name": "The Crown of Will",
       "id": 518
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/5581?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Portals of the Legion",
+      "id": 5581
     },
     {
       "key": {
@@ -170,10 +170,24 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1365?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/1482?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Khan Dez'hepah",
-      "id": 1365
+      "name": "The Corrupter",
+      "id": 1482
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/94895?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Lost Shipping Crate",
+      "id": 94895
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6027?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Book of the Ancients",
+      "id": 6027
     },
     {
       "key": {
@@ -181,6 +195,13 @@
       },
       "name": "Call to Arms",
       "id": 677
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6143?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Other Fish to Fry",
+      "id": 6143
     },
     {
       "key": {
@@ -202,13 +223,6 @@
       },
       "name": "Frostmaw",
       "id": 1136
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/5386?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Catch of the Day",
-      "id": 5386
     }
   ],
   "completed": {

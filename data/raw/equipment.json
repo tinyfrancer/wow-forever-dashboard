@@ -122,8 +122,8 @@
         }
       },
       "durability": {
-        "value": 45,
-        "display_string": "Durability 45 / 45"
+        "value": 44,
+        "display_string": "Durability 44 / 45"
       }
     },
     {
@@ -310,8 +310,8 @@
         }
       },
       "durability": {
-        "value": 45,
-        "display_string": "Durability 45 / 45"
+        "value": 44,
+        "display_string": "Durability 44 / 45"
       }
     },
     {
@@ -496,8 +496,8 @@
         }
       },
       "durability": {
-        "value": 80,
-        "display_string": "Durability 80 / 80"
+        "value": 79,
+        "display_string": "Durability 79 / 80"
       }
     },
     {
@@ -603,8 +603,8 @@
         }
       },
       "durability": {
-        "value": 30,
-        "display_string": "Durability 30 / 30"
+        "value": 28,
+        "display_string": "Durability 28 / 30"
       }
     },
     {
@@ -715,8 +715,8 @@
         }
       },
       "durability": {
-        "value": 55,
-        "display_string": "Durability 55 / 55"
+        "value": 51,
+        "display_string": "Durability 51 / 55"
       }
     },
     {
@@ -843,8 +843,8 @@
         }
       },
       "durability": {
-        "value": 40,
-        "display_string": "Durability 40 / 40"
+        "value": 39,
+        "display_string": "Durability 39 / 40"
       }
     },
     {
@@ -966,8 +966,8 @@
         }
       },
       "durability": {
-        "value": 20,
-        "display_string": "Durability 20 / 20"
+        "value": 19,
+        "display_string": "Durability 19 / 20"
       }
     },
     {
@@ -1078,8 +1078,8 @@
         }
       },
       "durability": {
-        "value": 25,
-        "display_string": "Durability 25 / 25"
+        "value": 23,
+        "display_string": "Durability 23 / 25"
       }
     },
     {

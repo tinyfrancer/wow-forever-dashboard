@@ -716,6 +716,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/5381?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Hand of Iruxos",
+      "id": 5381
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/5729?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Hidden Enemies",
@@ -1098,6 +1105,13 @@
       },
       "name": "Break Sharptusk!",
       "id": 3376
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1371?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Gizmo for Warug",
+      "id": 1371
     },
     {
       "key": {
@@ -1581,6 +1595,13 @@
       },
       "name": "Rear Guard Patrol",
       "id": 99156
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8458?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "<UNUSED>",
+      "id": 8458
     },
     {
       "key": {
@@ -3138,6 +3159,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/5741?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Sceptre of Light",
+      "id": 5741
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/95883?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Tortured Soul",
@@ -3247,6 +3275,13 @@
       },
       "name": "Rocks to Rests",
       "id": 97326
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92754?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A New Need for Shadow Protection",
+      "id": 92754
     },
     {
       "key": {
@@ -3555,6 +3590,13 @@
       },
       "name": "Thazz'ril's Pick",
       "id": 6394
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1481?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Corrupter",
+      "id": 1481
     },
     {
       "key": {
@@ -3912,6 +3954,13 @@
       },
       "name": "Thule Ravenclaw",
       "id": 446
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92818?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Big, No, MASSIVE Iron Axes",
+      "id": 92818
     },
     {
       "key": {
@@ -4363,6 +4412,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1365?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Khan Dez'hepah",
+      "id": 1365
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/747?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Hunt Begins",
@@ -4794,6 +4850,13 @@
       },
       "name": "Your Place in the World",
       "id": 4641
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/5386?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Catch of the Day",
+      "id": 5386
     },
     {
       "key": {

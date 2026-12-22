@@ -3611,6 +3611,17 @@
         }
       ]
     },
+    "1366": {
+      "name": "Centaur Bounty",
+      "zone": "Desolace",
+      "xp": 3750,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 150
+        }
+      ]
+    },
     "1367": {
       "name": "Magram Alliance",
       "zone": "Desolace",
@@ -3731,6 +3742,17 @@
       "name": "The Corrupter",
       "zone": "Desolace",
       "xp": 2650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
+        }
+      ]
+    },
+    "1482": {
+      "name": "The Corrupter",
+      "zone": "Desolace",
+      "xp": 2750,
       "reputations": [
         {
           "name": "Undercity",
@@ -4356,6 +4378,18 @@
         }
       ]
     },
+    "5381": {
+      "name": "Hand of Iruxos",
+      "zone": "Desolace",
+      "xp": 2850,
+      "money": 4500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
     "5386": {
       "name": "Catch of the Day",
       "zone": "Desolace",
@@ -4413,6 +4447,18 @@
         {
           "name": "Ratchet",
           "value": 75
+        }
+      ]
+    },
+    "5581": {
+      "name": "Portals of the Legion",
+      "zone": "Desolace",
+      "xp": 3550,
+      "money": 4500,
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 150
         }
       ]
     },
@@ -4511,6 +4557,18 @@
         }
       ]
     },
+    "5741": {
+      "name": "Sceptre of Light",
+      "zone": "Desolace",
+      "xp": 2650,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 100
+        }
+      ]
+    },
     "5761": {
       "name": "Slaying the Beast",
       "zone": "Ragefire Chasm",
@@ -4541,10 +4599,34 @@
         }
       ]
     },
+    "6027": {
+      "name": "Book of the Ancients",
+      "zone": "Desolace",
+      "xp": 3550,
+      "money": 4500,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        }
+      ]
+    },
     "6142": {
       "name": "Clam Bait",
       "zone": "Desolace",
       "xp": 2750,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "6143": {
+      "name": "Other Fish to Fry",
+      "zone": "Desolace",
+      "xp": 2800,
+      "money": 4000,
       "reputations": [
         {
           "name": "Darkspear Trolls",
@@ -5115,6 +5197,17 @@
         {
           "name": "Warsong Outriders",
           "value": 150
+        }
+      ]
+    },
+    "8458": {
+      "name": "<UNUSED>",
+      "zone": "Desolace",
+      "xp": 2650,
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 100
         }
       ]
     },
@@ -5785,6 +5878,38 @@
         }
       ]
     },
+    "92754": {
+      "name": "A New Need for Shadow Protection",
+      "zone": "Desolace",
+      "xp": 2050,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 1000
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -5000
+        }
+      ]
+    },
+    "92818": {
+      "name": "Big, No, MASSIVE Iron Axes",
+      "zone": "Desolace",
+      "xp": 2050,
+      "money": 1800,
+      "reputations": [
+        {
+          "name": "Magram Clan Centaur",
+          "value": 1000
+        },
+        {
+          "name": "Gelkis Clan Centaur",
+          "value": -5000
+        }
+      ]
+    },
     "92871": {
       "name": "In Service of Zephras",
       "zone": "Zephras Isle",
@@ -6368,6 +6493,17 @@
         {
           "name": "Magram Clan Centaur",
           "value": -15000
+        }
+      ]
+    },
+    "94895": {
+      "name": "Lost Shipping Crate",
+      "zone": "Desolace",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Powderfuse",
+          "value": 10
         }
       ]
     },
