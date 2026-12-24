@@ -122,7 +122,7 @@
         "child_criteria": [
           {
             "id": 221534,
-            "amount": 236,
+            "amount": 237,
             "is_completed": true
           }
         ]
@@ -144,7 +144,7 @@
         "child_criteria": [
           {
             "id": 221536,
-            "amount": 236,
+            "amount": 237,
             "is_completed": true
           }
         ]
@@ -166,7 +166,7 @@
         "child_criteria": [
           {
             "id": 221538,
-            "amount": 236,
+            "amount": 237,
             "is_completed": false
           }
         ]

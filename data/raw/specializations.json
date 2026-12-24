@@ -115,7 +115,7 @@
                   "name": "Pyroblast",
                   "id": 11366
                 },
-                "description": "Hurls an immense fiery boulder that causes 198 to 257 Fire damage and an additional 111 Fire damage over 12 sec.",
+                "description": "Hurls an immense fiery boulder that causes 216 to 244 Fire damage and an additional 111 Fire damage over 12 sec.",
                 "cast_time": "6 sec cast",
                 "power_cost": "125 Mana",
                 "range": "35 yd range"
