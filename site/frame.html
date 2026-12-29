@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Frames</title><style>body{margin:0;background:#777;font:14px sans-serif}iframe{border:0;display:block}</style><pre id="o" style="margin:0;padding:4px;background:#fff;height:56px;overflow:hidden"></pre><iframe id="f"></iframe><script>
+const [w,hgt,hash="",old=""]=location.search.slice(1).split(",");f.style.width=w+"px";f.style.height=hgt+"px";f.src=(old?"old/":"")+"index.html"+(hash?"#"+decodeURIComponent(hash):"");
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+(async()=>{await wait(2500);const d=()=>f.contentDocument,H=()=>d().querySelector("#app").getBoundingClientRect().height|0,over=()=>d().documentElement.scrollWidth;
+if(old||hash){o.textContent=`${w} wide: ${H()} px, content width ${over()}`;return}
+const out=[];for(const t of [...d().querySelectorAll("nav button")]){t.click();const p=[...d().querySelectorAll(".seg button")].map(b=>b.textContent);if(!p.length){await wait(60);out.push(`${t.textContent} ${H()}/${over()}`)}for(const x of p){[...d().querySelectorAll(".seg button")].find(b=>b.textContent===x).click();await wait(60);out.push(`${x} ${H()}/${over()}`)}}
+d().querySelector("nav button").click();o.style.height="auto";o.style.whiteSpace="pre-wrap";o.textContent=w+": "+out.join(", ")})();
+</script>
