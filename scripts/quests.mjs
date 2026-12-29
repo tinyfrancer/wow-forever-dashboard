@@ -4,6 +4,7 @@
 // is built without a route.
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { list, object, parseLua } from "./lib/lua.mjs";
+import { DUNGEON_LEVELS } from "./lib/dungeons.mjs";
 import { goalFor, ZONES } from "./lib/route.mjs";
 
 const SOURCE = "https://raw.githubusercontent.com/Questie/QuestieDB/master/";
@@ -220,6 +221,10 @@ const place = (q, field) => {
 const areaName = Object.fromEntries(Object.entries(zoneIDs).map(([k, v]) => [v, k]));
 const INSTANCE = /MONASTERY|DEEPS|ULDAMAN|RAZORFEN|CITY_OF_DALARAN|DROWNED|STRONGHOLD|GNOMEREGAN|EXCAVATION|RUINS_OF_LORD|MARAUDON|ZUL_?FARRAK|ATAL|SCHOLOMANCE|STRATHOLME|DIRE_MAUL|SPIRE|DEPTHS|ALCAZ_PRISON|BLACKMAW|TERRACE|MOLTEN|ONYXIA|BARROW_DEEPS|HYJAL_SUMMIT|THE_STOCKADE|DEADMINES|WAILING|SHADOWFANG|RAGEFIRE|HALL_OF_THANES/;
 
+// "SCARLET_MONASTERY_LIBRARY" -> "Scarlet Monastery"
+const DUNGEONS = Object.keys(DUNGEON_LEVELS);
+const dungeonOf = (id) => { const area = (areaName[id] ?? "").replace(/_/g, "").replace("WHELGARSEXCAVATIONSITEFOREVER", "EXCAVATIONSITEWETLANDS"); return DUNGEONS.find((d) => area.includes(d.toUpperCase().replace(/^THE /, "").replace(/[^A-Z]/g, ""))); };
+
 function parts(q, homes) {
   const text = list(q.objectivesText).join(" ");
   const group = (n) => list(q.objectives?.get(n)).map(list);
@@ -234,7 +239,7 @@ function parts(q, homes) {
   for (const [where, , label] of list(q.extraObjectives).map(list)) if (where instanceof Map && label) wanted.push(trip(label, where));
   const out = [];
   // Flag 2 means something has to happen first, such as an escort. Without a place for it, leave it out.
-  let unknown = Boolean((q.specialFlags ?? 0) & 2) && !wanted.some((w) => w.kind === "go"), elite = false, instance = false;
+  let unknown = Boolean((q.specialFlags ?? 0) & 2) && !wanted.some((w) => w.kind === "go"), elite = false, instance = false, where;
   for (const w of wanted) {
     const from = w.from.filter((s) => s && Object.keys(s.at).length);
     if (!from.length || !w.name) { unknown = true; continue; }
@@ -244,7 +249,7 @@ function parts(q, homes) {
     const here = from.filter((s) => s.at[z]);
     const solo = here.filter((s) => !s.elite);
     if (!solo.length) elite = true;
-    if (INSTANCE.test(areaName[z] ?? "")) instance = true;
+    if (INSTANCE.test(areaName[z] ?? "")) { instance = true; where = dungeonOf(z); }
     const beatable = (solo.length ? solo : here).filter((s) => !s.mob || (s.hi ?? 0) <= goal);
     const pick = beatable.length ? beatable : solo.length ? solo : here;
     const c = centre(pick.flatMap((s) => s.at[z]));
@@ -258,7 +263,7 @@ function parts(q, homes) {
     }
     out.push(part);
   }
-  return { obj: out, unknown, elite, instance };
+  return { obj: out, unknown, elite, instance, where };
 }
 
 const result = [];
@@ -277,10 +282,12 @@ for (const id of reachable) {
   else if (p.elite) not = "elites";
   else if (p.unknown || /^Chapter [IV]+$/.test(q.name)) not = "place not known";
   else if (start?.kind === "item") not = "needs a lucky drop";
-  if (not && !mine) continue;
+  if (not && !mine && !(not === "dungeon" && end)) continue;
+  const inside = not === "dungeon" ? dungeonOf(q.zoneOrSort) ?? p.where : undefined;
+  if (not === "dungeon" && !mine && (!inside || !start)) continue;
   const before = (field) => list(q[field]).filter((x) => !done.has(x));
   result.push({
-    id, name: q.name, lvl, xp, min: q.requiredLevel ?? 1, log: mine || undefined, not: not ?? undefined, start, end, obj: p.obj,
+    id, name: q.name, lvl, xp, min: q.requiredLevel ?? 1, log: mine || undefined, not: not ?? undefined, inside, start, end, obj: p.obj,
     any: list(q.preQuestSingle).some((x) => done.has(x)) ? [] : before("preQuestSingle"),
     all: before("preQuestGroup").filter((x) => !list(quests.get(x)?.exclusiveTo).some((y) => done.has(y))),
     excl: list(q.exclusiveTo).filter((x) => reachable.has(x)),
@@ -297,9 +304,12 @@ for (const e of [...npcs.values(), ...objects.values()]) {
     for (const [x, y] of points) if (x < 100 && y < 100) { const i = Math.floor(y) * 100 + Math.floor(x); shapes[z][i >> 3] |= 1 << (i & 7); }
   }
 }
+// Which crafting materials a vendor sells, so nobody is told to buy thread at auction.
+const goods = (await load("ref/goods").catch(() => ({ entries: {} }))).entries;
+const sold = Object.keys(goods).map(Number).filter((id) => list(items.get(id)?.vendors).some((v) => npcs.get(v)?.friendlyToFaction !== (horde ? "A" : "H")));
 await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
 await writeFile(OUT, JSON.stringify({
-  character: profile.id, level, goal, quests: result,
+  character: profile.id, level, goal, sold, quests: result,
   shapes: Object.fromEntries(Object.entries(shapes).map(([z, b]) => [z, Buffer.from(b).toString("base64")])),
 }));
 console.log(`QuestieDB: ${quests.size} quests read, ${result.length} matter between level ${level} and ${goal}`);

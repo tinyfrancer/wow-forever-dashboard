@@ -41,6 +41,11 @@ export function xpForLevel(level) {
   const d = level <= 28 ? 0 : level === 29 ? 1 : level === 30 ? 3 : level === 31 ? 6 : 5 * (level - 30);
   return Math.floor(((8 * level + d) * (45 + 5 * level)) / 100 + 0.5) * 100;
 }
+export function xpTo({ level, xp }, goal) {
+  let left = -xp;
+  for (let l = level; l < goal; l++) left += xpForLevel(l);
+  return left;
+}
 // Classic's rule: a quest pays in full until you are more than five levels above it.
 const share = (level, questLevel) => {
   const over = level - questLevel;
@@ -104,7 +109,10 @@ function campWork(items, level) {
 
 // Picks the zone that pays best per minute, works it until it thins out, then moves on.
 // quests: from scripts/quests.mjs. known: ids of zones the character has been to. first: a zone to start in.
-export function plan(quests, { level, xp, goal, known, first }) {
+// spare: XP to plan past the goal, so the page still gets there when a quest is skipped.
+export function plan(quests, { level, xp, goal, known, first, spare = 0 }) {
+  const need = xpTo({ level, xp }, goal);
+  const enough = (s) => s.total >= need + spare;
   const cost = (z) => (z ? (known.has(z) ? ZONES[z].fly : ZONES[z].walk) : 0);
   const hop = (from, to) => (from === to ? 0 : NEIGHBOURS[[from, to].sort((a, b) => a - b).join("-")] ?? cost(from) + cost(to) + (from ? 1 : 0));
   const key = (q, i) => `${q.id}:${i}`;
@@ -120,7 +128,7 @@ export function plan(quests, { level, xp, goal, known, first }) {
       s.steps.push({ type: "travel", z, level: s.level, clock: s.clock });
       s.pos = arrive(z);
     }
-    for (let guard = 0; guard < 60 && s.level < goal; guard++) {
+    for (let guard = 0; guard < 90 && !enough(s); guard++) {
       const okay = (q) => !problem(q, s.level);
       const held = [...s.held.values()].filter(okay);
       const ready = held.filter((q) => q.end.z === z && q.obj.every((o, i) => s.found.has(key(q, i))));
@@ -145,7 +153,7 @@ export function plan(quests, { level, xp, goal, known, first }) {
       if (best.type === "camp") {
         for (const i of best.items) s.found.add(key(i.q, i.i));
         gain(s, best.work.xp);
-        s.steps.push({ type: "camp", ...s.pos, items: best.items.map(({ q, o }) => ({ q, o })), kills: best.work.kills, xp: best.work.xp, level: s.level, clock: s.clock });
+        s.steps.push({ type: "camp", ...s.pos, items: best.items.map(({ q, o }) => ({ q, o, own: campWork([{ o }], s.level).xp })), kills: best.work.kills, xp: best.work.xp, level: s.level, clock: s.clock });
         continue;
       }
       const give = [], take = [];
@@ -166,13 +174,13 @@ export function plan(quests, { level, xp, goal, known, first }) {
 
   let state = { level, xp, total: 0, clock: 0, pos: null, done: new Set(), found: new Set(), steps: [], held: new Map(quests.filter((q) => q.log).map((q) => [q.id, q])) };
   let last = null;
-  for (let leg = 0; leg < 8 && state.level < goal; leg++) {
+  for (let leg = 0; leg < 8 && !enough(state); leg++) {
     let best = null;
     for (const z of Object.keys(ZONES).map(Number)) {
       if (z === last || (leg === 0 && first && z !== first)) continue;
       const next = work(copy(state), z);
       const got = next.total - state.total;
-      if (got < 2500 && next.level < goal) continue;
+      if (got < 2500 && !enough(next)) continue;
       const rate = (got / (next.clock - state.clock)) * (known.has(z) ? 1.05 : 1); // on a near tie, somewhere familiar
       if (!best || rate > best.rate) best = { next, rate, z };
     }
@@ -180,7 +188,9 @@ export function plan(quests, { level, xp, goal, known, first }) {
     state = best.next;
     last = best.z;
   }
-  return { steps: state.steps, minutes: state.clock * PACE, level: state.level, reached: state.level >= goal };
+  let sum = 0;
+  const arrival = state.steps.find((s) => (sum += s.xp ?? 0) >= need);
+  return { steps: state.steps, minutes: (arrival ?? state).clock * PACE, reached: Boolean(arrival) };
 }
 
 // ---------- in words, for the page ----------
@@ -203,31 +213,43 @@ function objective(o) {
   if (o.t === "kill") return `Kill ${what}${levels}`;
   return o.mobs ? `${what}, from ${o.mobs.slice(0, 3).join(", ")}${o.mobs.length > 3 ? " and others" : ""}${levels}` : `${what}, lying around here`;
 }
-const entry = (q, note, xp) => ({ id: q.id, name: q.name, note, xp });
-function describe(s) {
-  if (s.type === "travel") return { type: "travel", zone: s.z, name: `Travel to ${ZONES[s.z].name}`, note: ZONES[s.z].travel ?? (ZONES[s.z].places[0] ? `Head for ${ZONES[s.z].places[0][0]}.` : ""), level: s.level, minutes: Math.round(s.clock * PACE) };
-  const lists = [];
+const round = (n) => Math.round(n * 10) / 10;
+// The page can drop a skipped quest by itself, so each step says what every quest in it brings.
+function describe(s, before) {
+  const step = { type: s.type, zone: s.z, minutes: Math.max(1, Math.round((s.clock - before) * PACE)) };
+  if (s.type === "travel") {
+    const [place] = ZONES[s.z].places;
+    return { ...step, name: `Travel to ${ZONES[s.z].name}`, note: ZONES[s.z].travel ?? (place ? `Head for ${place[0]}.` : "") };
+  }
+  Object.assign(step, { x: round(s.x), y: round(s.y), name: placeName(s, s.type === "camp") });
   if (s.type === "camp") {
     const parts = new Map();
-    for (const { q, o } of s.items) parts.set(q, [...(parts.get(q) ?? []), objective(o)]);
-    lists.push({ title: "Get these done", quests: [...parts].map(([q, p]) => entry(q, `${p.join(". ")}.`)) });
-  } else {
-    const quick = new Set(s.give.map((g) => g.q).filter((q) => s.take.includes(q)));
-    const take = s.take.filter((q) => !quick.has(q));
-    if (s.give.length) lists.push({ title: "Hand in", quests: s.give.map(({ q, xp }) => entry(q, quick.has(q) ? `Get it from ${q.start.name}, then hand it to ${q.end.name}` : `To ${q.end.name}`, xp)) });
-    if (take.length) lists.push({ title: "Pick up", quests: take.map((q) => entry(q, q.start.kind === "npc" ? `From ${q.start.name}` : `From the ${q.start.name} on the ground`)) });
+    for (const { q, o, own } of s.items) { const p = parts.get(q) ?? { notes: [], own: 0 }; p.notes.push(objective(o)); p.own += own; parts.set(q, p); }
+    const own = [...parts.values()].reduce((n, p) => n + p.own, 0);
+    return { ...step, kills: s.kills, do: [...parts].map(([q, p]) => ({ id: q.id, note: `${p.notes.join(". ")}.`, xp: own ? Math.round((s.xp * p.own) / own) : 0 })) };
   }
-  const round = (n) => Math.round(n * 10) / 10;
-  return { type: s.type, zone: s.z, x: round(s.x), y: round(s.y), name: placeName(s, s.type === "camp"), lists, kills: s.kills, xp: s.xp, level: s.level, minutes: Math.round(s.clock * PACE) };
+  const quick = new Set(s.give.map((g) => g.q).filter((q) => s.take.includes(q)));
+  return {
+    ...step,
+    give: s.give.map(({ q, xp }) => ({ id: q.id, xp, note: quick.has(q) ? `Get it from ${q.start.name}, then hand it to ${q.end.name}` : `To ${q.end.name}` })),
+    take: s.take.filter((q) => !quick.has(q)).map((q) => ({ id: q.id, note: q.start.kind === "npc" ? `From ${q.start.name}` : `From the ${q.start.name} on the ground` })),
+  };
 }
 
 // The best route, plus the same goal with a different first zone.
 export function routes(quests, state, count = 3) {
-  const best = plan(quests, state);
-  const start = (p) => p.steps[0]?.z;
+  const zones = Object.keys(ZONES).map(Number);
+  const start = (p) => p.steps[0].z;
   // A short stop on the way to the same zone isn't a different route.
   const different = (p) => { const leave = p.steps.findIndex((s, i) => i && s.type === "travel"); return leave < 0 || (p.steps[leave - 1].clock * PACE) / p.minutes >= 0.25; };
-  const others = Object.keys(ZONES).map(Number).filter((z) => z !== start(best)).map((first) => plan(quests, { ...state, first })).filter((p) => p.reached && different(p));
-  others.sort((a, b) => a.minutes - b.minutes);
-  return [best, ...others].filter((p) => p.reached).slice(0, count).map((p) => ({ zone: start(p), minutes: Math.round(p.minutes), steps: p.steps.map(describe) }));
+  const time = (p) => p.minutes / (state.known.has(start(p)) ? 1.05 : 1); // on a near tie, somewhere familiar
+  return zones.map((first) => plan(quests, { ...state, first })).filter((p) => p.reached && different(p))
+    .sort((a, b) => time(a) - time(b)).slice(0, count)
+    .map((p) => ({ zone: start(p), steps: p.steps.map((s, i) => describe(s, p.steps[i - 1]?.clock ?? 0)) }));
+}
+
+// Names of the quests on these routes, and which of them each one waits for.
+export function questList(quests, options) {
+  const used = new Set(options.flatMap((o) => o.steps.flatMap((s) => [...(s.do ?? []), ...(s.give ?? []), ...(s.take ?? [])].map((q) => q.id))));
+  return Object.fromEntries(quests.filter((q) => used.has(q.id)).map((q) => [q.id, { name: q.name, all: q.all.filter((id) => used.has(id)), any: q.any.filter((id) => used.has(id)) }]));
 }

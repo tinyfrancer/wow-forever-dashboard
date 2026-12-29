@@ -4,9 +4,9 @@ Personal dashboard for my own WoW: Forever character, Rommoirak Bombadil.
 
 Every three hours a GitHub Action asks Blizzard's API for the character, works out what is worth doing next, and publishes the page to GitHub Pages. Blizzard only updates a character after it logs out.
 
-- `scripts/fetch.mjs` downloads the raw data into `data/` and icons into `site/media/`
+- `scripts/fetch.mjs` downloads the raw data into `data/` and icons into `site/media/`, with the auction house's asking prices for tailoring (kept in `cache/`, one summary line a day in `data/prices.json`)
 - `scripts/quests.mjs` works out which quests the character can take, and where they are
-- `scripts/build.mjs` plans the route and turns everything into `site/data.json`
+- `scripts/build.mjs` plans the route, crafting, dungeon nights and goals, and turns everything into `site/data.json`
 - `site/index.html` is the page
 
 ## Setup

@@ -67,14 +67,14 @@ async function getToken() {
   return (await res.json()).access_token;
 }
 
-async function get(token, path, namespace) {
+async function get(token, path, namespace, timeout = 20000) {
   const url = `${API}${path}?namespace=${namespace}-forever-${REGION}&locale=en_US`;
   for (let attempt = 1; ; attempt++) {
     let res;
     try {
       res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(timeout),
       });
     } catch (err) {
       if (attempt >= 3) return { status: 0, body: null };
@@ -85,7 +85,7 @@ async function get(token, path, namespace) {
       await sleep(1000 * attempt);
       continue;
     }
-    return { status: res.status, body: res.ok ? await res.json() : null };
+    return { status: res.status, at: res.headers.get("last-modified"), body: res.ok ? await res.json() : null };
   }
 }
 
@@ -116,6 +116,8 @@ async function main() {
 
   await updateReference(token, bodies);
   await updateHistory(bodies);
+  // The page does without prices when this fails.
+  await updatePrices(token, bodies.profile).catch((err) => console.log(`::warning::No auction prices: ${err.message}`));
 
   await save(new URL("status.json", DATA), {
     character: CHARACTER,
@@ -214,7 +216,9 @@ async function updateReference(token, bodies) {
   };
   // 62353 and 62355 are "Explore Eastern Kingdoms" and "Explore Kalimdor": they list every zone.
   const continents = [62353, 62355];
-  const ids = [...continents, ...(bodies.achievements?.achievements ?? []).map((a) => a.id)];
+  // 61994 to 62055 is where the achievements that pay a Legacy Point are.
+  const legacy = Array.from({ length: 62 }, (_, i) => 61994 + i);
+  const ids = [...continents, ...legacy, ...(bodies.achievements?.achievements ?? []).map((a) => a.id)];
   const known = await withCache("achievements", ids, achievement);
   const zones = continents.flatMap((id) => known[id]?.criteria.map((c) => c.achievement) ?? []);
   await withCache("achievements", [...ids, ...zones], achievement);
@@ -234,8 +238,94 @@ async function updateReference(token, bodies) {
     return { icon: src ? await saveImage(src, `spell-${id}.jpg`) : null };
   });
 
+  await updateRecipes(game, iconUrl, bodies);
+
   const render = bodies.media?.assets?.find((a) => a.key === "main-raw")?.value;
   if (render) await saveImage(render, "character.png");
+}
+
+// ---------- what the character can make, and what goes into it ----------
+async function updateRecipes(game, iconUrl, bodies) {
+  const known = (bodies.professions?.primaries ?? []).flatMap((p) => p.tiers?.flatMap((t) => t.known_recipes ?? []) ?? []);
+  const recipes = await withCache("recipes", known.map((r) => r.id), async (id) => {
+    const r = await game(`recipe/${id}`);
+    return (
+      r && {
+        name: r.name,
+        item: r.crafted_item?.id,
+        makes: r.crafted_quantity?.value ?? r.crafted_quantity?.minimum ?? 1,
+        // The API gives 0 for a few amounts. That means unknown, not free.
+        parts: (r.reagents ?? []).map((x) => [x.reagent.id, x.quantity]),
+      }
+    );
+  });
+  const mine = known.map((r) => recipes[r.id]).filter(Boolean);
+  await withCache("goods", mine.flatMap((r) => [r.item, ...r.parts.map(([id]) => id)]).filter(Boolean), async (id) => {
+    const item = await game(`item/${id}`);
+    if (!item) return null;
+    const p = item.preview_item ?? {};
+    const worn = item.is_equippable && (item.required_level ?? 0) >= 20 && !["BODY", "TABARD", "BAG"].includes(item.inventory_type?.type);
+    const src = worn ? iconUrl(await game(`media/item/${id}`)) : null;
+    return {
+      name: item.name,
+      quality: item.quality?.type?.toLowerCase(),
+      level: item.level,
+      needs: item.required_level,
+      slot: item.is_equippable ? item.inventory_type?.type : undefined,
+      price: item.purchase_price && item.purchase_price / (item.purchase_quantity || 1),
+      bound: p.binding?.type === "ON_ACQUIRE" || undefined,
+      stats: p.stats?.map((s) => [s.type.type, s.value, s.display.display_string]),
+      effects: p.spells?.map((s) => s.description),
+      icon: src ? await saveImage(src, `item-${id}.jpg`) : undefined,
+    };
+  });
+}
+
+// ---------- auction prices ----------
+// Blizzard lists every realm type's auction houses together, without saying which is which. This is
+// the players' own map of them, by ruleset: github.com/ukon1990/wow-auction-engine/issues/125
+const HOUSES = {
+  1: { ALLIANCE: 110, HORDE: 113 },
+  2: { ALLIANCE: 111, HORDE: 114 },
+  3: { ALLIANCE: 119, HORDE: 120 },
+  15: { ALLIANCE: 123, HORDE: 124 },
+};
+const CLOTH = { 2589: "Linen Cloth", 2592: "Wool Cloth", 4306: "Silk Cloth", 4338: "Mageweave Cloth", 14047: "Runecloth", 14256: "Felcloth", 14342: "Mooncloth" };
+
+async function updatePrices(token, profile) {
+  const ruleset = profile.ruleset?.id;
+  const house = HOUSES[ruleset]?.[profile.faction?.type];
+  if (!house) throw new Error(`no auction house known for ruleset ${ruleset}`);
+  const path = `/data/wow/ruleset/${ruleset}/auctions/${house}`;
+  const [single, stacked] = await Promise.all([path, `${path}/commodities`].map((p) => get(token, p, "dynamic", 60000)));
+  if (!single.body?.auctions?.length || !stacked.body?.auctions?.length) throw new Error(`HTTP ${single.status} and ${stacked.status}`);
+
+  const wanted = new Set([...Object.keys(CLOTH), ...Object.keys((await readJson(new URL("goods.json", REF), { entries: {} })).entries)].map(Number));
+  const offers = {};
+  // Suffixed and upgraded copies have bonuses the crafted item doesn't, so they are left out.
+  for (const a of single.body.auctions) if (wanted.has(a.item.id) && a.buyout && !a.item.bonus_lists) (offers[a.item.id] ??= []).push([a.buyout / a.quantity, a.quantity]);
+  for (const a of stacked.body.auctions) if (wanted.has(a.item.id) && a.unit_price) (offers[a.item.id] ??= []).push([a.unit_price, a.quantity]);
+  const prices = {};
+  for (const [id, list] of Object.entries(offers)) {
+    list.sort((a, b) => a[0] - b[0]);
+    // Up to 20 of the cheapest, so one odd listing doesn't set the price of something sold in stacks.
+    let count = 0, sum = 0;
+    for (const [price, amount] of list) { const take = Math.min(amount, 20 - count); sum += price * take; count += take; if (count >= 20) break; }
+    prices[id] = { low: Math.round(list[0][0]), twenty: Math.round(sum / count), listings: list.length, amount: list.reduce((n, [, q]) => n + q, 0) };
+  }
+  const at = new Date(stacked.at ?? Date.now()).toISOString();
+  await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
+  await save(new URL("../cache/prices.json", import.meta.url), { at, house, prices });
+  console.log(`prices: ${Object.keys(prices).length} of ${wanted.size} items listed, as of ${at}`);
+
+  // One line a day, to show which way cloth is going. Dropped after 25 days, as the terms ask.
+  const url = new URL("prices.json", DATA);
+  const log = await readJson(url, []);
+  const day = at.slice(0, 10);
+  if (log.at(-1)?.day !== day) {
+    log.push({ day, ...Object.fromEntries(Object.keys(CLOTH).filter((id) => prices[id]).map((id) => [id, prices[id].twenty])) });
+    await save(url, log.filter((l) => Date.now() - Date.parse(l.day) < 25 * DAY));
+  }
 }
 
 // ---------- a small log, so the page can show what changed between sessions ----------
