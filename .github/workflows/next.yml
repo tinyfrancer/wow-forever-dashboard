@@ -1,0 +1,24 @@
+# Temporary: only runs on the "next" branch and publishes nothing.
+name: Try the next version
+on:
+  push:
+    branches: [next]
+permissions:
+  contents: write
+concurrency:
+  group: next
+  cancel-in-progress: true
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: See what the API has
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: node scripts/probe.mjs
