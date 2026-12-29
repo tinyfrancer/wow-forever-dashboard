@@ -1,0 +1,2668 @@
+{
+  "since": "2026-12-29T18:48:09.765Z",
+  "entries": {
+    "118": {
+      "name": "Minor Healing Potion",
+      "quality": "common",
+      "level": 5,
+      "needs": 1,
+      "price": 20,
+      "effects": [
+        "Use: Restores 88 to 113 health. (2 Min Cooldown)"
+      ]
+    },
+    "1210": {
+      "name": "Shadowgem",
+      "quality": "uncommon",
+      "level": 20,
+      "needs": 0,
+      "price": 1000
+    },
+    "1529": {
+      "name": "Jade",
+      "quality": "uncommon",
+      "level": 35,
+      "needs": 0,
+      "price": 2800
+    },
+    "2318": {
+      "name": "Light Leather",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "price": 60
+    },
+    "2319": {
+      "name": "Medium Leather",
+      "quality": "common",
+      "level": 20,
+      "needs": 0,
+      "price": 200
+    },
+    "2320": {
+      "name": "Coarse Thread",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "price": 10
+    },
+    "2321": {
+      "name": "Fine Thread",
+      "quality": "common",
+      "level": 20,
+      "needs": 0,
+      "price": 100
+    },
+    "2324": {
+      "name": "Bleach",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "price": 25
+    },
+    "2325": {
+      "name": "Black Dye",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 1000
+    },
+    "2455": {
+      "name": "Minor Mana Potion",
+      "quality": "common",
+      "level": 15,
+      "needs": 5,
+      "price": 40,
+      "effects": [
+        "Use: Restores 140 to 180 mana. (2 Min Cooldown)"
+      ]
+    },
+    "2568": {
+      "name": "Brown Linen Vest",
+      "quality": "common",
+      "level": 8,
+      "needs": 3,
+      "slot": "CHEST",
+      "price": 156
+    },
+    "2569": {
+      "name": "Linen Boots",
+      "quality": "uncommon",
+      "level": 13,
+      "needs": 8,
+      "slot": "FEET",
+      "price": 437,
+      "stats": [
+        [
+          "STAMINA",
+          2,
+          "+2 Stamina"
+        ]
+      ]
+    },
+    "2570": {
+      "name": "Linen Cloak",
+      "quality": "common",
+      "level": 6,
+      "needs": 1,
+      "slot": "CLOAK",
+      "price": 55
+    },
+    "2572": {
+      "name": "Red Linen Robe",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 5,
+      "slot": "ROBE",
+      "price": 496,
+      "stats": [
+        [
+          "INTELLECT",
+          1,
+          "+1 Intellect"
+        ]
+      ]
+    },
+    "2575": {
+      "name": "Red Linen Shirt",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 100
+    },
+    "2576": {
+      "name": "White Linen Shirt",
+      "quality": "common",
+      "level": 7,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 300
+    },
+    "2577": {
+      "name": "Blue Linen Shirt",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 300
+    },
+    "2578": {
+      "name": "Barbaric Linen Vest",
+      "quality": "uncommon",
+      "level": 14,
+      "needs": 9,
+      "slot": "CHEST",
+      "price": 1120,
+      "stats": [
+        [
+          "STAMINA",
+          2,
+          "+2 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "2579": {
+      "name": "Green Linen Shirt",
+      "quality": "common",
+      "level": 14,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 150
+    },
+    "2580": {
+      "name": "Reinforced Linen Cape",
+      "quality": "uncommon",
+      "level": 12,
+      "needs": 7,
+      "slot": "CLOAK",
+      "price": 338,
+      "stats": [
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ]
+      ]
+    },
+    "2582": {
+      "name": "Green Woolen Vest",
+      "quality": "uncommon",
+      "level": 17,
+      "needs": 12,
+      "slot": "CHEST",
+      "price": 1082,
+      "stats": [
+        [
+          "SPELL_POWER",
+          4,
+          "+4 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ]
+      ]
+    },
+    "2583": {
+      "name": "Woolen Boots",
+      "quality": "uncommon",
+      "level": 19,
+      "needs": 14,
+      "slot": "FEET",
+      "price": 1796,
+      "stats": [
+        [
+          "INTELLECT",
+          2,
+          "+2 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          2,
+          "+2 Spirit"
+        ]
+      ]
+    },
+    "2584": {
+      "name": "Woolen Cape",
+      "quality": "uncommon",
+      "level": 16,
+      "needs": 11,
+      "slot": "CLOAK",
+      "price": 711,
+      "stats": [
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          1,
+          "+1 Spirit"
+        ]
+      ]
+    },
+    "2585": {
+      "name": "Gray Woolen Robe",
+      "quality": "uncommon",
+      "level": 21,
+      "needs": 16,
+      "slot": "ROBE",
+      "price": 3193,
+      "stats": [
+        [
+          "INTELLECT",
+          5,
+          "+5 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          4,
+          "+4 Spell Power"
+        ]
+      ]
+    },
+    "2587": {
+      "name": "Gray Woolen Shirt",
+      "quality": "common",
+      "level": 20,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 800
+    },
+    "2589": {
+      "name": "Linen Cloth",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "price": 55
+    },
+    "2592": {
+      "name": "Wool Cloth",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "price": 135
+    },
+    "2604": {
+      "name": "Red Dye",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "price": 50
+    },
+    "2605": {
+      "name": "Green Dye",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "price": 100
+    },
+    "2842": {
+      "name": "Silver Bar",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 0,
+      "price": 400
+    },
+    "2996": {
+      "name": "Bolt of Linen Cloth",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "price": 160
+    },
+    "2997": {
+      "name": "Bolt of Woolen Cloth",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 400
+    },
+    "3182": {
+      "name": "Spider's Silk",
+      "quality": "common",
+      "level": 20,
+      "needs": 0,
+      "price": 1550
+    },
+    "3371": {
+      "name": "Empty Vial",
+      "quality": "common",
+      "level": 1,
+      "needs": 0,
+      "price": 4
+    },
+    "3383": {
+      "name": "Elixir of Wisdom",
+      "quality": "common",
+      "level": 20,
+      "needs": 10,
+      "price": 400,
+      "effects": [
+        "Use: Increases Intellect by 3 for 1 hour. (3 Sec Cooldown)"
+      ]
+    },
+    "3577": {
+      "name": "Gold Bar",
+      "quality": "uncommon",
+      "level": 30,
+      "needs": 0,
+      "price": 2400
+    },
+    "3827": {
+      "name": "Mana Potion",
+      "quality": "common",
+      "level": 32,
+      "needs": 22,
+      "price": 480,
+      "effects": [
+        "Use: Restores 455 to 585 mana. (2 Min Cooldown)"
+      ]
+    },
+    "4234": {
+      "name": "Heavy Leather",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 600
+    },
+    "4238": {
+      "name": "Linen Bag",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 800
+    },
+    "4240": {
+      "name": "Woolen Bag",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 1200
+    },
+    "4241": {
+      "name": "Green Woolen Bag",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 1800
+    },
+    "4245": {
+      "name": "Small Silk Pack",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 8000
+    },
+    "4291": {
+      "name": "Silken Thread",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 500
+    },
+    "4304": {
+      "name": "Thick Leather",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 1200
+    },
+    "4305": {
+      "name": "Bolt of Silk Cloth",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "price": 2400
+    },
+    "4306": {
+      "name": "Silk Cloth",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 600
+    },
+    "4307": {
+      "name": "Heavy Linen Gloves",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 5,
+      "slot": "HAND",
+      "price": 149,
+      "stats": [
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ]
+      ]
+    },
+    "4308": {
+      "name": "Green Linen Bracers",
+      "quality": "uncommon",
+      "level": 12,
+      "needs": 7,
+      "slot": "WRIST",
+      "price": 225,
+      "stats": [
+        [
+          "SPIRIT",
+          1,
+          "+1 Spirit"
+        ]
+      ]
+    },
+    "4309": {
+      "name": "Handstitched Linen Britches",
+      "quality": "uncommon",
+      "level": 14,
+      "needs": 9,
+      "slot": "LEGS",
+      "price": 1133,
+      "stats": [
+        [
+          "INTELLECT",
+          2,
+          "+2 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "4310": {
+      "name": "Heavy Woolen Gloves",
+      "quality": "uncommon",
+      "level": 17,
+      "needs": 12,
+      "slot": "HAND",
+      "price": 902,
+      "stats": [
+        [
+          "INTELLECT",
+          2,
+          "+2 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "4311": {
+      "name": "Heavy Woolen Cloak",
+      "quality": "uncommon",
+      "level": 21,
+      "needs": 16,
+      "slot": "CLOAK",
+      "price": 2378,
+      "stats": [
+        [
+          "SPELL_POWER",
+          4,
+          "+4 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ]
+      ]
+    },
+    "4312": {
+      "name": "Soft-soled Linen Boots",
+      "quality": "uncommon",
+      "level": 16,
+      "needs": 11,
+      "slot": "FEET",
+      "price": 1186,
+      "stats": [
+        [
+          "STAMINA",
+          2,
+          "+2 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "4313": {
+      "name": "Red Woolen Boots",
+      "quality": "uncommon",
+      "level": 20,
+      "needs": 15,
+      "slot": "FEET",
+      "price": 2083,
+      "stats": [
+        [
+          "SPELL_POWER",
+          4,
+          "+4 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          5,
+          "+5 Spirit"
+        ]
+      ]
+    },
+    "4314": {
+      "name": "Double-Stitched Woolen Shoulders",
+      "quality": "uncommon",
+      "level": 22,
+      "needs": 17,
+      "slot": "SHOULDER",
+      "price": 1659,
+      "stats": [
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          4,
+          "+4 Spell Power"
+        ]
+      ]
+    },
+    "4315": {
+      "name": "Reinforced Woolen Shoulders",
+      "quality": "uncommon",
+      "level": 24,
+      "needs": 19,
+      "slot": "SHOULDER",
+      "price": 2126,
+      "stats": [
+        [
+          "INTELLECT",
+          4,
+          "+4 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          5,
+          "+5 Spell Power"
+        ]
+      ]
+    },
+    "4316": {
+      "name": "Heavy Woolen Pants",
+      "quality": "uncommon",
+      "level": 22,
+      "needs": 17,
+      "slot": "LEGS",
+      "price": 3715,
+      "stats": [
+        [
+          "SPELL_POWER",
+          3,
+          "+3 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          6,
+          "+6 Spirit"
+        ]
+      ]
+    },
+    "4317": {
+      "name": "Phoenix Pants",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 20,
+      "slot": "LEGS",
+      "price": 5382,
+      "stats": [
+        [
+          "INTELLECT",
+          4,
+          "+4 Intellect"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          10,
+          "+10 Fire Damage"
+        ]
+      ],
+      "icon": "item-4317.jpg"
+    },
+    "4318": {
+      "name": "Gloves of Meditation",
+      "quality": "uncommon",
+      "level": 26,
+      "needs": 21,
+      "slot": "HAND",
+      "price": 3052,
+      "stats": [
+        [
+          "SPELL_POWER",
+          5,
+          "+5 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          7,
+          "+7 Spirit"
+        ]
+      ],
+      "icon": "item-4318.jpg"
+    },
+    "4320": {
+      "name": "Spidersilk Boots",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "FEET",
+      "price": 4897,
+      "stats": [
+        [
+          "INTELLECT",
+          4,
+          "+4 Intellect"
+        ],
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          7,
+          "+7 Spell Power"
+        ]
+      ],
+      "icon": "item-4320.jpg"
+    },
+    "4324": {
+      "name": "Azure Silk Vest",
+      "quality": "uncommon",
+      "level": 30,
+      "needs": 25,
+      "slot": "CHEST",
+      "price": 9373,
+      "stats": [
+        [
+          "INTELLECT",
+          9,
+          "+9 Intellect"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          7,
+          "+7 Frost Damage"
+        ]
+      ],
+      "icon": "item-4324.jpg"
+    },
+    "4326": {
+      "name": "Long Silken Cloak",
+      "quality": "uncommon",
+      "level": 37,
+      "needs": 32,
+      "slot": "CLOAK",
+      "price": 12482,
+      "stats": [
+        [
+          "INTELLECT",
+          5,
+          "+5 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          6,
+          "+6 Spell Power"
+        ]
+      ],
+      "icon": "item-4326.jpg"
+    },
+    "4328": {
+      "name": "Spider Belt",
+      "quality": "uncommon",
+      "level": 36,
+      "needs": 31,
+      "slot": "WAIST",
+      "price": 7623,
+      "stats": [
+        [
+          "INTELLECT",
+          8,
+          "+8 Intellect"
+        ]
+      ],
+      "effects": [
+        "Use: Removes existing Immobilizing effects and makes you immune to Immobilizing effects for 5 sec. (30 Min Cooldown)"
+      ],
+      "icon": "item-4328.jpg"
+    },
+    "4330": {
+      "name": "Stylish Red Shirt",
+      "quality": "common",
+      "level": 22,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 1000
+    },
+    "4331": {
+      "name": "Phoenix Gloves",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 20,
+      "slot": "HAND",
+      "price": 2630,
+      "stats": [
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          9,
+          "+9 Fire Damage"
+        ]
+      ],
+      "icon": "item-4331.jpg"
+    },
+    "4333": {
+      "name": "Dark Silk Shirt",
+      "quality": "common",
+      "level": 31,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 4800
+    },
+    "4334": {
+      "name": "Formal White Shirt",
+      "quality": "common",
+      "level": 34,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 2200
+    },
+    "4336": {
+      "name": "Black Swashbuckler's Shirt",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 6000
+    },
+    "4337": {
+      "name": "Thick Spider's Silk",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "price": 3000
+    },
+    "4338": {
+      "name": "Mageweave Cloth",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 1000
+    },
+    "4339": {
+      "name": "Bolt of Mageweave",
+      "quality": "common",
+      "level": 45,
+      "needs": 0,
+      "price": 5000
+    },
+    "4340": {
+      "name": "Gray Dye",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 350
+    },
+    "4342": {
+      "name": "Purple Dye",
+      "quality": "common",
+      "level": 50,
+      "needs": 0,
+      "price": 2500
+    },
+    "4343": {
+      "name": "Brown Linen Pants",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 5,
+      "slot": "LEGS",
+      "price": 301,
+      "stats": [
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ]
+      ]
+    },
+    "4344": {
+      "name": "Brown Linen Shirt",
+      "quality": "common",
+      "level": 7,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 58
+    },
+    "4470": {
+      "name": "Simple Wood",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "price": 38
+    },
+    "5498": {
+      "name": "Small Lustrous Pearl",
+      "quality": "uncommon",
+      "level": 15,
+      "needs": 0,
+      "price": 800
+    },
+    "5500": {
+      "name": "Iridescent Pearl",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 0,
+      "price": 3000
+    },
+    "5542": {
+      "name": "Pearl-clasped Cloak",
+      "quality": "uncommon",
+      "level": 19,
+      "needs": 14,
+      "slot": "CLOAK",
+      "price": 1852,
+      "stats": [
+        [
+          "INTELLECT",
+          3,
+          "+3 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "5762": {
+      "name": "Red Linen Bag",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 1000
+    },
+    "5763": {
+      "name": "Red Woolen Bag",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 2800
+    },
+    "5764": {
+      "name": "Green Silk Pack",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 12000
+    },
+    "5766": {
+      "name": "Lesser Wizard's Robe",
+      "quality": "uncommon",
+      "level": 27,
+      "needs": 22,
+      "slot": "ROBE",
+      "price": 6691,
+      "stats": [
+        [
+          "INTELLECT",
+          8,
+          "+8 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          5,
+          "+5 Spell Power"
+        ]
+      ],
+      "icon": "item-5766.jpg"
+    },
+    "6037": {
+      "name": "Truesilver Bar",
+      "quality": "uncommon",
+      "level": 50,
+      "needs": 0,
+      "price": 5000
+    },
+    "6048": {
+      "name": "Shadow Protection Potion",
+      "quality": "common",
+      "level": 27,
+      "needs": 17,
+      "price": 400,
+      "effects": [
+        "Use: Absorbs 675 to 1,125 shadow damage.  Lasts 2 min. (2 Min Cooldown)"
+      ]
+    },
+    "6217": {
+      "name": "Copper Rod",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "price": 124
+    },
+    "6218": {
+      "name": "Runed Copper Rod",
+      "quality": "common",
+      "level": 5,
+      "needs": 1,
+      "price": 124,
+      "bound": true
+    },
+    "6238": {
+      "name": "Brown Linen Robe",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 5,
+      "slot": "ROBE",
+      "price": 491,
+      "stats": [
+        [
+          "SPIRIT",
+          1,
+          "+1 Spirit"
+        ]
+      ]
+    },
+    "6239": {
+      "name": "Red Linen Vest",
+      "quality": "uncommon",
+      "level": 12,
+      "needs": 7,
+      "slot": "CHEST",
+      "price": 802,
+      "stats": [
+        [
+          "INTELLECT",
+          2,
+          "+2 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ]
+      ]
+    },
+    "6240": {
+      "name": "Blue Linen Vest",
+      "quality": "uncommon",
+      "level": 12,
+      "needs": 7,
+      "slot": "CHEST",
+      "price": 805,
+      "stats": [
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          2,
+          "+2 Spirit"
+        ]
+      ]
+    },
+    "6241": {
+      "name": "White Linen Robe",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 5,
+      "slot": "ROBE",
+      "price": 496,
+      "stats": [
+        [
+          "INTELLECT",
+          1,
+          "+1 Intellect"
+        ]
+      ]
+    },
+    "6242": {
+      "name": "Blue Linen Robe",
+      "quality": "uncommon",
+      "level": 14,
+      "needs": 9,
+      "slot": "ROBE",
+      "price": 1217,
+      "stats": [
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          3,
+          "+3 Spirit"
+        ]
+      ]
+    },
+    "6260": {
+      "name": "Blue Dye",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "price": 50
+    },
+    "6261": {
+      "name": "Orange Dye",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "price": 1000
+    },
+    "6263": {
+      "name": "Blue Overalls",
+      "quality": "uncommon",
+      "level": 20,
+      "needs": 15,
+      "slot": "ROBE",
+      "price": 2947,
+      "stats": [
+        [
+          "STRENGTH",
+          4,
+          "+4 Strength"
+        ],
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ]
+      ]
+    },
+    "6264": {
+      "name": "Greater Adept's Robe",
+      "quality": "uncommon",
+      "level": 23,
+      "needs": 18,
+      "slot": "ROBE",
+      "price": 4420,
+      "stats": [
+        [
+          "INTELLECT",
+          2,
+          "+2 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          7,
+          "+7 Spirit"
+        ]
+      ]
+    },
+    "6338": {
+      "name": "Silver Rod",
+      "quality": "common",
+      "level": 20,
+      "needs": 0,
+      "price": 500
+    },
+    "6339": {
+      "name": "Runed Silver Rod",
+      "quality": "common",
+      "level": 20,
+      "needs": 1,
+      "price": 124,
+      "bound": true
+    },
+    "6371": {
+      "name": "Fire Oil",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 48
+    },
+    "6384": {
+      "name": "Stylish Blue Shirt",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 1000
+    },
+    "6385": {
+      "name": "Stylish Green Shirt",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 1000
+    },
+    "6786": {
+      "name": "Simple Dress",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "slot": "ROBE",
+      "price": 298
+    },
+    "6787": {
+      "name": "White Woolen Dress",
+      "quality": "uncommon",
+      "level": 22,
+      "needs": 17,
+      "slot": "ROBE",
+      "price": 2331,
+      "stats": [
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ]
+      ]
+    },
+    "6795": {
+      "name": "White Swashbuckler's Shirt",
+      "quality": "common",
+      "level": 32,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 2000
+    },
+    "6796": {
+      "name": "Red Swashbuckler's Shirt",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 3000
+    },
+    "7026": {
+      "name": "Linen Belt",
+      "quality": "common",
+      "level": 9,
+      "needs": 4,
+      "slot": "WAIST",
+      "price": 111
+    },
+    "7046": {
+      "name": "Azure Silk Pants",
+      "quality": "uncommon",
+      "level": 28,
+      "needs": 23,
+      "slot": "LEGS",
+      "price": 7473,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          10,
+          "+10 Frost Damage"
+        ]
+      ],
+      "icon": "item-7046.jpg"
+    },
+    "7047": {
+      "name": "Hands of Darkness",
+      "quality": "uncommon",
+      "level": 29,
+      "needs": 24,
+      "slot": "HAND",
+      "price": 4124,
+      "stats": [
+        [
+          "SPIRIT",
+          5,
+          "+5 Spirit"
+        ],
+        [
+          "BONUS_STAT_SHADOW_DAMAGE_DONE",
+          9,
+          "+9 Shadow Damage"
+        ]
+      ],
+      "icon": "item-7047.jpg"
+    },
+    "7048": {
+      "name": "Azure Silk Hood",
+      "quality": "uncommon",
+      "level": 29,
+      "needs": 24,
+      "slot": "HEAD",
+      "price": 3725,
+      "stats": [
+        [
+          "STAMINA",
+          8,
+          "+8 Stamina"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          10,
+          "+10 Frost Damage"
+        ]
+      ],
+      "icon": "item-7048.jpg"
+    },
+    "7050": {
+      "name": "Silk Headband",
+      "quality": "uncommon",
+      "level": 32,
+      "needs": 27,
+      "slot": "HEAD",
+      "price": 4995,
+      "stats": [
+        [
+          "STAMINA",
+          8,
+          "+8 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          9,
+          "+9 Spell Power"
+        ]
+      ],
+      "icon": "item-7050.jpg"
+    },
+    "7051": {
+      "name": "Earthen Vest",
+      "quality": "uncommon",
+      "level": 34,
+      "needs": 29,
+      "slot": "CHEST",
+      "price": 13481,
+      "stats": [
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPIRIT",
+          10,
+          "+10 Spirit"
+        ]
+      ],
+      "icon": "item-7051.jpg"
+    },
+    "7052": {
+      "name": "Azure Silk Belt",
+      "quality": "uncommon",
+      "level": 35,
+      "needs": 30,
+      "slot": "WAIST",
+      "price": 7440,
+      "stats": [
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ]
+      ],
+      "effects": [
+        "Equip: Increases swim speed by 15%."
+      ],
+      "icon": "item-7052.jpg"
+    },
+    "7054": {
+      "name": "Robe of Power",
+      "quality": "rare",
+      "level": 38,
+      "needs": 33,
+      "slot": "ROBE",
+      "price": 23504,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          12,
+          "+12 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          14,
+          "+14 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          8,
+          "+8 Spirit"
+        ]
+      ],
+      "icon": "item-7054.jpg"
+    },
+    "7055": {
+      "name": "Crimson Silk Belt",
+      "quality": "uncommon",
+      "level": 35,
+      "needs": 30,
+      "slot": "WAIST",
+      "price": 7519,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          6,
+          "+6 Spell Power"
+        ]
+      ],
+      "icon": "item-7055.jpg"
+    },
+    "7057": {
+      "name": "Green Silken Shoulders",
+      "quality": "uncommon",
+      "level": 36,
+      "needs": 31,
+      "slot": "SHOULDER",
+      "price": 11618,
+      "stats": [
+        [
+          "INTELLECT",
+          11,
+          "+11 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          8,
+          "+8 Spell Power"
+        ]
+      ],
+      "icon": "item-7057.jpg"
+    },
+    "7058": {
+      "name": "Crimson Silk Vest",
+      "quality": "uncommon",
+      "level": 37,
+      "needs": 32,
+      "slot": "CHEST",
+      "price": 10262,
+      "stats": [
+        [
+          "INTELLECT",
+          10,
+          "+10 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          12,
+          "+12 Spell Power"
+        ]
+      ],
+      "icon": "item-7058.jpg"
+    },
+    "7062": {
+      "name": "Crimson Silk Pantaloons",
+      "quality": "uncommon",
+      "level": 39,
+      "needs": 34,
+      "slot": "LEGS",
+      "price": 12150,
+      "stats": [
+        [
+          "INTELLECT",
+          13,
+          "+13 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          8,
+          "+8 Spell Power"
+        ]
+      ],
+      "icon": "item-7062.jpg"
+    },
+    "7064": {
+      "name": "Crimson Silk Gloves",
+      "quality": "uncommon",
+      "level": 42,
+      "needs": 37,
+      "slot": "HAND",
+      "price": 12849,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          14,
+          "+14 Fire Damage"
+        ]
+      ],
+      "icon": "item-7064.jpg"
+    },
+    "7067": {
+      "name": "Elemental Earth",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 1600
+    },
+    "7068": {
+      "name": "Elemental Fire",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 1600
+    },
+    "7069": {
+      "name": "Elemental Air",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 1600
+    },
+    "7070": {
+      "name": "Elemental Water",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 1600
+    },
+    "7071": {
+      "name": "Iron Buckle",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 400
+    },
+    "7077": {
+      "name": "Heart of Fire",
+      "quality": "common",
+      "level": 45,
+      "needs": 0,
+      "price": 1600
+    },
+    "7079": {
+      "name": "Globe of Water",
+      "quality": "common",
+      "level": 45,
+      "needs": 0,
+      "price": 1600
+    },
+    "7971": {
+      "name": "Black Pearl",
+      "quality": "uncommon",
+      "level": 40,
+      "needs": 0,
+      "price": 4000
+    },
+    "8153": {
+      "name": "Wildvine",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 20
+    },
+    "8343": {
+      "name": "Heavy Silken Thread",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 2000
+    },
+    "9998": {
+      "name": "Black Mageweave Vest",
+      "quality": "uncommon",
+      "level": 41,
+      "needs": 36,
+      "slot": "CHEST",
+      "price": 24076,
+      "stats": [
+        [
+          "SPELL_POWER",
+          11,
+          "+11 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          12,
+          "+12 Spirit"
+        ]
+      ],
+      "icon": "item-9998.jpg"
+    },
+    "9999": {
+      "name": "Black Mageweave Leggings",
+      "quality": "uncommon",
+      "level": 41,
+      "needs": 36,
+      "slot": "LEGS",
+      "price": 24164,
+      "stats": [
+        [
+          "SPELL_POWER",
+          8,
+          "+8 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          14,
+          "+14 Spirit"
+        ]
+      ],
+      "icon": "item-9999.jpg"
+    },
+    "10001": {
+      "name": "Black Mageweave Robe",
+      "quality": "uncommon",
+      "level": 42,
+      "needs": 37,
+      "slot": "ROBE",
+      "price": 26285,
+      "stats": [
+        [
+          "INTELLECT",
+          8,
+          "+8 Intellect"
+        ],
+        [
+          "SPIRIT",
+          14,
+          "+14 Spirit"
+        ]
+      ],
+      "icon": "item-10001.jpg"
+    },
+    "10003": {
+      "name": "Black Mageweave Gloves",
+      "quality": "uncommon",
+      "level": 43,
+      "needs": 38,
+      "slot": "HAND",
+      "price": 14296,
+      "stats": [
+        [
+          "SPELL_POWER",
+          15,
+          "+15 Spell Power"
+        ]
+      ],
+      "icon": "item-10003.jpg"
+    },
+    "10009": {
+      "name": "Red Mageweave Pants",
+      "quality": "uncommon",
+      "level": 43,
+      "needs": 38,
+      "slot": "LEGS",
+      "price": 26424,
+      "stats": [
+        [
+          "INTELLECT",
+          12,
+          "+12 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          14,
+          "+14 Spell Power"
+        ]
+      ],
+      "icon": "item-10009.jpg"
+    },
+    "10018": {
+      "name": "Red Mageweave Gloves",
+      "quality": "uncommon",
+      "level": 45,
+      "needs": 40,
+      "slot": "HAND",
+      "price": 16376,
+      "stats": [
+        [
+          "INTELLECT",
+          10,
+          "+10 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          11,
+          "+11 Spell Power"
+        ]
+      ],
+      "icon": "item-10018.jpg"
+    },
+    "10019": {
+      "name": "Dreamweave Gloves",
+      "quality": "rare",
+      "level": 45,
+      "needs": 40,
+      "slot": "HAND",
+      "price": 19721,
+      "stats": [
+        [
+          "INTELLECT",
+          4,
+          "+4 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          18,
+          "+18 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          7,
+          "+7 Spirit"
+        ]
+      ],
+      "icon": "item-10019.jpg"
+    },
+    "10021": {
+      "name": "Dreamweave Vest",
+      "quality": "rare",
+      "level": 45,
+      "needs": 40,
+      "slot": "CHEST",
+      "price": 39731,
+      "stats": [
+        [
+          "INTELLECT",
+          9,
+          "+9 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          18,
+          "+18 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          14,
+          "+14 Spirit"
+        ]
+      ],
+      "icon": "item-10021.jpg"
+    },
+    "10024": {
+      "name": "Black Mageweave Headband",
+      "quality": "uncommon",
+      "level": 46,
+      "needs": 41,
+      "slot": "HEAD",
+      "price": 27107,
+      "stats": [
+        [
+          "INTELLECT",
+          12,
+          "+12 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          13,
+          "+13 Spell Power"
+        ]
+      ],
+      "icon": "item-10024.jpg"
+    },
+    "10026": {
+      "name": "Black Mageweave Boots",
+      "quality": "uncommon",
+      "level": 46,
+      "needs": 41,
+      "slot": "FEET",
+      "price": 27298,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          11,
+          "+11 Spell Power"
+        ]
+      ],
+      "icon": "item-10026.jpg"
+    },
+    "10027": {
+      "name": "Black Mageweave Shoulders",
+      "quality": "uncommon",
+      "level": 46,
+      "needs": 41,
+      "slot": "SHOULDER",
+      "price": 27396,
+      "stats": [
+        [
+          "INTELLECT",
+          9,
+          "+9 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          10,
+          "+10 Spell Power"
+        ]
+      ],
+      "icon": "item-10027.jpg"
+    },
+    "10041": {
+      "name": "Dreamweave Circlet",
+      "quality": "rare",
+      "level": 50,
+      "needs": 45,
+      "slot": "HEAD",
+      "price": 42968,
+      "stats": [
+        [
+          "INTELLECT",
+          10,
+          "+10 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          21,
+          "+21 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          12,
+          "+12 Spirit"
+        ]
+      ],
+      "icon": "item-10041.jpg"
+    },
+    "10042": {
+      "name": "Cindercloth Robe",
+      "quality": "uncommon",
+      "level": 45,
+      "needs": 40,
+      "slot": "ROBE",
+      "price": 33222,
+      "stats": [
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          27,
+          "+27 Fire Damage"
+        ]
+      ],
+      "icon": "item-10042.jpg"
+    },
+    "10044": {
+      "name": "Cindercloth Boots",
+      "quality": "uncommon",
+      "level": 49,
+      "needs": 44,
+      "slot": "FEET",
+      "price": 33827,
+      "stats": [
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          21,
+          "+21 Fire Damage"
+        ]
+      ],
+      "icon": "item-10044.jpg"
+    },
+    "10045": {
+      "name": "Simple Linen Pants",
+      "quality": "common",
+      "level": 7,
+      "needs": 2,
+      "slot": "LEGS",
+      "price": 117
+    },
+    "10046": {
+      "name": "Simple Linen Boots",
+      "quality": "common",
+      "level": 9,
+      "needs": 4,
+      "slot": "FEET",
+      "price": 161
+    },
+    "10047": {
+      "name": "Simple Kilt",
+      "quality": "uncommon",
+      "level": 15,
+      "needs": 10,
+      "slot": "LEGS",
+      "price": 822,
+      "stats": [
+        [
+          "STAMINA",
+          3,
+          "+3 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "10048": {
+      "name": "Colorful Kilt",
+      "quality": "uncommon",
+      "level": 19,
+      "needs": 14,
+      "slot": "LEGS",
+      "price": 4678,
+      "stats": [
+        [
+          "SPELL_POWER",
+          5,
+          "+5 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          5,
+          "+5 Spirit"
+        ]
+      ]
+    },
+    "10050": {
+      "name": "Mageweave Bag",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 10000
+    },
+    "10051": {
+      "name": "Red Mageweave Bag",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 10000
+    },
+    "10053": {
+      "name": "Simple Black Dress",
+      "quality": "common",
+      "level": 47,
+      "needs": 0,
+      "slot": "ROBE",
+      "price": 22497
+    },
+    "10054": {
+      "name": "Lavender Mageweave Shirt",
+      "quality": "common",
+      "level": 46,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 12000
+    },
+    "10055": {
+      "name": "Pink Mageweave Shirt",
+      "quality": "common",
+      "level": 47,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 12000
+    },
+    "10056": {
+      "name": "Orange Mageweave Shirt",
+      "quality": "common",
+      "level": 43,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 6000
+    },
+    "10286": {
+      "name": "Heart of the Wild",
+      "quality": "common",
+      "level": 45,
+      "needs": 0,
+      "price": 1600
+    },
+    "10290": {
+      "name": "Pink Dye",
+      "quality": "common",
+      "level": 50,
+      "needs": 0,
+      "price": 2500
+    },
+    "10938": {
+      "name": "Lesser Magic Essence",
+      "quality": "uncommon",
+      "level": 10,
+      "needs": 0,
+      "price": 800,
+      "effects": [
+        "Use: Turn three lesser magic essences into a greater one. (0 Sec Cooldown)"
+      ]
+    },
+    "10939": {
+      "name": "Greater Magic Essence",
+      "quality": "uncommon",
+      "level": 15,
+      "needs": 0,
+      "price": 1,
+      "effects": [
+        "Use: Turn a greater magic essence into three lesser ones. (0 Sec Cooldown)"
+      ]
+    },
+    "10940": {
+      "name": "Strange Dust",
+      "quality": "common",
+      "level": 10,
+      "needs": 0,
+      "price": 800
+    },
+    "10978": {
+      "name": "Small Glimmering Shard",
+      "quality": "rare",
+      "level": 20,
+      "needs": 0,
+      "price": 1
+    },
+    "10998": {
+      "name": "Lesser Astral Essence",
+      "quality": "uncommon",
+      "level": 20,
+      "needs": 0,
+      "price": 1,
+      "effects": [
+        "Use: Turn three lesser astral essences into a greater one. (0 Sec Cooldown)"
+      ]
+    },
+    "11082": {
+      "name": "Greater Astral Essence",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 0,
+      "price": 1,
+      "effects": [
+        "Use: Turn a greater astral essence into three lesser ones. (0 Sec Cooldown)"
+      ]
+    },
+    "11178": {
+      "name": "Large Radiant Shard",
+      "quality": "rare",
+      "level": 45,
+      "needs": 0,
+      "price": 1
+    },
+    "11287": {
+      "name": "Lesser Magic Wand",
+      "quality": "uncommon",
+      "level": 15,
+      "needs": 5,
+      "slot": "RANGEDRIGHT",
+      "price": 550,
+      "stats": [
+        [
+          "SPELL_POWER",
+          1,
+          "+1 Spell Power"
+        ]
+      ]
+    },
+    "11288": {
+      "name": "Greater Magic Wand",
+      "quality": "uncommon",
+      "level": 23,
+      "needs": 13,
+      "slot": "RANGEDRIGHT",
+      "price": 10000,
+      "stats": [
+        [
+          "SPELL_POWER",
+          2,
+          "+2 Spell Power"
+        ]
+      ]
+    },
+    "13856": {
+      "name": "Runecloth Belt",
+      "quality": "uncommon",
+      "level": 51,
+      "needs": 46,
+      "slot": "WAIST",
+      "price": 25564,
+      "stats": [
+        [
+          "INTELLECT",
+          12,
+          "+12 Intellect"
+        ],
+        [
+          "SPELL_POWER",
+          8,
+          "+8 Spell Power"
+        ]
+      ],
+      "icon": "item-13856.jpg"
+    },
+    "13926": {
+      "name": "Golden Pearl",
+      "quality": "uncommon",
+      "level": 40,
+      "needs": 0,
+      "price": 40000
+    },
+    "14047": {
+      "name": "Runecloth",
+      "quality": "common",
+      "level": 50,
+      "needs": 0,
+      "price": 1600
+    },
+    "14048": {
+      "name": "Bolt of Runecloth",
+      "quality": "common",
+      "level": 55,
+      "needs": 0,
+      "price": 8000
+    },
+    "14256": {
+      "name": "Felcloth",
+      "quality": "common",
+      "level": 50,
+      "needs": 0,
+      "price": 8000
+    },
+    "14341": {
+      "name": "Rune Thread",
+      "quality": "common",
+      "level": 50,
+      "needs": 0,
+      "price": 5000
+    },
+    "14342": {
+      "name": "Mooncloth",
+      "quality": "common",
+      "level": 55,
+      "needs": 0,
+      "price": 16000
+    },
+    "17034": {
+      "name": "Maple Seed",
+      "quality": "common",
+      "level": 20,
+      "needs": 0,
+      "price": 200
+    },
+    "17723": {
+      "name": "Green Holiday Shirt",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 3000
+    },
+    "20744": {
+      "name": "Minor Wizard Oil",
+      "quality": "common",
+      "level": 15,
+      "needs": 5,
+      "price": 2000,
+      "effects": [
+        "Use: While applied to target weapon it increases spell damage and healing by up to 8. Lasts for 30 minutes. (1 Sec Cooldown)"
+      ]
+    },
+    "247786": {
+      "name": "Mote of Magic",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "price": 10
+    },
+    "247789": {
+      "name": "Novice's Practice Wand",
+      "quality": "common",
+      "level": 6,
+      "needs": 1,
+      "slot": "RANGEDRIGHT",
+      "price": 237
+    },
+    "249409": {
+      "name": "Cerulean Dye",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 0,
+      "price": 300
+    },
+    "249430": {
+      "name": "Magenta Dye",
+      "quality": "uncommon",
+      "level": 45,
+      "needs": 0,
+      "price": 1000
+    },
+    "253664": {
+      "name": "Linen Reagent Bag",
+      "quality": "common",
+      "level": 5,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 20000
+    },
+    "253667": {
+      "name": "Woolen Reagent Bag",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 5000
+    },
+    "253885": {
+      "name": "Novice Arcanist's Sash",
+      "quality": "rare",
+      "level": 15,
+      "needs": 10,
+      "slot": "WAIST",
+      "price": 874,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          3,
+          "+3 Intellect"
+        ],
+        [
+          "STAMINA",
+          3,
+          "+3 Stamina"
+        ],
+        [
+          "SPELL_POWER",
+          4,
+          "+4 Spell Power"
+        ]
+      ]
+    },
+    "253887": {
+      "name": "Novice Ardent's Sash",
+      "quality": "rare",
+      "level": 15,
+      "needs": 10,
+      "slot": "WAIST",
+      "price": 880,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          3,
+          "+3 Intellect"
+        ],
+        [
+          "SPELL_DAMAGE_DONE",
+          2,
+          "+2 Spell Damage"
+        ],
+        [
+          "SPELL_HEALING_DONE",
+          6,
+          "+6 Spell Healing"
+        ],
+        [
+          "SPIRIT",
+          3,
+          "+3 Spirit"
+        ]
+      ]
+    },
+    "253905": {
+      "name": "Filigreed Flame Gown",
+      "quality": "rare",
+      "level": 20,
+      "needs": 15,
+      "slot": "CHEST",
+      "price": 1723,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          5,
+          "+5 Intellect"
+        ],
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ],
+        [
+          "SPIRIT",
+          3,
+          "+3 Spirit"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          9,
+          "+9 Fire Damage"
+        ]
+      ]
+    },
+    "253909": {
+      "name": "Filigreed Pearly Gown",
+      "quality": "rare",
+      "level": 20,
+      "needs": 15,
+      "slot": "CHEST",
+      "price": 1766,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          5,
+          "+5 Intellect"
+        ],
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ],
+        [
+          "SPIRIT",
+          3,
+          "+3 Spirit"
+        ],
+        [
+          "BONUS_STAT_ARCANE_DAMAGE_DONE",
+          9,
+          "+9 Arcane Damage"
+        ]
+      ]
+    },
+    "253941": {
+      "name": "Filigreed Flame Leggings",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "LEGS",
+      "price": 3372,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          11,
+          "+11 Fire Damage"
+        ]
+      ],
+      "icon": "item-253941.jpg"
+    },
+    "253945": {
+      "name": "Filigreed Pearly Leggings",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "LEGS",
+      "price": 3421,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_ARCANE_DAMAGE_DONE",
+          11,
+          "+11 Arcane Damage"
+        ]
+      ],
+      "icon": "item-253945.jpg"
+    },
+    "253953": {
+      "name": "Flame Circlet",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "HEAD",
+      "price": 4814,
+      "bound": true,
+      "stats": [
+        [
+          "STAMINA",
+          10,
+          "+10 Stamina"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          11,
+          "+11 Fire Damage"
+        ]
+      ],
+      "icon": "item-253953.jpg"
+    },
+    "253979": {
+      "name": "Filigreed Flame Circlet",
+      "quality": "rare",
+      "level": 30,
+      "needs": 25,
+      "slot": "HEAD",
+      "price": 4031,
+      "bound": true,
+      "stats": [
+        [
+          "STAMINA",
+          12,
+          "+12 Stamina"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          14,
+          "+14 Fire Damage"
+        ]
+      ],
+      "icon": "item-253979.jpg"
+    },
+    "254001": {
+      "name": "Gilded Slippers",
+      "quality": "rare",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 6778,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPELL_DAMAGE_DONE",
+          7,
+          "+7 Spell Damage"
+        ],
+        [
+          "SPELL_HEALING_DONE",
+          20,
+          "+20 Spell Healing"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ]
+      ],
+      "icon": "item-254001.jpg"
+    },
+    "254003": {
+      "name": "Frothing Slippers",
+      "quality": "rare",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 6825,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          13,
+          "+13 Frost Damage"
+        ]
+      ],
+      "icon": "item-254003.jpg"
+    },
+    "254005": {
+      "name": "Fiery Slippers",
+      "quality": "rare",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 6222,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_FIRE_DAMAGE_DONE",
+          13,
+          "+13 Fire Damage"
+        ]
+      ],
+      "icon": "item-254005.jpg"
+    },
+    "254007": {
+      "name": "Black Slippers",
+      "quality": "rare",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 6269,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_SHADOW_DAMAGE_DONE",
+          13,
+          "+13 Shadow Damage"
+        ]
+      ],
+      "icon": "item-254007.jpg"
+    },
+    "254009": {
+      "name": "Golden Slippers",
+      "quality": "rare",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 6317,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_ARCANE_DAMAGE_DONE",
+          13,
+          "+13 Arcane Damage"
+        ]
+      ],
+      "icon": "item-254009.jpg"
+    },
+    "254011": {
+      "name": "Radiant Slippers",
+      "quality": "rare",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 6365,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          7,
+          "+7 Intellect"
+        ],
+        [
+          "STAMINA",
+          6,
+          "+6 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_HOLY_DAMAGE_DONE",
+          13,
+          "+13 Holy Damage"
+        ]
+      ],
+      "icon": "item-254011.jpg"
+    },
+    "254017": {
+      "name": "Earthen Silk Gloves",
+      "quality": "uncommon",
+      "level": 39,
+      "needs": 34,
+      "slot": "HAND",
+      "price": 10476,
+      "stats": [
+        [
+          "SPELL_DAMAGE_DONE",
+          6,
+          "+6 Spell Damage"
+        ],
+        [
+          "SPELL_HEALING_DONE",
+          18,
+          "+18 Spell Healing"
+        ],
+        [
+          "SPIRIT",
+          8,
+          "+8 Spirit"
+        ]
+      ],
+      "icon": "item-254017.jpg"
+    },
+    "279943": {
+      "name": "Spinning Wheel",
+      "quality": "common",
+      "level": 28,
+      "needs": 0,
+      "price": 10000,
+      "effects": [
+        "Use: Places a Spinning Wheel that allows the creation of certain reagents, and provides all the benefits of a Faction Banner. Requires a Campfire nearby. \r\n\r\nMay be placed over a Faction Banner to replace it. All camping features share a cooldown of 1 hour. (1 Hr Cooldown)"
+      ]
+    },
+    "279972": {
+      "name": "Faction Banner",
+      "quality": "common",
+      "level": 4,
+      "needs": 0,
+      "price": 5000,
+      "effects": [
+        "Use: Unrolls a banner that allows you and other members of the Horde sitting nearby to gain 32 increased Spirit, mutually exclusive with Divine Spirit.\r\n\r\nRequires a Campfire nearby. All camping features share a cooldown of 1 hour. (1 Hr Cooldown)"
+      ]
+    },
+    "279976": {
+      "name": "Enchanted Lute",
+      "quality": "common",
+      "level": 4,
+      "needs": 0,
+      "price": 5000,
+      "effects": [
+        "Use: Summons an enchanted lute that allows you and others sitting nearby to gain 308  Armor, 13 increase to all stats, and 22 increase to all resistances, mutually exclusive with Mark of the Wild.\r\n\r\nRequires a Campfire nearby. All camping features share a cooldown of 1 hour. (1 Hr Cooldown)"
+      ]
+    }
+  }
+}

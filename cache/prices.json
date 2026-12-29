@@ -1,0 +1,1080 @@
+{
+  "at": "2026-12-29T18:15:31.000Z",
+  "house": 114,
+  "prices": {
+    "118": {
+      "low": 5,
+      "twenty": 5,
+      "listings": 51,
+      "amount": 407
+    },
+    "1210": {
+      "low": 398,
+      "twenty": 398,
+      "listings": 131,
+      "amount": 351
+    },
+    "1529": {
+      "low": 1178,
+      "twenty": 1179,
+      "listings": 103,
+      "amount": 202
+    },
+    "2318": {
+      "low": 29,
+      "twenty": 35,
+      "listings": 255,
+      "amount": 14913
+    },
+    "2319": {
+      "low": 98,
+      "twenty": 98,
+      "listings": 150,
+      "amount": 8137
+    },
+    "2320": {
+      "low": 19,
+      "twenty": 19,
+      "listings": 21,
+      "amount": 4151
+    },
+    "2321": {
+      "low": 99,
+      "twenty": 99,
+      "listings": 26,
+      "amount": 4303
+    },
+    "2324": {
+      "low": 27,
+      "twenty": 27,
+      "listings": 15,
+      "amount": 266
+    },
+    "2325": {
+      "low": 1090,
+      "twenty": 1090,
+      "listings": 2,
+      "amount": 18
+    },
+    "2455": {
+      "low": 18,
+      "twenty": 18,
+      "listings": 114,
+      "amount": 812
+    },
+    "2568": {
+      "low": 78,
+      "twenty": 78,
+      "listings": 72,
+      "amount": 72
+    },
+    "2569": {
+      "low": 285,
+      "twenty": 376,
+      "listings": 46,
+      "amount": 46
+    },
+    "2570": {
+      "low": 75,
+      "twenty": 76,
+      "listings": 17,
+      "amount": 17
+    },
+    "2572": {
+      "low": 350,
+      "twenty": 350,
+      "listings": 6,
+      "amount": 6
+    },
+    "2575": {
+      "low": 300,
+      "twenty": 300,
+      "listings": 1,
+      "amount": 1
+    },
+    "2576": {
+      "low": 100,
+      "twenty": 100,
+      "listings": 45,
+      "amount": 45
+    },
+    "2577": {
+      "low": 212,
+      "twenty": 791,
+      "listings": 26,
+      "amount": 26
+    },
+    "2578": {
+      "low": 270,
+      "twenty": 283,
+      "listings": 8,
+      "amount": 8
+    },
+    "2579": {
+      "low": 122,
+      "twenty": 123,
+      "listings": 7,
+      "amount": 7
+    },
+    "2580": {
+      "low": 155,
+      "twenty": 177,
+      "listings": 70,
+      "amount": 70
+    },
+    "2582": {
+      "low": 728,
+      "twenty": 728,
+      "listings": 52,
+      "amount": 52
+    },
+    "2583": {
+      "low": 1900,
+      "twenty": 2002,
+      "listings": 17,
+      "amount": 17
+    },
+    "2584": {
+      "low": 300,
+      "twenty": 324,
+      "listings": 133,
+      "amount": 133
+    },
+    "2585": {
+      "low": 2250,
+      "twenty": 2937,
+      "listings": 21,
+      "amount": 21
+    },
+    "2587": {
+      "low": 300,
+      "twenty": 389,
+      "listings": 9,
+      "amount": 9
+    },
+    "2589": {
+      "low": 14,
+      "twenty": 14,
+      "listings": 416,
+      "amount": 23412
+    },
+    "2592": {
+      "low": 141,
+      "twenty": 149,
+      "listings": 373,
+      "amount": 13950
+    },
+    "2604": {
+      "low": 60,
+      "twenty": 60,
+      "listings": 40,
+      "amount": 5841
+    },
+    "2605": {
+      "low": 116,
+      "twenty": 116,
+      "listings": 24,
+      "amount": 2488
+    },
+    "2842": {
+      "low": 540,
+      "twenty": 550,
+      "listings": 95,
+      "amount": 1883
+    },
+    "2996": {
+      "low": 47,
+      "twenty": 47,
+      "listings": 54,
+      "amount": 2429
+    },
+    "2997": {
+      "low": 490,
+      "twenty": 494,
+      "listings": 91,
+      "amount": 955
+    },
+    "3182": {
+      "low": 1127,
+      "twenty": 1165,
+      "listings": 195,
+      "amount": 692
+    },
+    "3371": {
+      "low": 7,
+      "twenty": 7,
+      "listings": 25,
+      "amount": 9375
+    },
+    "3383": {
+      "low": 100,
+      "twenty": 100,
+      "listings": 127,
+      "amount": 1529
+    },
+    "3577": {
+      "low": 1683,
+      "twenty": 1683,
+      "listings": 133,
+      "amount": 933
+    },
+    "3827": {
+      "low": 196,
+      "twenty": 199,
+      "listings": 356,
+      "amount": 2267
+    },
+    "4234": {
+      "low": 296,
+      "twenty": 296,
+      "listings": 74,
+      "amount": 2844
+    },
+    "4238": {
+      "low": 200,
+      "twenty": 200,
+      "listings": 56,
+      "amount": 56
+    },
+    "4240": {
+      "low": 325,
+      "twenty": 346,
+      "listings": 112,
+      "amount": 112
+    },
+    "4241": {
+      "low": 2000,
+      "twenty": 2001,
+      "listings": 57,
+      "amount": 57
+    },
+    "4245": {
+      "low": 1999,
+      "twenty": 1999,
+      "listings": 460,
+      "amount": 460
+    },
+    "4291": {
+      "low": 476,
+      "twenty": 476,
+      "listings": 41,
+      "amount": 1826
+    },
+    "4304": {
+      "low": 511,
+      "twenty": 511,
+      "listings": 87,
+      "amount": 2938
+    },
+    "4305": {
+      "low": 944,
+      "twenty": 944,
+      "listings": 152,
+      "amount": 2128
+    },
+    "4306": {
+      "low": 195,
+      "twenty": 208,
+      "listings": 209,
+      "amount": 8410
+    },
+    "4307": {
+      "low": 211,
+      "twenty": 218,
+      "listings": 40,
+      "amount": 40
+    },
+    "4308": {
+      "low": 480,
+      "twenty": 483,
+      "listings": 68,
+      "amount": 68
+    },
+    "4309": {
+      "low": 265,
+      "twenty": 269,
+      "listings": 41,
+      "amount": 41
+    },
+    "4310": {
+      "low": 650,
+      "twenty": 675,
+      "listings": 6,
+      "amount": 6
+    },
+    "4311": {
+      "low": 5213,
+      "twenty": 5515,
+      "listings": 84,
+      "amount": 84
+    },
+    "4312": {
+      "low": 345,
+      "twenty": 349,
+      "listings": 219,
+      "amount": 219
+    },
+    "4313": {
+      "low": 3750,
+      "twenty": 3750,
+      "listings": 105,
+      "amount": 105
+    },
+    "4314": {
+      "low": 648,
+      "twenty": 648,
+      "listings": 397,
+      "amount": 397
+    },
+    "4315": {
+      "low": 4945,
+      "twenty": 5215,
+      "listings": 60,
+      "amount": 60
+    },
+    "4316": {
+      "low": 1045,
+      "twenty": 1045,
+      "listings": 36,
+      "amount": 36
+    },
+    "4317": {
+      "low": 5397,
+      "twenty": 5397,
+      "listings": 3,
+      "amount": 3
+    },
+    "4318": {
+      "low": 1423,
+      "twenty": 1423,
+      "listings": 142,
+      "amount": 142
+    },
+    "4320": {
+      "low": 8199,
+      "twenty": 8523,
+      "listings": 46,
+      "amount": 46
+    },
+    "4324": {
+      "low": 1870,
+      "twenty": 1870,
+      "listings": 65,
+      "amount": 65
+    },
+    "4326": {
+      "low": 2493,
+      "twenty": 2493,
+      "listings": 77,
+      "amount": 77
+    },
+    "4328": {
+      "low": 2249,
+      "twenty": 2915,
+      "listings": 10,
+      "amount": 10
+    },
+    "4330": {
+      "low": 300,
+      "twenty": 325,
+      "listings": 119,
+      "amount": 119
+    },
+    "4331": {
+      "low": 2185,
+      "twenty": 2185,
+      "listings": 4,
+      "amount": 4
+    },
+    "4333": {
+      "low": 1500,
+      "twenty": 1705,
+      "listings": 35,
+      "amount": 35
+    },
+    "4334": {
+      "low": 549,
+      "twenty": 549,
+      "listings": 40,
+      "amount": 40
+    },
+    "4336": {
+      "low": 4500,
+      "twenty": 4957,
+      "listings": 16,
+      "amount": 16
+    },
+    "4337": {
+      "low": 750,
+      "twenty": 750,
+      "listings": 783,
+      "amount": 1711
+    },
+    "4338": {
+      "low": 455,
+      "twenty": 455,
+      "listings": 290,
+      "amount": 12188
+    },
+    "4339": {
+      "low": 2538,
+      "twenty": 2538,
+      "listings": 73,
+      "amount": 1686
+    },
+    "4340": {
+      "low": 393,
+      "twenty": 393,
+      "listings": 26,
+      "amount": 775
+    },
+    "4342": {
+      "low": 2969,
+      "twenty": 2969,
+      "listings": 12,
+      "amount": 198
+    },
+    "4343": {
+      "low": 300,
+      "twenty": 300,
+      "listings": 7,
+      "amount": 7
+    },
+    "4344": {
+      "low": 25,
+      "twenty": 32,
+      "listings": 15,
+      "amount": 15
+    },
+    "4470": {
+      "low": 43,
+      "twenty": 43,
+      "listings": 19,
+      "amount": 2799
+    },
+    "5498": {
+      "low": 218,
+      "twenty": 220,
+      "listings": 290,
+      "amount": 981
+    },
+    "5500": {
+      "low": 1047,
+      "twenty": 1047,
+      "listings": 437,
+      "amount": 708
+    },
+    "5542": {
+      "low": 1599,
+      "twenty": 2824,
+      "listings": 8,
+      "amount": 8
+    },
+    "5762": {
+      "low": 299,
+      "twenty": 303,
+      "listings": 174,
+      "amount": 174
+    },
+    "5763": {
+      "low": 1998,
+      "twenty": 1999,
+      "listings": 115,
+      "amount": 115
+    },
+    "5764": {
+      "low": 6080,
+      "twenty": 6080,
+      "listings": 61,
+      "amount": 61
+    },
+    "5766": {
+      "low": 1499,
+      "twenty": 1499,
+      "listings": 69,
+      "amount": 69
+    },
+    "6037": {
+      "low": 2457,
+      "twenty": 2459,
+      "listings": 129,
+      "amount": 624
+    },
+    "6048": {
+      "low": 1550,
+      "twenty": 1550,
+      "listings": 46,
+      "amount": 542
+    },
+    "6217": {
+      "low": 35,
+      "twenty": 35,
+      "listings": 119,
+      "amount": 119
+    },
+    "6238": {
+      "low": 295,
+      "twenty": 295,
+      "listings": 71,
+      "amount": 71
+    },
+    "6239": {
+      "low": 1062,
+      "twenty": 1260,
+      "listings": 40,
+      "amount": 40
+    },
+    "6240": {
+      "low": 300,
+      "twenty": 300,
+      "listings": 23,
+      "amount": 23
+    },
+    "6241": {
+      "low": 320,
+      "twenty": 326,
+      "listings": 16,
+      "amount": 16
+    },
+    "6242": {
+      "low": 400,
+      "twenty": 400,
+      "listings": 8,
+      "amount": 8
+    },
+    "6260": {
+      "low": 68,
+      "twenty": 68,
+      "listings": 35,
+      "amount": 3143
+    },
+    "6261": {
+      "low": 1169,
+      "twenty": 1169,
+      "listings": 21,
+      "amount": 855
+    },
+    "6263": {
+      "low": 2848,
+      "twenty": 2848,
+      "listings": 48,
+      "amount": 48
+    },
+    "6264": {
+      "low": 4599,
+      "twenty": 4629,
+      "listings": 96,
+      "amount": 96
+    },
+    "6338": {
+      "low": 885,
+      "twenty": 885,
+      "listings": 267,
+      "amount": 267
+    },
+    "6371": {
+      "low": 112,
+      "twenty": 112,
+      "listings": 134,
+      "amount": 7644
+    },
+    "6384": {
+      "low": 425,
+      "twenty": 464,
+      "listings": 28,
+      "amount": 28
+    },
+    "6385": {
+      "low": 348,
+      "twenty": 349,
+      "listings": 14,
+      "amount": 14
+    },
+    "6786": {
+      "low": 200,
+      "twenty": 239,
+      "listings": 31,
+      "amount": 31
+    },
+    "6787": {
+      "low": 1500,
+      "twenty": 1545,
+      "listings": 117,
+      "amount": 117
+    },
+    "6795": {
+      "low": 2915,
+      "twenty": 2926,
+      "listings": 18,
+      "amount": 18
+    },
+    "6796": {
+      "low": 748,
+      "twenty": 749,
+      "listings": 46,
+      "amount": 46
+    },
+    "7026": {
+      "low": 22,
+      "twenty": 22,
+      "listings": 58,
+      "amount": 58
+    },
+    "7046": {
+      "low": 1575,
+      "twenty": 1583,
+      "listings": 75,
+      "amount": 75
+    },
+    "7047": {
+      "low": 7299,
+      "twenty": 7430,
+      "listings": 13,
+      "amount": 13
+    },
+    "7048": {
+      "low": 1410,
+      "twenty": 1410,
+      "listings": 342,
+      "amount": 342
+    },
+    "7050": {
+      "low": 1440,
+      "twenty": 1445,
+      "listings": 80,
+      "amount": 80
+    },
+    "7051": {
+      "low": 2696,
+      "twenty": 2754,
+      "listings": 19,
+      "amount": 19
+    },
+    "7052": {
+      "low": 3089,
+      "twenty": 3207,
+      "listings": 12,
+      "amount": 12
+    },
+    "7055": {
+      "low": 2000,
+      "twenty": 2000,
+      "listings": 30,
+      "amount": 30
+    },
+    "7057": {
+      "low": 2460,
+      "twenty": 2528,
+      "listings": 124,
+      "amount": 124
+    },
+    "7058": {
+      "low": 2074,
+      "twenty": 2074,
+      "listings": 121,
+      "amount": 121
+    },
+    "7062": {
+      "low": 2426,
+      "twenty": 2426,
+      "listings": 74,
+      "amount": 74
+    },
+    "7064": {
+      "low": 8000,
+      "twenty": 8086,
+      "listings": 32,
+      "amount": 32
+    },
+    "7067": {
+      "low": 13000,
+      "twenty": 13180,
+      "listings": 309,
+      "amount": 1715
+    },
+    "7068": {
+      "low": 1349,
+      "twenty": 1350,
+      "listings": 413,
+      "amount": 2211
+    },
+    "7069": {
+      "low": 19399,
+      "twenty": 19399,
+      "listings": 69,
+      "amount": 338
+    },
+    "7070": {
+      "low": 1099,
+      "twenty": 1100,
+      "listings": 194,
+      "amount": 883
+    },
+    "7071": {
+      "low": 177,
+      "twenty": 177,
+      "listings": 47,
+      "amount": 1300
+    },
+    "7077": {
+      "low": 8299,
+      "twenty": 8299,
+      "listings": 160,
+      "amount": 518
+    },
+    "7079": {
+      "low": 458,
+      "twenty": 459,
+      "listings": 249,
+      "amount": 898
+    },
+    "7971": {
+      "low": 1110,
+      "twenty": 1119,
+      "listings": 206,
+      "amount": 611
+    },
+    "8153": {
+      "low": 88,
+      "twenty": 88,
+      "listings": 97,
+      "amount": 1198
+    },
+    "8343": {
+      "low": 1869,
+      "twenty": 1869,
+      "listings": 10,
+      "amount": 934
+    },
+    "9998": {
+      "low": 4940,
+      "twenty": 4940,
+      "listings": 76,
+      "amount": 76
+    },
+    "9999": {
+      "low": 4899,
+      "twenty": 4911,
+      "listings": 45,
+      "amount": 45
+    },
+    "10001": {
+      "low": 5260,
+      "twenty": 5260,
+      "listings": 30,
+      "amount": 30
+    },
+    "10003": {
+      "low": 4487,
+      "twenty": 4487,
+      "listings": 167,
+      "amount": 167
+    },
+    "10009": {
+      "low": 9900,
+      "twenty": 9936,
+      "listings": 11,
+      "amount": 11
+    },
+    "10018": {
+      "low": 6969,
+      "twenty": 6969,
+      "listings": 1,
+      "amount": 1
+    },
+    "10019": {
+      "low": 21500,
+      "twenty": 21850,
+      "listings": 16,
+      "amount": 16
+    },
+    "10021": {
+      "low": 32400,
+      "twenty": 32415,
+      "listings": 73,
+      "amount": 73
+    },
+    "10024": {
+      "low": 15000,
+      "twenty": 15000,
+      "listings": 62,
+      "amount": 62
+    },
+    "10026": {
+      "low": 15000,
+      "twenty": 15000,
+      "listings": 41,
+      "amount": 41
+    },
+    "10027": {
+      "low": 10395,
+      "twenty": 10395,
+      "listings": 118,
+      "amount": 118
+    },
+    "10041": {
+      "low": 38898,
+      "twenty": 38899,
+      "listings": 74,
+      "amount": 74
+    },
+    "10042": {
+      "low": 40500,
+      "twenty": 40860,
+      "listings": 46,
+      "amount": 46
+    },
+    "10044": {
+      "low": 37777,
+      "twenty": 38388,
+      "listings": 10,
+      "amount": 10
+    },
+    "10045": {
+      "low": 24,
+      "twenty": 24,
+      "listings": 20,
+      "amount": 20
+    },
+    "10046": {
+      "low": 400,
+      "twenty": 400,
+      "listings": 31,
+      "amount": 31
+    },
+    "10047": {
+      "low": 185,
+      "twenty": 192,
+      "listings": 133,
+      "amount": 133
+    },
+    "10048": {
+      "low": 7347,
+      "twenty": 7370,
+      "listings": 95,
+      "amount": 95
+    },
+    "10050": {
+      "low": 6200,
+      "twenty": 6210,
+      "listings": 71,
+      "amount": 71
+    },
+    "10051": {
+      "low": 17200,
+      "twenty": 17274,
+      "listings": 344,
+      "amount": 344
+    },
+    "10053": {
+      "low": 9887,
+      "twenty": 9902,
+      "listings": 22,
+      "amount": 22
+    },
+    "10054": {
+      "low": 10998,
+      "twenty": 11999,
+      "listings": 9,
+      "amount": 9
+    },
+    "10055": {
+      "low": 4900,
+      "twenty": 4946,
+      "listings": 13,
+      "amount": 13
+    },
+    "10056": {
+      "low": 1498,
+      "twenty": 1498,
+      "listings": 46,
+      "amount": 46
+    },
+    "10286": {
+      "low": 399,
+      "twenty": 399,
+      "listings": 291,
+      "amount": 1474
+    },
+    "10290": {
+      "low": 2448,
+      "twenty": 2448,
+      "listings": 2,
+      "amount": 5
+    },
+    "10938": {
+      "low": 185,
+      "twenty": 185,
+      "listings": 81,
+      "amount": 12678
+    },
+    "10939": {
+      "low": 444,
+      "twenty": 444,
+      "listings": 98,
+      "amount": 1304
+    },
+    "10940": {
+      "low": 117,
+      "twenty": 117,
+      "listings": 109,
+      "amount": 10799
+    },
+    "10978": {
+      "low": 340,
+      "twenty": 340,
+      "listings": 125,
+      "amount": 1501
+    },
+    "10998": {
+      "low": 846,
+      "twenty": 846,
+      "listings": 143,
+      "amount": 888
+    },
+    "11082": {
+      "low": 2485,
+      "twenty": 2486,
+      "listings": 160,
+      "amount": 1560
+    },
+    "11178": {
+      "low": 9047,
+      "twenty": 9109,
+      "listings": 147,
+      "amount": 1511
+    },
+    "11287": {
+      "low": 150,
+      "twenty": 150,
+      "listings": 250,
+      "amount": 250
+    },
+    "11288": {
+      "low": 205,
+      "twenty": 205,
+      "listings": 127,
+      "amount": 127
+    },
+    "13856": {
+      "low": 10658,
+      "twenty": 10658,
+      "listings": 189,
+      "amount": 189
+    },
+    "13926": {
+      "low": 12998,
+      "twenty": 12998,
+      "listings": 166,
+      "amount": 469
+    },
+    "14047": {
+      "low": 475,
+      "twenty": 475,
+      "listings": 255,
+      "amount": 8713
+    },
+    "14048": {
+      "low": 2700,
+      "twenty": 2700,
+      "listings": 86,
+      "amount": 4040
+    },
+    "14256": {
+      "low": 16099,
+      "twenty": 16099,
+      "listings": 113,
+      "amount": 649
+    },
+    "14341": {
+      "low": 4398,
+      "twenty": 4398,
+      "listings": 37,
+      "amount": 3535
+    },
+    "14342": {
+      "low": 392000,
+      "twenty": 392295,
+      "listings": 158,
+      "amount": 196
+    },
+    "17034": {
+      "low": 205,
+      "twenty": 205,
+      "listings": 7,
+      "amount": 342
+    },
+    "17723": {
+      "low": 3999,
+      "twenty": 3999,
+      "listings": 4,
+      "amount": 4
+    },
+    "20744": {
+      "low": 399,
+      "twenty": 399,
+      "listings": 240,
+      "amount": 240
+    },
+    "247786": {
+      "low": 9,
+      "twenty": 9,
+      "listings": 101,
+      "amount": 9117
+    },
+    "247789": {
+      "low": 45,
+      "twenty": 47,
+      "listings": 20,
+      "amount": 20
+    },
+    "249409": {
+      "low": 13450,
+      "twenty": 13450,
+      "listings": 145,
+      "amount": 515
+    },
+    "249430": {
+      "low": 1800,
+      "twenty": 1800,
+      "listings": 78,
+      "amount": 1586
+    },
+    "253664": {
+      "low": 800,
+      "twenty": 812,
+      "listings": 115,
+      "amount": 115
+    },
+    "253667": {
+      "low": 10700,
+      "twenty": 10732,
+      "listings": 105,
+      "amount": 105
+    },
+    "254017": {
+      "low": 11599,
+      "twenty": 13919,
+      "listings": 10,
+      "amount": 10
+    },
+    "279943": {
+      "low": 7499,
+      "twenty": 7499,
+      "listings": 42,
+      "amount": 508
+    },
+    "279972": {
+      "low": 40,
+      "twenty": 40,
+      "listings": 10,
+      "amount": 202
+    },
+    "279976": {
+      "low": 250,
+      "twenty": 250,
+      "listings": 10,
+      "amount": 220
+    }
+  }
+}

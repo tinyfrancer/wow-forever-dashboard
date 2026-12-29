@@ -1,0 +1,2700 @@
+{
+  "since": "2026-12-29T18:48:08.455Z",
+  "entries": {
+    "2359": {
+      "name": "Bolt of Linen Cloth",
+      "item": 2996,
+      "makes": 1,
+      "parts": [
+        [
+          2589,
+          2
+        ]
+      ]
+    },
+    "2360": {
+      "name": "Linen Cloak",
+      "item": 2570,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "2361": {
+      "name": "Brown Linen Vest",
+      "item": 2568,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "2362": {
+      "name": "Red Linen Robe",
+      "item": 2572,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          2
+        ],
+        [
+          2604,
+          2
+        ]
+      ]
+    },
+    "2363": {
+      "name": "Linen Boots",
+      "item": 2569,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          2318,
+          1
+        ]
+      ]
+    },
+    "2364": {
+      "name": "Red Linen Shirt",
+      "item": 2575,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          2604,
+          1
+        ]
+      ]
+    },
+    "2365": {
+      "name": "White Linen Shirt",
+      "item": 2576,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          2324,
+          1
+        ]
+      ]
+    },
+    "2366": {
+      "name": "Blue Linen Shirt",
+      "item": 2577,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          6260,
+          1
+        ]
+      ]
+    },
+    "2367": {
+      "name": "Reinforced Linen Cape",
+      "item": 2580,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2320,
+          3
+        ]
+      ]
+    },
+    "2368": {
+      "name": "Barbaric Linen Vest",
+      "item": 2578,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          4
+        ],
+        [
+          2318,
+          1
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2369": {
+      "name": "Green Linen Shirt",
+      "item": 2579,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2321,
+          1
+        ],
+        [
+          2605,
+          1
+        ]
+      ]
+    },
+    "2370": {
+      "name": "Bolt of Woolen Cloth",
+      "item": 2997,
+      "makes": 1,
+      "parts": [
+        [
+          2592,
+          3
+        ]
+      ]
+    },
+    "2371": {
+      "name": "Woolen Cape",
+      "item": 2584,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          1
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2372": {
+      "name": "Green Woolen Vest",
+      "item": 2582,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          2
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          2605,
+          1
+        ]
+      ]
+    },
+    "2373": {
+      "name": "Woolen Boots",
+      "item": 2583,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          2318,
+          2
+        ]
+      ]
+    },
+    "2374": {
+      "name": "Gray Woolen Robe",
+      "item": 2585,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          2321,
+          3
+        ],
+        [
+          4340,
+          1
+        ]
+      ]
+    },
+    "2375": {
+      "name": "Gray Woolen Shirt",
+      "item": 2587,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          2
+        ],
+        [
+          2321,
+          1
+        ],
+        [
+          4340,
+          1
+        ]
+      ]
+    },
+    "2376": {
+      "name": "Bolt of Silk Cloth",
+      "item": 4305,
+      "makes": 1,
+      "parts": [
+        [
+          4306,
+          4
+        ]
+      ]
+    },
+    "2377": {
+      "name": "Bolt of Mageweave",
+      "item": 4339,
+      "makes": 1,
+      "parts": [
+        [
+          4338,
+          5
+        ]
+      ]
+    },
+    "2378": {
+      "name": "Heavy Linen Gloves",
+      "item": 4307,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "2379": {
+      "name": "Green Linen Bracers",
+      "item": 4308,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          2
+        ],
+        [
+          2605,
+          1
+        ]
+      ]
+    },
+    "2380": {
+      "name": "Handstitched Linen Britches",
+      "item": 4309,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          4
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "2381": {
+      "name": "Heavy Woolen Gloves",
+      "item": 4310,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2382": {
+      "name": "Heavy Woolen Cloak",
+      "item": 4311,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          5498,
+          2
+        ]
+      ]
+    },
+    "2383": {
+      "name": "Soft-soled Linen Boots",
+      "item": 4312,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          5
+        ],
+        [
+          2318,
+          2
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2384": {
+      "name": "Red Woolen Boots",
+      "item": 4313,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          2318,
+          2
+        ],
+        [
+          2321,
+          1
+        ],
+        [
+          2604,
+          2
+        ]
+      ]
+    },
+    "2385": {
+      "name": "Double-stitched Woolen Shoulders",
+      "item": 4314,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "2386": {
+      "name": "Reinforced Woolen Shoulders",
+      "item": 4315,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          6
+        ],
+        [
+          2319,
+          2
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "2387": {
+      "name": "Heavy Woolen Pants",
+      "item": 4316,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          5
+        ],
+        [
+          2321,
+          4
+        ]
+      ]
+    },
+    "2388": {
+      "name": "Phoenix Pants",
+      "item": 4317,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          6
+        ],
+        [
+          5500,
+          1
+        ],
+        [
+          2321,
+          3
+        ]
+      ]
+    },
+    "2389": {
+      "name": "Gloves of Meditation",
+      "item": 4318,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          2321,
+          3
+        ],
+        [
+          3383,
+          1
+        ]
+      ]
+    },
+    "2391": {
+      "name": "Spidersilk Boots",
+      "item": 4320,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          2
+        ],
+        [
+          2319,
+          4
+        ],
+        [
+          3182,
+          4
+        ],
+        [
+          5500,
+          1
+        ]
+      ]
+    },
+    "2395": {
+      "name": "Azure Silk Vest",
+      "item": 4324,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          6260,
+          4
+        ]
+      ]
+    },
+    "2397": {
+      "name": "Long Silken Cloak",
+      "item": 4326,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          3827,
+          1
+        ],
+        [
+          4291,
+          1
+        ]
+      ]
+    },
+    "2399": {
+      "name": "Spider Belt",
+      "item": 4328,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          4337,
+          2
+        ],
+        [
+          7071,
+          1
+        ]
+      ]
+    },
+    "2401": {
+      "name": "Stylish Red Shirt",
+      "item": 4330,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2402": {
+      "name": "Phoenix Gloves",
+      "item": 4331,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          5500,
+          1
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          2324,
+          2
+        ]
+      ]
+    },
+    "2404": {
+      "name": "Dark Silk Shirt",
+      "item": 4333,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          2
+        ],
+        [
+          4340,
+          2
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2405": {
+      "name": "Formal White Shirt",
+      "item": 4334,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          2324,
+          2
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "2407": {
+      "name": "Black Swashbuckler's Shirt",
+      "item": 4336,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          2325,
+          1
+        ],
+        [
+          4291,
+          1
+        ]
+      ]
+    },
+    "2408": {
+      "name": "Brown Linen Pants",
+      "item": 4343,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "2409": {
+      "name": "Brown Linen Shirt",
+      "item": 4344,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "3973": {
+      "name": "Pearl-clasped Cloak",
+      "item": 5542,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          5498,
+          1
+        ]
+      ]
+    },
+    "4000": {
+      "name": "Green Woolen Bag",
+      "item": 4241,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          5
+        ],
+        [
+          2605,
+          1
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4001": {
+      "name": "Linen Bag",
+      "item": 4238,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          3
+        ]
+      ]
+    },
+    "4002": {
+      "name": "Woolen Bag",
+      "item": 4240,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4003": {
+      "name": "Small Silk Pack",
+      "item": 4245,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          4234,
+          2
+        ],
+        [
+          2321,
+          3
+        ]
+      ]
+    },
+    "4019": {
+      "name": "Red Linen Bag",
+      "item": 5762,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          4
+        ],
+        [
+          2321,
+          1
+        ],
+        [
+          2604,
+          1
+        ]
+      ]
+    },
+    "4020": {
+      "name": "Red Woolen Bag",
+      "item": 5763,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          5
+        ],
+        [
+          2604,
+          1
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4021": {
+      "name": "Lesser Wizard's Robe",
+      "item": 5766,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          2
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          3182,
+          2
+        ]
+      ]
+    },
+    "4023": {
+      "name": "Green Silk Pack",
+      "item": 5764,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          4234,
+          3
+        ],
+        [
+          2321,
+          3
+        ],
+        [
+          2605,
+          1
+        ]
+      ]
+    },
+    "4289": {
+      "name": "Enchant Bracer - Inferior Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          247786,
+          1
+        ]
+      ]
+    },
+    "4290": {
+      "name": "Enchant Chest - Inferior Stamina",
+      "makes": 2,
+      "parts": [
+        [
+          10940,
+          1
+        ]
+      ]
+    },
+    "4291": {
+      "name": "Runed Copper Rod",
+      "item": 6218,
+      "makes": 1,
+      "parts": [
+        [
+          6217,
+          1
+        ],
+        [
+          247786,
+          1
+        ]
+      ]
+    },
+    "4292": {
+      "name": "Enchant Chest - Minor Absorption",
+      "makes": 1,
+      "parts": [
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "4293": {
+      "name": "Enchant Bracer - Minor Deflect",
+      "makes": 1,
+      "parts": [
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "4297": {
+      "name": "Enchant Chest - Minor Intellect",
+      "makes": 1,
+      "parts": [
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "4300": {
+      "name": "Enchant Cloak - Minor Resistance",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "4301": {
+      "name": "Enchant Bracer - Minor Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          2
+        ]
+      ]
+    },
+    "4302": {
+      "name": "Brown Linen Robe",
+      "item": 6238,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "4303": {
+      "name": "White Linen Robe",
+      "item": 6241,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          2324,
+          1
+        ]
+      ]
+    },
+    "4304": {
+      "name": "Blue Linen Vest",
+      "item": 6240,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          6260,
+          1
+        ]
+      ]
+    },
+    "4305": {
+      "name": "Red Linen Vest",
+      "item": 6239,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          2604,
+          1
+        ]
+      ]
+    },
+    "4306": {
+      "name": "Blue Linen Robe",
+      "item": 6242,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          4
+        ],
+        [
+          2320,
+          2
+        ],
+        [
+          6260,
+          2
+        ]
+      ]
+    },
+    "4308": {
+      "name": "Blue Overalls",
+      "item": 6263,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          6260,
+          2
+        ]
+      ]
+    },
+    "4311": {
+      "name": "Greater Adept's Robe",
+      "item": 6264,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          5
+        ],
+        [
+          2321,
+          3
+        ],
+        [
+          2604,
+          3
+        ]
+      ]
+    },
+    "4352": {
+      "name": "Enchant Chest - Lesser Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "4360": {
+      "name": "Enchant Bracer - Minor Spirit",
+      "makes": 1,
+      "parts": [
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "4362": {
+      "name": "Enchant Cloak - Minor Protection",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          2
+        ]
+      ]
+    },
+    "4364": {
+      "name": "Enchant Bracer - Minor Agility",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10938,
+          2
+        ]
+      ]
+    },
+    "4365": {
+      "name": "Enchant Bracer - Minor Strength",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          3
+        ]
+      ]
+    },
+    "4366": {
+      "name": "Enchant Weapon - Minor Beastslayer",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          2
+        ],
+        [
+          10939,
+          1
+        ]
+      ]
+    },
+    "4367": {
+      "name": "Enchant Weapon - Minor Striking",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10938,
+          1
+        ],
+        [
+          10978,
+          1
+        ]
+      ]
+    },
+    "4368": {
+      "name": "Enchant 2H Weapon - Minor Impact",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10978,
+          1
+        ]
+      ]
+    },
+    "4369": {
+      "name": "Enchant 2H Weapon - Lesser Intellect",
+      "makes": 1,
+      "parts": [
+        [
+          10938,
+          4
+        ]
+      ]
+    },
+    "4370": {
+      "name": "Runed Silver Rod",
+      "item": 6339,
+      "makes": 1,
+      "parts": [
+        [
+          6338,
+          1
+        ],
+        [
+          10940,
+          3
+        ],
+        [
+          10938,
+          4
+        ],
+        [
+          1210,
+          1
+        ]
+      ]
+    },
+    "4408": {
+      "name": "Stylish Blue Shirt",
+      "item": 6384,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          6260,
+          2
+        ],
+        [
+          4340,
+          1
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4409": {
+      "name": "Stylish Green Shirt",
+      "item": 6385,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          4
+        ],
+        [
+          2605,
+          2
+        ],
+        [
+          4340,
+          1
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4708": {
+      "name": "Simple Dress",
+      "item": 6786,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2320,
+          1
+        ],
+        [
+          6260,
+          1
+        ],
+        [
+          2324,
+          1
+        ]
+      ]
+    },
+    "4709": {
+      "name": "White Woolen Dress",
+      "item": 6787,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2324,
+          4
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4714": {
+      "name": "Red Swashbuckler's Shirt",
+      "item": 6796,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          4291,
+          1
+        ]
+      ]
+    },
+    "4715": {
+      "name": "White Swashbuckler's Shirt",
+      "item": 6795,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          2324,
+          2
+        ],
+        [
+          4291,
+          1
+        ]
+      ]
+    },
+    "4848": {
+      "name": "Linen Belt",
+      "item": 7026,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "4849": {
+      "name": "Azure Silk Pants",
+      "item": 7046,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          6260,
+          2
+        ],
+        [
+          2321,
+          3
+        ]
+      ]
+    },
+    "4850": {
+      "name": "Azure Silk Hood",
+      "item": 7048,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          2
+        ],
+        [
+          6260,
+          2
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "4851": {
+      "name": "Silk Headband",
+      "item": 7050,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "4852": {
+      "name": "Earthen Vest",
+      "item": 7051,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          7067,
+          1
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "4853": {
+      "name": "Azure Silk Belt",
+      "item": 7052,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          7070,
+          1
+        ],
+        [
+          6260,
+          2
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          7071,
+          1
+        ]
+      ]
+    },
+    "4854": {
+      "name": "Robe of Power",
+      "item": 7054,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          2
+        ],
+        [
+          7067,
+          2
+        ],
+        [
+          7070,
+          2
+        ],
+        [
+          7068,
+          2
+        ],
+        [
+          7069,
+          2
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "4855": {
+      "name": "Crimson Silk Belt",
+      "item": 7055,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          7071,
+          1
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          4291,
+          1
+        ]
+      ]
+    },
+    "4856": {
+      "name": "Green Silken Shoulders",
+      "item": 7057,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "4867": {
+      "name": "Hands of Darkness",
+      "item": 7047,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          4234,
+          2
+        ],
+        [
+          6048,
+          2
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "4872": {
+      "name": "Crimson Silk Vest",
+      "item": 7058,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          2321,
+          2
+        ]
+      ]
+    },
+    "4876": {
+      "name": "Crimson Silk Pantaloons",
+      "item": 7062,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "4878": {
+      "name": "Crimson Silk Gloves",
+      "item": 7064,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          6
+        ],
+        [
+          7068,
+          2
+        ],
+        [
+          6371,
+          2
+        ],
+        [
+          4304,
+          2
+        ],
+        [
+          2604,
+          4
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "6576": {
+      "name": "Simple Linen Pants",
+      "item": 10045,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "6577": {
+      "name": "Simple Linen Boots",
+      "item": 10046,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          2
+        ],
+        [
+          2318,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "6578": {
+      "name": "Simple Kilt",
+      "item": 10047,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          4
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "6579": {
+      "name": "Colorful Kilt",
+      "item": 10048,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          5
+        ],
+        [
+          2604,
+          3
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
+    "6580": {
+      "name": "Black Mageweave Vest",
+      "item": 9998,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          2
+        ],
+        [
+          4291,
+          3
+        ]
+      ]
+    },
+    "6581": {
+      "name": "Black Mageweave Leggings",
+      "item": 9999,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          2
+        ],
+        [
+          4291,
+          3
+        ]
+      ]
+    },
+    "6582": {
+      "name": "Black Mageweave Robe",
+      "item": 10001,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          8343,
+          1
+        ]
+      ]
+    },
+    "6584": {
+      "name": "Black Mageweave Gloves",
+      "item": 10003,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6588": {
+      "name": "Red Mageweave Pants",
+      "item": 10009,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          8343,
+          1
+        ]
+      ]
+    },
+    "6589": {
+      "name": "Orange Mageweave Shirt",
+      "item": 10056,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          1
+        ],
+        [
+          6261,
+          1
+        ],
+        [
+          8343,
+          1
+        ]
+      ]
+    },
+    "6596": {
+      "name": "Mageweave Bag",
+      "item": 10050,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "6597": {
+      "name": "Red Mageweave Gloves",
+      "item": 10018,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6598": {
+      "name": "Dreamweave Gloves",
+      "item": 10019,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          8153,
+          4
+        ],
+        [
+          10286,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6600": {
+      "name": "Cindercloth Robe",
+      "item": 10042,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          5
+        ],
+        [
+          7077,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6601": {
+      "name": "Dreamweave Vest",
+      "item": 10021,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          6
+        ],
+        [
+          8153,
+          6
+        ],
+        [
+          10286,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6603": {
+      "name": "Black Mageweave Headband",
+      "item": 10024,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6604": {
+      "name": "Black Mageweave Boots",
+      "item": 10026,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          8343,
+          2
+        ],
+        [
+          4304,
+          2
+        ]
+      ]
+    },
+    "6605": {
+      "name": "Black Mageweave Shoulders",
+      "item": 10027,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6606": {
+      "name": "Lavender Mageweave Shirt",
+      "item": 10054,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          2
+        ],
+        [
+          4342,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6608": {
+      "name": "Simple Black Dress",
+      "item": 10053,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          2325,
+          1
+        ],
+        [
+          8343,
+          1
+        ],
+        [
+          2324,
+          1
+        ]
+      ]
+    },
+    "6610": {
+      "name": "Red Mageweave Bag",
+      "item": 10051,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          5
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
+    "6611": {
+      "name": "Pink Mageweave Shirt",
+      "item": 10055,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          3
+        ],
+        [
+          10290,
+          1
+        ],
+        [
+          8343,
+          1
+        ]
+      ]
+    },
+    "6619": {
+      "name": "Cindercloth Boots",
+      "item": 10044,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          5
+        ],
+        [
+          7077,
+          1
+        ],
+        [
+          8343,
+          3
+        ],
+        [
+          4304,
+          2
+        ]
+      ]
+    },
+    "6623": {
+      "name": "Dreamweave Circlet",
+      "item": 10041,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8153,
+          4
+        ],
+        [
+          10286,
+          2
+        ],
+        [
+          8343,
+          3
+        ],
+        [
+          6037,
+          1
+        ],
+        [
+          1529,
+          1
+        ]
+      ]
+    },
+    "7316": {
+      "name": "Disenchant",
+      "makes": 1,
+      "parts": []
+    },
+    "7376": {
+      "name": "Enchant Cloak - Minor Agility",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ]
+      ]
+    },
+    "7999": {
+      "name": "Lesser Magic Wand",
+      "item": 11287,
+      "makes": 1,
+      "parts": [
+        [
+          4470,
+          1
+        ],
+        [
+          10938,
+          1
+        ]
+      ]
+    },
+    "8000": {
+      "name": "Greater Magic Wand",
+      "item": 11288,
+      "makes": 1,
+      "parts": [
+        [
+          4470,
+          1
+        ],
+        [
+          10938,
+          2
+        ]
+      ]
+    },
+    "10396": {
+      "name": "Bolt of Runecloth",
+      "item": 14048,
+      "makes": 1,
+      "parts": [
+        [
+          14047,
+          5
+        ]
+      ]
+    },
+    "10397": {
+      "name": "Runecloth Belt",
+      "item": 13856,
+      "makes": 1,
+      "parts": [
+        [
+          14048,
+          3
+        ],
+        [
+          14341,
+          1
+        ]
+      ]
+    },
+    "10487": {
+      "name": "Mooncloth",
+      "item": 14342,
+      "makes": 1,
+      "parts": [
+        [
+          14256,
+          2
+        ]
+      ]
+    },
+    "12141": {
+      "name": "Green Holiday Shirt",
+      "item": 17723,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          2605,
+          4
+        ],
+        [
+          4291,
+          1
+        ]
+      ]
+    },
+    "13137": {
+      "name": "Minor Wizard Oil",
+      "item": 20744,
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          17034,
+          1
+        ],
+        [
+          3371,
+          1
+        ]
+      ]
+    },
+    "52648": {
+      "name": "Faction Banner",
+      "item": 279972,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          1
+        ],
+        [
+          2320,
+          1
+        ]
+      ]
+    },
+    "52649": {
+      "name": "Enchanted Lute",
+      "item": 279976,
+      "makes": 1,
+      "parts": [
+        [
+          4470,
+          1
+        ],
+        [
+          10940,
+          1
+        ]
+      ]
+    },
+    "54213": {
+      "name": "Dust to Motes",
+      "item": 247786,
+      "makes": 3,
+      "parts": [
+        [
+          10940,
+          1
+        ]
+      ]
+    },
+    "54214": {
+      "name": "Novice's Practice Wand",
+      "item": 247789,
+      "makes": 1,
+      "parts": [
+        [
+          4470,
+          1
+        ],
+        [
+          247786,
+          1
+        ]
+      ]
+    },
+    "55366": {
+      "name": "Linen Reagent Bag",
+      "item": 253664,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          6
+        ],
+        [
+          2320,
+          6
+        ]
+      ]
+    },
+    "55367": {
+      "name": "Woolen Reagent Bag",
+      "item": 253667,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          3
+        ],
+        [
+          2321,
+          1
+        ],
+        [
+          249409,
+          1
+        ]
+      ]
+    },
+    "55423": {
+      "name": "Novice Arcanist's Sash",
+      "item": 253885,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          8
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          2455,
+          2
+        ]
+      ]
+    },
+    "55424": {
+      "name": "Novice Ardent's Sash",
+      "item": 253887,
+      "makes": 1,
+      "parts": [
+        [
+          2996,
+          8
+        ],
+        [
+          2321,
+          2
+        ],
+        [
+          118,
+          2
+        ]
+      ]
+    },
+    "55433": {
+      "name": "Filigreed Flame Gown",
+      "item": 253905,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          6371,
+          2
+        ]
+      ]
+    },
+    "55435": {
+      "name": "Filigreed Pearly Gown",
+      "item": 253909,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          5498,
+          2
+        ]
+      ]
+    },
+    "55451": {
+      "name": "Filigreed Flame Leggings",
+      "item": 253941,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          6371,
+          4
+        ]
+      ]
+    },
+    "55453": {
+      "name": "Filigreed Pearly Leggings",
+      "item": 253945,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          5498,
+          4
+        ]
+      ]
+    },
+    "55457": {
+      "name": "Flame Circlet",
+      "item": 253953,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          6
+        ],
+        [
+          4291,
+          2
+        ],
+        [
+          249409,
+          2
+        ],
+        [
+          6371,
+          4
+        ],
+        [
+          2842,
+          1
+        ],
+        [
+          11082,
+          0
+        ]
+      ]
+    },
+    "55470": {
+      "name": "Filigreed Flame Circlet",
+      "item": 253979,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          6371,
+          6
+        ]
+      ]
+    },
+    "55481": {
+      "name": "Gilded Slippers",
+      "item": 254001,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8343,
+          4
+        ],
+        [
+          249430,
+          1
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          3577,
+          1
+        ]
+      ]
+    },
+    "55482": {
+      "name": "Frothing Slippers",
+      "item": 254003,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8343,
+          4
+        ],
+        [
+          249430,
+          1
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          7079,
+          1
+        ]
+      ]
+    },
+    "55483": {
+      "name": "Fiery Slippers",
+      "item": 254005,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8343,
+          4
+        ],
+        [
+          249430,
+          2
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          7077,
+          2
+        ]
+      ]
+    },
+    "55484": {
+      "name": "Black Slippers",
+      "item": 254007,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8343,
+          4
+        ],
+        [
+          249430,
+          1
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          7971,
+          2
+        ]
+      ]
+    },
+    "55485": {
+      "name": "Golden Slippers",
+      "item": 254009,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8343,
+          4
+        ],
+        [
+          249430,
+          1
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          13926,
+          1
+        ]
+      ]
+    },
+    "55486": {
+      "name": "Radiant Slippers",
+      "item": 254011,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          8
+        ],
+        [
+          8343,
+          4
+        ],
+        [
+          249430,
+          1
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          11178,
+          1
+        ]
+      ]
+    },
+    "55489": {
+      "name": "Earthen Silk Gloves",
+      "item": 254017,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          7067,
+          2
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "57018": {
+      "name": "Spinning Wheel",
+      "item": 279943,
+      "makes": 1,
+      "parts": [
+        [
+          4470,
+          2
+        ],
+        [
+          4305,
+          5
+        ],
+        [
+          2321,
+          3
+        ]
+      ]
+    }
+  }
+}

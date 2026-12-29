@@ -2939,6 +2939,226 @@
       "amount": 0,
       "criteria": []
     },
+    "61995": {
+      "name": "Experienced Mage",
+      "description": "Reach level 45 for the first time on a Mage.",
+      "category": "Mage",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "61996": {
+      "name": "Master Mage",
+      "description": "Reach level 60 for the first time on a Mage.",
+      "category": "Mage",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "61997": {
+      "name": "Novice Paladin",
+      "description": "Reach level 25 for the first time on a Paladin.",
+      "category": "Paladin",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "61998": {
+      "name": "Experienced Paladin",
+      "description": "Reach level 45 for the first time on a Paladin.",
+      "category": "Paladin",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "61999": {
+      "name": "Master Paladin",
+      "description": "Reach level 60 for the first time on a Paladin.",
+      "category": "Paladin",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62000": {
+      "name": "Novice Priest",
+      "description": "Reach level 25 for the first time on a Priest.",
+      "category": "Priest",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62001": {
+      "name": "Experienced Priest",
+      "description": "Reach level 45 for the first time on a Priest.",
+      "category": "Priest",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62002": {
+      "name": "Master Priest",
+      "description": "Reach level 60 for the first time on a Priest.",
+      "category": "Priest",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62003": {
+      "name": "Novice Rogue",
+      "description": "Reach level 25 for the first time on a Rogue.",
+      "category": "Rogue",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62004": {
+      "name": "Experienced Rogue",
+      "description": "Reach level 45 for the first time on a Rogue.",
+      "category": "Rogue",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62005": {
+      "name": "Master Rogue",
+      "description": "Reach level 60 for the first time on a Rogue.",
+      "category": "Rogue",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62006": {
+      "name": "Novice Shaman",
+      "description": "Reach level 25 for the first time on a Shaman.",
+      "category": "Shaman",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62007": {
+      "name": "Experienced Shaman",
+      "description": "Reach level 45 for the first time on a Shaman.",
+      "category": "Shaman",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62008": {
+      "name": "Master Shaman",
+      "description": "Reach level 60 for the first time on a Shaman.",
+      "category": "Shaman",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62009": {
+      "name": "Novice Warlock",
+      "description": "Reach level 25 for the first time on a Warlock.",
+      "category": "Warlock",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62010": {
+      "name": "Experienced Warlock",
+      "description": "Reach level 45 for the first time on a Warlock.",
+      "category": "Warlock",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62011": {
+      "name": "Master Warlock",
+      "description": "Reach level 60 for the first time on a Warlock.",
+      "category": "Warlock",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62012": {
+      "name": "Journeyman Alchemist",
+      "description": "Reach 150 skill in Alchemy for the first time.",
+      "category": "Alchemy",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221504,
+          "name": "150 Alchemy Skill",
+          "amount": 150
+        }
+      ]
+    },
+    "62013": {
+      "name": "Expert Alchemist",
+      "description": "Reach 225 skill in Alchemy for the first time.",
+      "category": "Alchemy",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221506,
+          "name": "225 Alchemy Skill",
+          "amount": 225
+        }
+      ]
+    },
+    "62014": {
+      "name": "Artisan Alchemist",
+      "description": "Reach 300 skill in Alchemy for the first time.",
+      "category": "Alchemy",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221508,
+          "name": "300 Alchemy Skill",
+          "amount": 300
+        }
+      ]
+    },
+    "62015": {
+      "name": "Journeyman Blacksmith",
+      "description": "Reach 150 skill in Blacksmithing for the first time.",
+      "category": "Blacksmithing",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221510,
+          "name": "150 Blacksmithing Skill",
+          "amount": 150
+        }
+      ]
+    },
+    "62016": {
+      "name": "Expert Blacksmith",
+      "description": "Reach 225 skill in Blacksmithing for the first time.",
+      "category": "Blacksmithing",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221512,
+          "name": "225 Blacksmithing Skill",
+          "amount": 225
+        }
+      ]
+    },
+    "62017": {
+      "name": "Artisan Blacksmith",
+      "description": "Reach 300 skill in Blacksmithing for the first time.",
+      "category": "Blacksmithing",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221514,
+          "name": "300 Blacksmithing Skill",
+          "amount": 300
+        }
+      ]
+    },
     "62018": {
       "name": "Journeyman Enchanter",
       "description": "Reach 150 skill in Enchanting for the first time.",
@@ -2977,6 +3197,90 @@
         {
           "id": 221520,
           "name": "300 Enchanting Skill",
+          "amount": 300
+        }
+      ]
+    },
+    "62021": {
+      "name": "Journeyman Engineer",
+      "description": "Reach 150 skill in Engineering for the first time.",
+      "category": "Engineering",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221522,
+          "name": "150 Engineering Skill",
+          "amount": 150
+        }
+      ]
+    },
+    "62022": {
+      "name": "Expert Engineer",
+      "description": "Reach 225 skill in Engineering for the first time.",
+      "category": "Engineering",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221524,
+          "name": "225 Engineering Skill",
+          "amount": 225
+        }
+      ]
+    },
+    "62023": {
+      "name": "Artisan Engineer",
+      "description": "Reach 300 skill in Engineering for the first time.",
+      "category": "Engineering",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221526,
+          "name": "300 Engineering Skill",
+          "amount": 300
+        }
+      ]
+    },
+    "62024": {
+      "name": "Journeyman Leatherworker",
+      "description": "Reach 150 skill in Leatherworking for the first time.",
+      "category": "Leatherworking",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221528,
+          "name": "150 Leatherworking Skill",
+          "amount": 150
+        }
+      ]
+    },
+    "62025": {
+      "name": "Expert Leatherworker",
+      "description": "Reach 225 skill in Leatherworking for the first time.",
+      "category": "Leatherworking",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221530,
+          "name": "225 Leatherworking Skill",
+          "amount": 225
+        }
+      ]
+    },
+    "62026": {
+      "name": "Artisan Leatherworker",
+      "description": "Reach 300 skill in Leatherworking for the first time.",
+      "category": "Leatherworking",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 221532,
+          "name": "300 Leatherworking Skill",
           "amount": 300
         }
       ]
@@ -3062,6 +3366,360 @@
         }
       ]
     },
+    "62032": {
+      "name": "Experienced Spelunker",
+      "description": "Complete the following dungeons.",
+      "category": "Dungeons",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 230769,
+          "name": "City of Dalaran",
+          "amount": 1
+        },
+        {
+          "id": 230771,
+          "name": "Blackfathom Deeps",
+          "amount": 1
+        },
+        {
+          "id": 230772,
+          "name": "Gnomeregan",
+          "amount": 1
+        },
+        {
+          "id": 230770,
+          "name": "The Drowned City",
+          "amount": 1
+        },
+        {
+          "id": 230774,
+          "name": "Scarlet Monastery: Graveyard",
+          "amount": 1
+        },
+        {
+          "id": 230775,
+          "name": "Scarlet Monastery: Library",
+          "amount": 1
+        },
+        {
+          "id": 230776,
+          "name": "Scarlet Monastery: Armory",
+          "amount": 1
+        },
+        {
+          "id": 230777,
+          "name": "Scarlet Monastery: Cathedral",
+          "amount": 1
+        },
+        {
+          "id": 230773,
+          "name": "Razorfen Kraul",
+          "amount": 1
+        },
+        {
+          "id": 230778,
+          "name": "Krol'dok Stronghold",
+          "amount": 1
+        }
+      ]
+    },
+    "62033": {
+      "name": "Master Spelunker",
+      "description": "Complete the following dungeons.",
+      "category": "Dungeons",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 230780,
+          "name": "Razorfen Downs",
+          "amount": 1
+        },
+        {
+          "id": 230781,
+          "name": "Uldaman",
+          "amount": 1
+        },
+        {
+          "id": 230782,
+          "name": "Zul'Farrak",
+          "amount": 1
+        },
+        {
+          "id": 230783,
+          "name": "Maraudon",
+          "amount": 1
+        },
+        {
+          "id": 230784,
+          "name": "Alcaz Prison",
+          "amount": 1
+        },
+        {
+          "id": 230785,
+          "name": "The Temple of Atal'Hakkar",
+          "amount": 1
+        },
+        {
+          "id": 230786,
+          "name": "Blackrock Depths",
+          "amount": 1
+        },
+        {
+          "id": 230796,
+          "name": "Blackmaw Hold",
+          "amount": 1
+        },
+        {
+          "id": 230787,
+          "name": "Lower Blackrock Spire",
+          "amount": 1
+        },
+        {
+          "id": 230788,
+          "name": "Upper Blackrock Spire",
+          "amount": 1
+        },
+        {
+          "id": 230789,
+          "name": "Scholomance",
+          "amount": 1
+        },
+        {
+          "id": 230790,
+          "name": "Stratholme: Live",
+          "amount": 1
+        },
+        {
+          "id": 230791,
+          "name": "Stratholme: Dead",
+          "amount": 1
+        },
+        {
+          "id": 230792,
+          "name": "Dire Maul: East",
+          "amount": 1
+        },
+        {
+          "id": 230793,
+          "name": "Dire Maul: North",
+          "amount": 1
+        },
+        {
+          "id": 230794,
+          "name": "Dire Maul: West",
+          "amount": 1
+        },
+        {
+          "id": 230795,
+          "name": "The Shaper's Terrace",
+          "amount": 1
+        }
+      ]
+    },
+    "62034": {
+      "name": "Conqueror of the Wilds",
+      "description": "Defeat the following encounters in Hyjal Summit.",
+      "category": "Raids",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 230812,
+          "name": "Bandalar",
+          "amount": 1
+        },
+        {
+          "id": 230813,
+          "name": "Ancient of Decay",
+          "amount": 1
+        },
+        {
+          "id": 230814,
+          "name": "Time-Lost Battalion",
+          "amount": 1
+        },
+        {
+          "id": 230815,
+          "name": "Sylvestris Dusksong",
+          "amount": 1
+        },
+        {
+          "id": 230816,
+          "name": "Old Gloomlurker",
+          "amount": 1
+        },
+        {
+          "id": 230817,
+          "name": "Gharalis the Abyssal",
+          "amount": 1
+        },
+        {
+          "id": 230818,
+          "name": "Kathris the Haunted",
+          "amount": 1
+        },
+        {
+          "id": 230819,
+          "name": "Anara Chillwind",
+          "amount": 1
+        },
+        {
+          "id": 230820,
+          "name": "Elder Minderel",
+          "amount": 1
+        },
+        {
+          "id": 230821,
+          "name": "Tracker Stillwind",
+          "amount": 1
+        },
+        {
+          "id": 230822,
+          "name": "Council of Thorns",
+          "amount": 1
+        },
+        {
+          "id": 230823,
+          "name": "Nythus the Dreambound",
+          "amount": 1
+        },
+        {
+          "id": 230824,
+          "name": "The Wild King",
+          "amount": 1
+        }
+      ]
+    },
+    "62035": {
+      "name": "Conqueror of the Deeps",
+      "description": "Defeat the following encounters in the Barrow Deeps.",
+      "category": "Raids",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 230806,
+          "name": "Chillhowl",
+          "amount": 1
+        },
+        {
+          "id": 230801,
+          "name": "Elder Tangleclaw",
+          "amount": 1
+        },
+        {
+          "id": 230802,
+          "name": "Khalith the Dreadspinner",
+          "amount": 1
+        },
+        {
+          "id": 230804,
+          "name": "Well of Sorrow",
+          "amount": 1
+        },
+        {
+          "id": 230803,
+          "name": "Amethrax",
+          "amount": 1
+        },
+        {
+          "id": 230805,
+          "name": "Del'lynar Songwood",
+          "amount": 1
+        },
+        {
+          "id": 230807,
+          "name": "Ravus and Darlissa",
+          "amount": 1
+        },
+        {
+          "id": 230800,
+          "name": "Sonya Darkhallow",
+          "amount": 1
+        }
+      ]
+    },
+    "62041": {
+      "name": "Rank 3",
+      "description": "Reach the rank of Sergeant in the Player vs. Player Honor System.",
+      "category": "Ranks",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62042": {
+      "name": "Rank 7",
+      "description": "Reach the rank of Knight-Lieutenant or Blood Guard in the Player vs. Player Honor System.",
+      "category": "Ranks",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62043": {
+      "name": "Rank 10",
+      "description": "Reach the rank of Lieutenant-Commander or Champion in the Player vs. Player Honor System.",
+      "category": "Ranks",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62044": {
+      "name": "Rank 13",
+      "description": "Reach the rank of Field Marshal or Warlord in the Player vs. Player Honor System.",
+      "category": "Ranks",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62045": {
+      "name": "Rank 14",
+      "description": "Reach the rank of Grand Marshal or High Warlord in the Player vs. Player Honor System.",
+      "category": "Ranks",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 0,
+      "criteria": []
+    },
+    "62046": {
+      "name": "Master of Alterac Valley",
+      "description": "Reach exalted reputation with the Frostwolf Clan or Stormpike Guard.",
+      "category": "Reputations",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 1,
+      "criteria": [
+        {
+          "id": 221566,
+          "name": "Reach exalted reputation with the Frostwolf Clan",
+          "amount": 42000
+        },
+        {
+          "id": 221567,
+          "name": "Reach exalted reputation with the Stormpike Guard",
+          "amount": 42000
+        }
+      ]
+    },
+    "62047": {
+      "name": "Master of Arathi Basin",
+      "description": "Reach exalted reputation with the Defilers or League of Arathor.",
+      "category": "Reputations",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 1,
+      "criteria": [
+        {
+          "id": 221569,
+          "name": "Reach exalted reputation with The Defilers",
+          "amount": 42000
+        },
+        {
+          "id": 221570,
+          "name": "Reach exalted reputation with the League of Arathor",
+          "amount": 42000
+        }
+      ]
+    },
     "62048": {
       "name": "Master of Warsong Gulch",
       "description": "Reach exalted reputation with the Warsong Outriders or Silverwing Sentinels.",
@@ -3080,6 +3738,53 @@
           "amount": 42000
         }
       ]
+    },
+    "62049": {
+      "name": "Master of Darkspear Islands",
+      "description": "Reach exalted reputation with the Darkspear Raiders or Theramore Expeditionary Force.",
+      "category": "Reputations",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 1,
+      "criteria": [
+        {
+          "id": 230737,
+          "name": "Reach exalted reputation with the Darkspear Raiders",
+          "amount": 42000
+        },
+        {
+          "id": 230738,
+          "name": "Reach exalted reputation with the Theramore Expeditionary Force",
+          "amount": 42000
+        }
+      ]
+    },
+    "62053": {
+      "name": "Explore Azeroth",
+      "description": "Complete the zone map for all existing zones in Eastern Kingdoms and Kalimdor on a single character.",
+      "category": "Explorer",
+      "amount": 0,
+      "criteria": [
+        {
+          "id": 223476,
+          "name": "Eastern Kingdoms",
+          "amount": 1,
+          "achievement": 62353
+        },
+        {
+          "id": 223477,
+          "name": "Kalimdor",
+          "amount": 1,
+          "achievement": 62355
+        }
+      ]
+    },
+    "62054": {
+      "name": "Lord Valthalak Laid to Rest",
+      "description": "Complete the questline beginning with An Earnest Proposition, and ending with Saving the Best for Last.",
+      "category": "Adventure",
+      "reward": "Earn 1 Legacy Point.",
+      "amount": 1,
+      "criteria": []
     },
     "62353": {
       "name": "Explore Eastern Kingdoms",
