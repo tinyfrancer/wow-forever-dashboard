@@ -254,7 +254,8 @@ function theWay(d) {
   const root = h("section");
   const mine = memory.read(d.character.lastPlayed);
   if (!r.options.some((o) => o.zone === mine.zone)) mine.zone = r.options[0].zone;
-  const change = (f) => { f(); memory.write(mine); draw(); };
+  let all = false; // the whole list, or only the next few stops
+  const change = (f) => { f(); memory.write(mine); draw(); root.querySelector("#next")?.focus({ preventScroll: true }); };
 
   const questLine = (q) => h("li", h("div", link("quest", q.id, q.name)), q.xp ? h("span.num", `${n(q.xp)} XP`) : null, h("p", q.note));
   const lists = (s) => s.lists.map((l) => [h("h4", l.title), h("ul.quests", l.quests.map(questLine))]);
@@ -277,7 +278,7 @@ function theWay(d) {
       h("div.buttons",
         h("button.main", { id: "next", onclick: () => change(() => { mine.done[mine.zone] = done + 1; }) }, "Done, next stop"),
         done ? h("button", { onclick: () => change(() => { mine.done[mine.zone] = done - 1; }) }, "Back one") : null))
-      : h("div.stop", h("h3", `That should be level ${r.goal}`), h("p.note", (winter ? "Take the zeppelin back to Orgrimmar for the present. " : "") + "Once you log out, the next route is here after the next check."),
+      : h("div.stop", h("h3", `That should be level ${r.goal}`), h("p.note", (winter ? "Head back to Orgrimmar for the present. " : "") + "Once you log out, the next route is here after the next check."),
         h("div.buttons", h("button", { onclick: () => change(() => { mine.done[mine.zone] = done - 1; }) }, "Back one")));
 
     const list = [];
@@ -299,7 +300,8 @@ function theWay(d) {
       h("p.lead", h("b.num", n(r.left)), ` XP to go when you last logged out. `, now ? `About ${hours(minutes)} from here at an average pace.` : "",
         winter ? " Winter Veil ends Saturday, January 2, around 6 AM, and the last present under the Orgrimmar tree needs level 40." : ""),
       h("div.now", stop, mapOf(left, r.zones)),
-      list.length ? [h("h3.group-head", "After that"), h("div.steps", list)] : null,
+      list.length ? [h("h3.group-head", "After that"), h("div.steps", all ? list : list.slice(0, 5)),
+        list.length > 6 ? h("div.buttons", h("button", { onclick: () => { all = !all; draw(); } }, all ? "Show fewer" : `Show all ${plural(left.filter((s) => s.no).length - (now.no ? 1 : 0), "stop")}`)) : null] : null,
       r.options.length > 1 ? [h("h3.group-head", "Start in another zone"),
         h("div.buttons", r.options.map((o) => h("button", { "aria-pressed": String(o === option), onclick: () => change(() => { mine.zone = o.zone; }) },
           `${r.zones[o.zone].name}, ${hours(o.minutes)}`)))] : null,
