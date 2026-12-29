@@ -1,6 +1,7 @@
 // Turns the raw API files into the one small file the page reads: site/data.json.
 // Runs without network access, so you can run it locally: node scripts/build.mjs
 import { readFile, writeFile } from "node:fs/promises";
+import { goalFor, MAX_LEVEL, questXp, routes, xpForLevel, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
   try {
@@ -20,13 +21,12 @@ const [profile, stats, equipment, specs, professions, reps, quests, done, achiev
 const [questRef, achRef, itemRef, spellRef] = await Promise.all(["quests", "achievements", "items", "spells"].map(ref));
 const status = await load("status", {});
 const history = await load("history", []);
+const level = profile.level;
+// From scripts/quests.mjs. Without it the page still works, but has no route and shows full quest XP.
+const near = await load("../cache/quests", {});
+const nearby = near.character === profile.id && near.level === level ? near : { quests: [] };
+const questLevel = Object.fromEntries(nearby.quests.map((q) => [q.id, q.lvl]));
 
-// Forever uses the original 1-60 curve (4,084,700 XP in total).
-const MAX_LEVEL = 60;
-function xpForLevel(level) {
-  const d = level <= 28 ? 0 : level === 29 ? 1 : level === 30 ? 3 : level === 31 ? 6 : 5 * (level - 30);
-  return Math.floor(((8 * level + d) * (45 + 5 * level)) / 100 + 0.5) * 100;
-}
 const xpTo = (level) => {
   let total = 0;
   for (let l = 1; l < level; l++) total += xpForLevel(l);
@@ -61,7 +61,8 @@ const groups = {};
 for (const q of quests.in_progress ?? []) {
   const r = questRef[q.id] ?? {};
   const zone = r.zone ?? r.category ?? "Elsewhere";
-  (groups[zone] ??= []).push({ id: q.id, name: q.name, xp: r.xp ?? 0, type: r.type });
+  const full = r.xp ?? 0;
+  (groups[zone] ??= []).push({ id: q.id, name: q.name, xp: questXp(full, questLevel[q.id], level), full, type: r.type });
 }
 const places = Object.entries(groups)
   .map(([name, list]) => ({
@@ -73,6 +74,25 @@ const places = Object.entries(groups)
     completed: (done.quests ?? []).filter((q) => questRef[q.id]?.zone === name).length,
   }))
   .sort((a, b) => b.xp - a.xp);
+
+// ---------- the way to the next goal ----------
+let route = null;
+try {
+  const goal = goalFor(level);
+  const known = new Set(Object.entries(ZONES).filter(([, z]) => zoneByName[z.name]?.found).map(([id]) => Number(id)));
+  const options = goal && nearby.quests.length ? routes(nearby.quests, { level, xp: profile.experience, goal, known }) : [];
+  if (options.length) {
+    let left = xpForLevel(level) - profile.experience;
+    for (let l = level + 1; l < goal; l++) left += xpForLevel(l);
+    const used = new Set(options.flatMap((o) => o.steps.map((s) => s.zone)));
+    route = {
+      goal, left, options,
+      zones: Object.fromEntries([...used].map((id) => [id, { name: ZONES[id].name, places: ZONES[id].places, shape: nearby.shapes[id] }])),
+    };
+  }
+} catch (err) {
+  console.error("No route:", err);
+}
 
 // ---------- professions ----------
 const skills = ["primaries", "secondaries"].flatMap((kind) =>
@@ -179,7 +199,6 @@ if (history.length > 1) {
   };
 }
 
-const level = profile.level;
 const out = {
   updated: status.fetched_at,
   character: {
@@ -203,6 +222,8 @@ const out = {
     logCount: (quests.in_progress ?? []).length,
   },
   session,
+  route,
+  corrected: nearby.quests.length > 0,
   places,
   close,
   gear,
@@ -237,4 +258,4 @@ const out = {
   },
 };
 await writeFile(new URL("../site/data.json", import.meta.url), JSON.stringify(out));
-console.log(`Built site/data.json: ${places.length} places, ${close.length} nearly done, ${gear.length} items`);
+console.log(`Built site/data.json: ${places.length} places, ${close.length} nearly done, ${gear.length} items, ${route ? `route to ${route.goal} with ${route.options.length} ways` : "no route"}`);

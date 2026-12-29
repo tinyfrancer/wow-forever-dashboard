@@ -62,6 +62,33 @@ h1 { font-weight: 600; font-size: clamp(3.4rem, 7.4vw, 6rem); line-height: .86; 
 
 section { padding-top: 4.5rem; }
 
+/* ---------- the way there ---------- */
+.lead { font-size: 1.4rem; line-height: 1.35; max-width: 46ch; margin-top: .3rem; }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.4rem; align-items: start; }
+.stop { background: var(--hollow); padding: 1.2rem 1.25rem 1.3rem; }
+.stop h3 { font-size: 1.55rem; line-height: 1.15; }
+.stop h4 { font-size: 1.1875rem; font-weight: 600; color: var(--quest); margin-top: 1rem; }
+.quests li { padding: .35rem 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+.quests li p { grid-column: 1 / -1; color: var(--ash); line-height: 1.3; }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+button { font: inherit; color: inherit; min-height: 44px; padding: .3rem 1rem; border: 1px solid var(--lichen); background: transparent; cursor: pointer; text-align: left; }
+button:hover { border-color: var(--bone); }
+button.main { background: var(--quest); border-color: var(--quest); color: var(--hollow); font-weight: 600; }
+button[aria-pressed=true] { background: var(--bone); border-color: var(--bone); color: var(--hollow); }
+.way svg { display: block; width: 100%; height: auto; background: var(--hollow); }
+.way figcaption { color: var(--ash); margin-top: .4rem; }
+.steps { margin-top: 1.5rem; border-top: 1px solid var(--lichen); }
+.steps summary, .steps .travel { padding: .6rem 0; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0 .5rem; align-items: baseline; }
+.steps summary i { font-style: normal; font-weight: 600; color: var(--quest); }
+.steps summary .short { grid-column: 2 / -1; color: var(--ash); line-height: 1.3; }
+.steps summary .right { color: var(--ash); white-space: nowrap; }
+.steps summary:hover b { color: var(--quest); }
+.steps .travel { color: var(--fog); border-bottom: 1px solid var(--lichen); }
+.steps .ding { background: var(--robe); font-weight: 600; padding: .4rem .7rem; }
+.steps details > div { padding: 0 0 .9rem 2.5rem; }
+.steps h4 { font-size: 1.1875rem; font-weight: 600; margin-top: .3rem; }
+.group-head + .buttons { margin-top: .7rem; }
+
 /* ---------- where to go ---------- */
 .places { margin-top: 1.5rem; border-top: 1px solid var(--lichen); }
 details { border-bottom: 1px solid var(--lichen); }
@@ -130,6 +157,8 @@ footer p { max-width: 75ch; }
   summary { grid-template-columns: 1fr auto; }
   summary .what { grid-column: 1 / -1; grid-row: 2; padding-left: 1.25rem; }
   .inside, .tracks, .kit { grid-template-columns: 1fr; }
+  .now { grid-template-columns: minmax(0, 1fr); }
+  .steps summary { grid-template-columns: 2rem minmax(0, 1fr) auto; }
   .kit { gap: 2.5rem; }
   .zones { columns: 2; }
   section { padding-top: 3.5rem; }
@@ -154,7 +183,7 @@ function h(tag, props, ...kids) {
   const el = document.createElement(name);
   if (cls.length) el.className = cls.join(" ");
   if (props && (typeof props !== "object" || props.nodeType || Array.isArray(props))) { kids.unshift(props); props = null; }
-  for (const [k, v] of Object.entries(props ?? {})) if (v != null && v !== false) el.setAttribute(k, v === true ? "" : v);
+  for (const [k, v] of Object.entries(props ?? {})) if (v != null && v !== false) k === "onclick" ? el.addEventListener("click", v) : el.setAttribute(k, v === true ? "" : v);
   el.append(...kids.flat(3).filter((k) => k != null && k !== false && k !== ""));
   return el;
 }
@@ -176,8 +205,8 @@ function intro(d) {
     : r.logXp >= r.toNext ? ", enough to get there if you do the dungeons too."
     : `, about ${Math.round((r.logXp / r.toNext) * 100)}% of the way.`;
   const verdict = r.toNext
-    ? [h("b.num", n(r.toNext)), ` XP to level ${c.level + 1}. The ${r.logCount} quests in your log are worth up to `, h("b.num", n(r.logXp)),
-       reach]
+    ? [h("b.num", n(r.toNext)), ` XP to level ${c.level + 1}. The ${r.logCount} quests in your log are worth ${d.corrected ? "" : "up to "}`, h("b.num", n(r.logXp)),
+       d.corrected ? " at your level" : "", reach]
     : ["Level 60. The road is done."];
   return h("header", { class: r.share < 0.5 ? "ahead" : "behind" },
     h("div.stage",
@@ -205,19 +234,151 @@ function lastSession(s) {
   return bits.length ? h("section", h("h2", "Last session"), h("p.tally", bits.join(", "))) : null;
 }
 
+// ---------- the way to the next goal ----------
+const hours = (minutes) => {
+  if (minutes < 53) return `${Math.max(5, Math.round(minutes / 5) * 5)} minutes`;
+  const quarters = Math.round(minutes / 15);
+  const whole = Math.floor(quarters / 4);
+  return `${whole || ""}${["", "¼", "½", "¾"][quarters % 4]} ${quarters <= 4 ? "hour" : "hours"}`;
+};
+// Which stops are ticked off is kept on this device only, until the next time Blizzard updates the character.
+const memory = {
+  read(played) { try { const m = JSON.parse(localStorage.getItem("route")); return m?.played === played ? m : { played, zone: m?.zone, done: {} }; } catch { return { played, done: {} }; } },
+  write(m) { try { localStorage.setItem("route", JSON.stringify(m)); } catch { /* private browsing: works until the page closes */ } },
+};
+const WINTER_VEIL_ENDS = Date.parse("2027-01-02T06:00:00-05:00");
+
+function theWay(d) {
+  const r = d.route;
+  if (!r) return null;
+  const root = h("section");
+  const mine = memory.read(d.character.lastPlayed);
+  if (!r.options.some((o) => o.zone === mine.zone)) mine.zone = r.options[0].zone;
+  const change = (f) => { f(); memory.write(mine); draw(); };
+
+  const questLine = (q) => h("li", h("div", link("quest", q.id, q.name)), q.xp ? h("span.num", `${n(q.xp)} XP`) : null, h("p", q.note));
+  const lists = (s) => s.lists.map((l) => [h("h4", l.title), h("ul.quests", l.quests.map(questLine))]);
+  const fights = (s) => s.kills > 2 ? h("p.note", `Roughly ${s.kills < 10 ? s.kills : Math.round(s.kills / 5) * 5} kills, about ${n(s.xp)} XP on the way.`) : null;
+  const where = (s) => `${r.zones[s.zone].name}, around ${Math.round(s.x)}, ${Math.round(s.y)}`;
+
+  function draw() {
+    const option = r.options.find((o) => o.zone === mine.zone);
+    const done = Math.min(mine.done[mine.zone] ?? 0, option.steps.length);
+    let no = 0;
+    const steps = option.steps.map((s) => ({ ...s, no: s.type === "travel" ? null : ++no }));
+    const left = steps.slice(done), now = left[0];
+    const minutes = option.minutes - (done ? steps[done - 1].minutes : 0);
+    const winter = r.goal === 40 && Date.now() < WINTER_VEIL_ENDS;
+
+    const stop = now ? h("div.stop",
+      h("h3", now.no ? `${now.no}. ${now.name}` : now.name),
+      h("p.note", now.type === "travel" ? now.note : where(now)),
+      now.lists ? lists(now) : null, now.type === "camp" ? fights(now) : null,
+      h("div.buttons",
+        h("button.main", { id: "next", onclick: () => change(() => { mine.done[mine.zone] = done + 1; }) }, "Done, next stop"),
+        done ? h("button", { onclick: () => change(() => { mine.done[mine.zone] = done - 1; }) }, "Back one") : null))
+      : h("div.stop", h("h3", `That should be level ${r.goal}`), h("p.note", (winter ? "Take the zeppelin back to Orgrimmar for the present. " : "") + "Once you log out, the next route is here after the next check."),
+        h("div.buttons", h("button", { onclick: () => change(() => { mine.done[mine.zone] = done - 1; }) }, "Back one")));
+
+    const list = [];
+    let level = now?.level;
+    left.forEach((s, i) => {
+      if (i && s.type === "travel") list.push(h("p.travel", h("span"), s.name));
+      else if (i) {
+        const names = [...new Set(s.lists.flatMap((l) => l.quests.map((q) => q.name)))];
+        list.push(h("details",
+          h("summary", h("i.num", s.no), h("b", s.name), h("span.right.num", s.xp ? `${n(s.xp)} XP` : ""),
+            h("span.short", `${s.lists.length > 1 ? "Hand in and pick up" : s.lists[0].title}: ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` and ${names.length - 3} more` : ""}`)),
+          h("div", h("p.note", where(s)), lists(s), s.type === "camp" ? fights(s) : null)));
+      }
+      if (s.level > level) list.push(h("p.ding", `Level ${level = s.level}`));
+    });
+
+    root.replaceChildren(...[
+      h("h2", `The way to ${r.goal}`),
+      h("p.lead", h("b.num", n(r.left)), ` XP to go when you last logged out. `, now ? `About ${hours(minutes)} from here at an average pace.` : "",
+        winter ? " Winter Veil ends Saturday, January 2, around 6 AM, and the last present under the Orgrimmar tree needs level 40." : ""),
+      h("div.now", stop, mapOf(left, r.zones)),
+      list.length ? [h("h3.group-head", "After that"), h("div.steps", list)] : null,
+      r.options.length > 1 ? [h("h3.group-head", "Start in another zone"),
+        h("div.buttons", r.options.map((o) => h("button", { "aria-pressed": String(o === option), onclick: () => change(() => { mine.zone = o.zone; }) },
+          `${r.zones[o.zone].name}, ${hours(o.minutes)}`)))] : null,
+      h("p.note", { style: "margin-top:1.2rem" }, "Planned again after each time you log out, from the quests you've finished and the ones in your log. It can't see quests you've half done, where you're standing or your flight points. Kill counts are estimates."),
+    ].flat().filter(Boolean));
+  }
+  draw();
+  return root;
+}
+
+function mapOf(steps, zones) {
+  const first = steps.find((s) => s.no);
+  if (!first) return null;
+  const run = [];
+  for (const s of steps) if (s.no && s.zone === first.zone && run.length < 6) run.push(s); else if (run.length) break;
+  const { name, places, shape } = zones[first.zone];
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  // Zone maps are 3:2, so x counts for one and a half. Crop to the stops and what is around them.
+  const points = [...run.map((s) => [s.x * 1.5, s.y]), ...places.slice(0, 2).map(([, x, y]) => [x * 1.5, y])];
+  const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+  let x0 = Math.min(...xs) - 14, y0 = Math.min(...ys) - 9, w = Math.max(...xs) + 20 - x0, t = Math.max(...ys) + 9 - y0;
+  if (w < t * 1.05) { x0 -= (t * 1.05 - w) / 2; w = t * 1.05; }
+  if (t < w * 0.72) { y0 -= (w * 0.72 - t) / 2; t = w * 0.72; }
+  const u = w / 100;
+  const svg = el("svg", { viewBox: [x0, y0, w, t].join(" "), role: "img", "aria-label": `Map of ${name}: ${run.map((s) => `${s.no}, ${s.name}`).join("; ")}` });
+  const bits = Uint8Array.from(atob(shape ?? ""), (c) => c.charCodeAt(0));
+  let land = "";
+  for (let i = 0; i < bits.length * 8; i++) if ((bits[i >> 3] >> (i & 7)) & 1) land += `M${(i % 100) * 1.5 - 0.75} ${Math.floor(i / 100) - 0.55}h3v2.1h-3z`;
+  svg.append(el("path", { d: land, fill: "#384a44" }),
+    el("path", { d: "M" + run.map((s) => `${s.x * 1.5} ${s.y}`).join("L"), fill: "none", stroke: "#efe8d6", "stroke-width": 0.55 * u, "stroke-dasharray": `${1.6 * u} ${1.3 * u}`, opacity: 0.75 }));
+  const spots = []; // stops close together share a marker
+  for (const s of run) {
+    const at = spots.find((o) => Math.hypot((o.x - s.x) * 1.5, o.y - s.y) < 7.5 * u);
+    if (at) at.nos.push(s.no); else spots.push({ x: s.x, y: s.y, nos: [s.no] });
+  }
+  const taken = [];
+  for (const s of spots) {
+    s.now = s.nos.includes(first.no);
+    s.label = s.nos.slice(0, 3).join(" ");
+    s.r = (s.now ? 4 : 3.2) * u;
+    s.w = Math.max(s.r * 2, (s.label.length * 2.3 + 2.6) * u);
+    taken.push([s.x * 1.5 - s.w / 2, s.y - s.r, s.x * 1.5 + s.w / 2, s.y + s.r]);
+  }
+  const free = (b) => b[0] > x0 && b[2] < x0 + w && b[1] > y0 && b[3] < y0 + t && !taken.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
+  for (const [full, x, y, r] of places) {
+    const label = full.replace(/^the /, "");
+    const s = spots.find((o) => Math.hypot((o.x - x) * 1.5, o.y - y) < r * 1.5);
+    const cx = (s ?? { x }).x * 1.5, cy = (s ?? { y }).y, tw = label.length * 2.2 * u, th = 4.4 * u;
+    const tries = s ? [[cx + s.w / 2 + u, cy - th / 2], [cx - s.w / 2 - u - tw, cy - th / 2], [cx - tw / 2, cy + s.r + 0.4 * u], [cx - tw / 2, cy - s.r - th - 0.4 * u]] : [[cx - tw / 2, cy - th / 2]];
+    const box = tries.map(([l, top]) => [l, top, l + tw, top + th]).find(free);
+    if (!box) continue;
+    taken.push(box);
+    svg.append(el("text", { x: box[0], y: box[1] + th * 0.76, fill: s ? "#efe8d6" : "#b9c2b6", "font-size": 4.1 * u, "font-weight": s ? 600 : 400, stroke: "#1f2b29", "stroke-width": 0.9 * u, "paint-order": "stroke" }, label));
+  }
+  for (const s of [...spots].reverse()) svg.append(
+    el("rect", { x: s.x * 1.5 - s.w / 2, y: s.y - s.r, width: s.w, height: s.r * 2, rx: s.r, fill: s.now ? "#f0bd4a" : "#efe8d6" }),
+    el("text", { x: s.x * 1.5, y: s.y + 1.45 * u, "text-anchor": "middle", fill: "#1f2b29", "font-size": 4.2 * u, "font-weight": 600 }, s.label));
+  return h("figure.way", svg, h("figcaption", `${name}, your next ${plural(run.length, "stop")} in order. The shading is where players have found things.`));
+}
+
 function place(p, open) {
   const what = [plural(p.quests.length, "quest"), p.missing.length && `${plural(p.missing.length, "area")} undiscovered`].filter(Boolean).join(", ");
   return h("details", { open },
     h("summary", h("span.place", p.name), h("span.what", what), h("span.xp.num", `${n(p.xp)} XP`)),
     h("div.inside",
-      h("ul", p.quests.map((q) => h("li", h("div", link("quest", q.id, q.name)), h("span.num", (q.type ? `${q.type}, ` : "") + n(q.xp))))),
+      h("ul", p.quests.map((q) => h("li", h("div", link("quest", q.id, q.name)), h("span.num", (q.type ? `${q.type}, ` : "") + (q.xp < q.full ? `${n(q.xp)} of ${n(q.full)}` : n(q.xp)))))),
       p.missing.length ? h("div.undiscovered", h("h3", "Not yet discovered"), h("p", p.missing.join(", "))) : null));
 }
 function whereNext(d) {
   const solo = d.places.filter((p) => !p.dungeon);
   const group = d.places.filter((p) => p.dungeon);
   return h("section", h("h2", "Where to go next"),
-    h("p.note", "Your quest log by zone, richest first. Blizzard files a quest under one zone, so a few will send you elsewhere."),
+    h("p.note", "Your quest log by zone, richest first. Blizzard files a quest under one zone, so a few will send you elsewhere."
+      + (d.corrected ? " Quests pay less once you are well above their level. Where that has happened you see what is left of the full amount, by Classic's rules." : "")),
     h("div.places", solo.map((p, i) => place(p, i === 0))),
     group.length ? [h("h3.group-head", "With a group"), h("div.places", { style: "margin-top:.6rem" }, group.map((p) => place(p)))] : null);
 }
@@ -284,9 +445,10 @@ fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.statu
   document.documentElement.style.setProperty("--at", pct(d.road.share));
   document.title = `${d.character.name} ${d.character.surname}, level ${d.character.level}`;
   document.getElementById("app").replaceChildren(...[
-    intro(d), lastSession(d.session), whereNext(d), almost(d), gear(d), ...skillsAndStandings(d), map(d), tally(d),
+    intro(d), theWay(d), lastSession(d.session), whereNext(d), almost(d), gear(d), ...skillsAndStandings(d), map(d), tally(d),
     h("footer", h("p", `Checked ${when(Date.parse(d.updated))}. Checks every few hours, and Blizzard only updates a character after he logs out. `),
-      h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead.")),
+      h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead."),
+      d.route ? h("p", "The route uses quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. They have no part in this page.") : null),
   ].filter(Boolean));
 }).catch(() => {
   document.getElementById("app").replaceChildren(h("p.note", { style: "padding-top:3rem" }, "The character data did not load. Reload the page, or check the latest run under Actions in the GitHub repo."));

@@ -35,6 +35,19 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: node scripts/fetch.mjs
+      - name: What day is it?
+        id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: cache/questiedb
+          key: questiedb-${{ steps.day.outputs.date }}
+          restore-keys: questiedb-
+      - name: Read the quest list
+        continue-on-error: true # without it the page is built with no route
+        timeout-minutes: 4
+        run: node scripts/quests.mjs
       - name: Build the page data
         run: node scripts/build.mjs
       - name: Commit new data

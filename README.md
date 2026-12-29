@@ -5,7 +5,8 @@ Personal dashboard for my own WoW: Forever character, Rommoirak Bombadil.
 Every three hours a GitHub Action asks Blizzard's API for the character, works out what is worth doing next, and publishes the page to GitHub Pages. Blizzard only updates a character after it logs out.
 
 - `scripts/fetch.mjs` downloads the raw data into `data/` and icons into `site/media/`
-- `scripts/build.mjs` turns it into `site/data.json`
+- `scripts/quests.mjs` works out which quests the character can take, and where they are
+- `scripts/build.mjs` plans the route and turns everything into `site/data.json`
 - `site/index.html` is the page
 
 ## Setup
@@ -16,6 +17,8 @@ Every three hours a GitHub Action asks Blizzard's API for the character, works o
 
 To refresh by hand: Actions > Update dashboard > Run workflow. To follow another character, change the defaults at the top of `scripts/fetch.mjs`.
 
-To work on the page locally: `node scripts/build.mjs`, then serve `site/`, for example with `npx serve site`.
+To work on the page locally: `node scripts/quests.mjs`, `node scripts/build.mjs`, then serve `site/`, for example with `npx serve site`.
 
 Game data and images belong to Blizzard Entertainment. Not affiliated with or endorsed by Blizzard. Fonts: Grenze and Grenze Gotisch (SIL Open Font License).
+
+Quest levels, places and chains for the route come from [QuestieDB](https://github.com/Questie/QuestieDB), by the Questie team and contributors. It is downloaded when the page is built and kept in `cache/`, never in this repository; only the character's own route is published. QuestieDB's contributions are under mixed terms: see its license before reusing any of it. This project is not connected to Questie.
