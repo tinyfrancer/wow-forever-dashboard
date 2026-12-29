@@ -1,7 +1,8 @@
 // Turns the raw API files into the one small file the page reads: site/data.json.
 // Runs without network access, so you can run it locally: node scripts/build.mjs
 import { readFile, writeFile } from "node:fs/promises";
-import { goalFor, MAX_LEVEL, questXp, routes, xpForLevel, ZONES } from "./lib/route.mjs";
+import { costs, dungeons, legacy, toSell, upgrades } from "./lib/extras.mjs";
+import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
   try {
@@ -18,7 +19,7 @@ const [profile, stats, equipment, specs, professions, reps, quests, done, achiev
     ["profile", "statistics", "equipment", "specializations", "professions", "reputations", "quests",
      "quests-completed", "achievements", "achievement-statistics", "mounts", "pets"].map(raw)
   );
-const [questRef, achRef, itemRef, spellRef] = await Promise.all(["quests", "achievements", "items", "spells"].map(ref));
+const [questRef, achRef, itemRef, spellRef, recipes, goods] = await Promise.all(["quests", "achievements", "items", "spells", "recipes", "goods"].map(ref));
 const status = await load("status", {});
 const history = await load("history", []);
 const level = profile.level;
@@ -80,13 +81,16 @@ let route = null;
 try {
   const goal = goalFor(level);
   const known = new Set(Object.entries(ZONES).filter(([, z]) => zoneByName[z.name]?.found).map(([id]) => Number(id)));
-  const options = goal && nearby.quests.length ? routes(nearby.quests, { level, xp: profile.experience, goal, known }) : [];
+  const options = goal && nearby.quests.length ? routes(nearby.quests, { level, xp: profile.experience, goal, known, spare: 25000 }) : [];
   if (options.length) {
-    let left = xpForLevel(level) - profile.experience;
-    for (let l = level + 1; l < goal; l++) left += xpForLevel(l);
     const used = new Set(options.flatMap((o) => o.steps.map((s) => s.zone)));
     route = {
-      goal, left, options,
+      goal,
+      left: xpBetween({ level, xp: profile.experience }, goal),
+      // XP to each level on the way, so the page can say where a level comes.
+      dings: Array.from({ length: goal - level }, (_, i) => [level + i + 1, xpBetween({ level, xp: profile.experience }, level + i + 1)]),
+      quests: questList(nearby.quests, options),
+      options,
       zones: Object.fromEntries([...used].map((id) => [id, { name: ZONES[id].name, places: ZONES[id].places, shape: nearby.shapes[id] }])),
     };
   }
@@ -130,7 +134,8 @@ for (const z of zones) {
 }
 for (const a of achievements.achievements ?? []) {
   const r = achRef[a.id];
-  if (!r || a.completed_timestamp || /^Explore /.test(r.name)) continue;
+  // The ones that pay a Legacy Point have their own list.
+  if (!r || a.completed_timestamp || /^Explore /.test(r.name) || /Legacy Point/.test(r.reward ?? "")) continue;
   const parts = a.criteria?.child_criteria ?? [];
   if (r.criteria.length > 1) {
     const got = new Set(parts.filter((c) => c.is_completed).map((c) => c.id));
@@ -154,6 +159,7 @@ close.sort((a, b) => b.share - a.share);
 const gear = (equipment.equipped_items ?? []).map((e) => ({
   id: e.item.id,
   slot: e.slot.name,
+  type: e.slot.type,
   name: e.name,
   quality: e.quality?.type?.toLowerCase(),
   level: itemRef[e.item.id]?.level,
@@ -176,6 +182,25 @@ const talents = (active.specializations ?? []).map((s) => ({
   })),
 }));
 const mainTree = [...talents].sort((a, b) => b.points - a.points)[0]?.tree;
+
+// ---------- to make, to sell, to aim for ----------
+// Auction prices older than half a day would mislead, so they are left out.
+const market = await load("../cache/prices", {});
+const fresh = Date.now() - Date.parse(market.at) < 12 * 3600e3;
+const prices = fresh ? market.prices : {};
+const stock = { recipes: Object.fromEntries((professions.primaries ?? []).flatMap((p) => p.tiers?.[0]?.known_recipes ?? []).filter((r) => recipes[r.id]).map((r) => [r.id, recipes[r.id]])), goods, sold: near.sold ?? [], prices };
+const cost = costs(stock);
+const days = await load("prices", []);
+const CLOTH = { 2589: "Linen Cloth", 2592: "Wool Cloth", 4306: "Silk Cloth", 4338: "Mageweave Cloth", 14047: "Runecloth", 14256: "Felcloth", 14342: "Mooncloth" };
+const craft = {
+  upgrades: upgrades({ ...stock, gear, level, tree: mainTree }, cost),
+  sell: fresh ? toSell(stock, cost) : [],
+  cloth: Object.entries(CLOTH).filter(([id]) => prices[id]).map(([id, name]) => ({ id: Number(id), name, each: prices[id].twenty, amount: prices[id].amount, was: days.find((d) => d[id] && d.day !== days.at(-1).day)?.[id], since: days[0]?.day })),
+  at: fresh ? market.at : null,
+};
+const points = legacy(achRef, achievements.achievements ?? [], { level, skills, className: profile.character_class?.name });
+const groupQuests = nearby.quests.map((q) => ({ ...q, now: questXp(q.xp, q.lvl, level) }));
+const delves = dungeons(groupQuests, points.spelunker, level);
 
 const counters = {};
 (function walk(list) {
@@ -209,6 +234,9 @@ const out = {
     class: profile.character_class?.name,
     tree: mainTree,
     lastPlayed: profile.last_login_timestamp,
+    xp: profile.experience,
+    xpNeeded: level < MAX_LEVEL ? xpForLevel(level) : 0,
+    honored: ["Undercity", "Orgrimmar"].filter((f) => reputations.some((r) => r.name === f && r.raw >= 9000)),
   },
   road: {
     max: MAX_LEVEL,
@@ -223,6 +251,9 @@ const out = {
   },
   session,
   route,
+  craft,
+  legacy: { earned: points.earned, next: points.next.map(({ missing, ...a }) => a) },
+  dungeons: delves,
   corrected: nearby.quests.length > 0,
   places,
   close,
