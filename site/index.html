@@ -395,7 +395,7 @@ function questLog(d) {
   return [
     h("p.note", { style: "margin-bottom:.7rem" }, `${plural(d.road.logCount, "quest")}, ${n(d.road.logXp)} XP${d.corrected ? " at your level. Quests well below you pay less, by Classic's rules" : " at full value"}.`),
     h("div.rows.two", big.map(zone), small.length ? row("Worth little now", small.map((p) => p.name).join(", "), `${n(small.reduce((sum, p) => sum + p.xp, 0))} XP`,
-      h("ul", small.flatMap((p) => p.quests).map((q) => h("li", link("quest", q.id, q.name), h("span.num", q.xp < q.full ? `${n(q.xp)} of ${n(q.full)}` : n(q.xp))))) : null)];
+      h("ul", small.flatMap((p) => p.quests).map((q) => h("li", link("quest", q.id, q.name), h("span.num", q.xp < q.full ? `${n(q.xp)} of ${n(q.full)}` : n(q.xp)))))) : null)];
 }
 
 function dungeonNights(d) {
