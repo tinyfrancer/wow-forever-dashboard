@@ -1,7 +1,8 @@
 // Pulls one WoW: Forever character from Blizzard's API into data/raw/*.json.
 // Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET in the environment.
 // No dependencies: Node 20+ has fetch built in.
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { CRAFTS, recipeBook } from "./lib/book.mjs";
 
 const REGION = process.env.WOW_REGION || "us";
 const CHARACTER = process.env.WOW_CHARACTER || "rommoirak-bombadil";
@@ -116,6 +117,8 @@ async function main() {
 
   await updateReference(token, bodies);
   await updateHistory(bodies);
+  // Without the recipe book the page has no profession plan, and everything else as usual.
+  await updateBook(token, bodies.professions).catch((err) => console.log(`::warning::No recipe book: ${err.message}`));
   // The page does without prices when this fails.
   await updatePrices(token, bodies.profile).catch((err) => console.log(`::warning::No auction prices: ${err.message}`));
 
@@ -281,6 +284,25 @@ async function updateRecipes(game, iconUrl, bodies) {
   });
 }
 
+// ---------- every recipe there is for those professions, for the plan to 300 ----------
+const BOOK = new URL("../cache/book.json", import.meta.url);
+
+async function updateBook(token, professions) {
+  await rm(BOOK, { force: true });
+  const mine = [...(professions?.primaries ?? []), ...(professions?.secondaries ?? [])].filter((p) => CRAFTS[p.profession.id]);
+  const ref = (await readJson(new URL("recipes.json", REF), { entries: {} })).entries;
+  const known = mine.flatMap((p) => (p.tiers?.[0]?.known_recipes ?? []).map((r) => ({ name: r.name, item: ref[r.id]?.item, profession: p.profession.id })));
+  const book = await recipeBook(mine.map((p) => p.profession.id), known);
+  await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
+  await writeFile(BOOK, JSON.stringify(book));
+  console.log(`book: ${Object.keys(book.recipes).length} recipes, ${book.known.length} of ${known.length} known ones found`);
+  // The materials' names. The recipes have their own.
+  await withCache("materials", Object.values(book.recipes).flatMap((r) => [...r.parts.map(([id]) => id), ...r.tools.flat()]), async (id) => {
+    const item = (await get(token, `/data/wow/item/${id}`, "static")).body;
+    return item && { name: item.name, quality: item.quality?.type?.toLowerCase() };
+  });
+}
+
 // ---------- auction prices ----------
 // Blizzard lists every realm type's auction houses together, without saying which is which. This is
 // the players' own map of them, by ruleset: github.com/ukon1990/wow-auction-engine/issues/125
@@ -292,6 +314,16 @@ const HOUSES = {
 };
 const CLOTH = { 2589: "Linen Cloth", 2592: "Wool Cloth", 4306: "Silk Cloth", 4338: "Mageweave Cloth", 14047: "Runecloth", 14256: "Felcloth", 14342: "Mooncloth" };
 
+// What buying a lot costs, as [how many, what they cost together]. The cheap ones go first, so 300 cost more
+// than 300 times the lowest price. A dozen points say it well enough.
+function depth(sorted) {
+  const all = [];
+  let count = 0, sum = 0;
+  for (const [price, amount] of sorted) { count += amount; sum += price * amount; all.push([count, Math.round(sum)]); }
+  let next = 0;
+  return all.filter(([n], i) => { if (i < all.length - 1 && n < next) return false; next = n * 1.6; return true; });
+}
+
 async function updatePrices(token, profile) {
   const ruleset = profile.ruleset?.id;
   const house = HOUSES[ruleset]?.[profile.faction?.type];
@@ -301,6 +333,7 @@ async function updatePrices(token, profile) {
   if (!single.body?.auctions?.length || !stacked.body?.auctions?.length) throw new Error(`HTTP ${single.status} and ${stacked.status}`);
 
   const wanted = new Set([...Object.keys(CLOTH), ...Object.keys((await readJson(new URL("goods.json", REF), { entries: {} })).entries)].map(Number));
+  for (const r of Object.values((await readJson(BOOK, { recipes: {} })).recipes)) for (const id of [r.item, r.scroll?.item, ...r.parts.map(([p]) => p), ...r.tools.flat()]) if (id) wanted.add(id);
   const offers = {};
   // Suffixed and upgraded copies have bonuses the crafted item doesn't, so they are left out.
   for (const a of single.body.auctions) if (wanted.has(a.item.id) && a.buyout && !a.item.bonus_lists) (offers[a.item.id] ??= []).push([a.buyout / a.quantity, a.quantity]);
@@ -311,7 +344,7 @@ async function updatePrices(token, profile) {
     // Up to 20 of the cheapest, so one odd listing doesn't set the price of something sold in stacks.
     let count = 0, sum = 0;
     for (const [price, amount] of list) { const take = Math.min(amount, 20 - count); sum += price * take; count += take; if (count >= 20) break; }
-    prices[id] = { low: Math.round(list[0][0]), twenty: Math.round(sum / count), listings: list.length, amount: list.reduce((n, [, q]) => n + q, 0) };
+    prices[id] = { low: Math.round(list[0][0]), twenty: Math.round(sum / count), listings: list.length, amount: list.reduce((n, [, q]) => n + q, 0), depth: depth(list) };
   }
   const at = new Date(stacked.at ?? Date.now()).toISOString();
   await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
