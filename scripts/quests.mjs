@@ -7,7 +7,7 @@ import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { list, object, parseLua } from "./lib/lua.mjs";
 import { DUNGEON_LEVELS } from "./lib/dungeons.mjs";
 import { notInGame } from "./lib/hidden.mjs";
-import { ledger } from "./lib/ledger.mjs";
+import { ledger, title } from "./lib/ledger.mjs";
 import { goalFor, ZONES } from "./lib/route.mjs";
 
 const SOURCE = "https://raw.githubusercontent.com/Questie/QuestieDB/master/";
@@ -15,6 +15,7 @@ const QUESTIE = "https://raw.githubusercontent.com/Questie/Questie/master/Databa
 const CACHE = new URL("../cache/questiedb/", import.meta.url);
 const OUT = new URL("../cache/quests.json", import.meta.url);
 const BOOK = new URL("../cache/ledger.json", import.meta.url);
+const PEOPLE = new URL("../cache/people.json", import.meta.url);
 const FOREVER = "src/corrections/Forever/";
 const ENUM = "src/corrections/enum/";
 const load = async (name) => JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
@@ -47,7 +48,7 @@ const tableAt = (src, marker, env, from = 0) => {
   return parseLua(src, env, src.indexOf("{", at));
 };
 
-await Promise.all([OUT, BOOK].map((f) => rm(f, { force: true })));
+await Promise.all([OUT, BOOK, PEOPLE].map((f) => rm(f, { force: true })));
 const [profile, completed, inLog, reputation, professions, questRef] = await Promise.all(
   ["raw/profile", "raw/quests-completed", "raw/quests", "raw/reputations", "raw/professions", "ref/quests"].map(load));
 const level = profile.level;
@@ -313,6 +314,25 @@ for (const e of [...npcs.values(), ...objects.values()]) {
 const goods = (await load("ref/goods").catch(() => ({ entries: {} }))).entries;
 const sold = Object.keys(goods).map(Number).filter((id) => list(items.get(id)?.vendors).some((v) => npcs.get(v)?.friendlyToFaction !== (horde ? "A" : "H")));
 await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
+// Who teaches a recipe and who sells one, for the profession plan.
+try {
+  const craft = JSON.parse(await readFile(new URL("../cache/book.json", import.meta.url), "utf8"));
+  const mine = (id) => { const n = npcs.get(id); return n?.friendlyToFaction && n.friendlyToFaction !== (horde ? "A" : "H") ? n : null; };
+  const where = (id) => {
+    const n = mine(id), [zone] = Object.keys(n ? spawns(n) : {}).map(Number).sort((a, b) => (known.has(b) ? 1 : 0) - (known.has(a) ? 1 : 0));
+    return zone && areaName[zone] ? { id, name: n.name, zone: title(areaName[zone]) } : null;
+  };
+  const known = new Set(Object.keys(ZONES).map(Number));
+  const scrolls = [...Object.values(craft.recipes).map((r) => r.scroll?.item), ...Object.values(craft.ranks).flat().map((r) => r.item)].filter(Boolean);
+  const trainers = [...new Set(Object.values(craft.recipes).flatMap((r) => r.trainer?.who ?? []))];
+  await writeFile(PEOPLE, JSON.stringify({
+    sellers: Object.fromEntries([...new Set(scrolls)].map((id) => [id, list(items.get(id)?.vendors).map(where).filter(Boolean)]).filter(([, who]) => who.length)),
+    trainers: Object.fromEntries(trainers.map((id) => [id, where(id)]).filter(([, who]) => who)),
+    drops: Object.fromEntries([...new Set(scrolls)].map((id) => [id, list(items.get(id)?.npcDrops).length]).filter(([, n]) => n)),
+  }));
+} catch (err) {
+  console.error("No recipe sellers:", err.message);
+}
 if (goal > level) await writeFile(OUT, JSON.stringify({
   character: profile.id, level, goal, sold, quests: result,
   shapes: Object.fromEntries(Object.entries(shapes).map(([z, b]) => [z, Buffer.from(b).toString("base64")])),

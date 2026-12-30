@@ -3,6 +3,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { costs, dungeons, legacy, toSell, upgrades } from "./lib/extras.mjs";
 import { DUNGEON_LEVELS, DUNGEON_NOTES, EASY_ALONE, LAST_BOSS, TRY_ALONE } from "./lib/dungeons.mjs";
+import { chance, planner } from "./lib/plan.mjs";
 import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
@@ -104,6 +105,7 @@ const skills = ["primaries", "secondaries"].flatMap((kind) =>
   (professions[kind] ?? []).map((p) => {
     const t = p.tiers?.[0] ?? p;
     return {
+      id: p.profession.id,
       name: p.profession.name,
       points: t.skill_points,
       cap: t.max_skill_points,
@@ -199,6 +201,37 @@ const craft = {
   cloth: Object.entries(CLOTH).filter(([id]) => prices[id]).map(([id, name]) => ({ id: Number(id), name, each: prices[id].twenty, amount: prices[id].amount, was: days.find((d) => d[id] && d.day !== days.at(-1).day)?.[id], since: days[0]?.day })),
   at: fresh ? market.at : null,
 };
+
+// ---------- every profession to 300 ----------
+// From the recipe book fetch.mjs reads, the names quests.mjs finds and today's prices. Without the book there is no plan.
+const crafts = await load("../cache/book", null), people = await load("../cache/people", {});
+const CATCHES = [ // fishing costs nothing, so it gets places instead: raiddex.com and theforeverguides.com, both for Forever
+  { from: 1, to: 75, name: "The Tirisfal and Silverpine coast" },
+  { from: 75, to: 150, name: "Any Horde city, or the Barrens coast" },
+  { from: 150, to: 225, name: "Stranglethorn Vale, by Grom'gol", text: "At 225 nothing gets away there. Dustwallow Marsh and Desolace are the same difficulty." },
+  { from: 225, to: 300, name: "Tanaris, by Steamwheedle Port", text: "Feralas and the Hinterlands are the same difficulty." },
+];
+try {
+  if (crafts) {
+    const names = await ref("materials");
+    crafts.names = { ...Object.fromEntries(Object.values(crafts.recipes).filter((r) => r.item).map((r) => [r.item, r.name])), ...Object.fromEntries(Object.entries(goods).map(([id, g]) => [id, g.name])), ...Object.fromEntries(Object.entries(names).map(([id, m]) => [id, m.name])) };
+    const { plan, both } = planner({ book: crafts, prices, people, level });
+    const lines = Object.fromEntries(Object.values(crafts.recipes).filter((r) => r.item && chance(r.band, skills.find((x) => x.id === r.line)?.points ?? 0) > 0).map((r) => [r.item, r]));
+    for (const x of craft.sell) { const r = lines[x.id]; if (r) x.skill = { name: skills.find((k) => k.id === r.line).name, chance: chance(r.band, skills.find((k) => k.id === r.line).points) }; }
+    craft.both = [];
+    for (const k of skills) {
+      if (k.points >= 300) continue;
+      if (k.name === "Fishing") { k.places = CATCHES.filter((c) => c.to > k.points).map((c) => ({ ...c, from: Math.max(c.from, k.points) })); continue; }
+      if (!fresh || !crafts.ranks[k.id]) continue;
+      k.plan = plan(k.id, k.points, k.cap);
+      craft.both.push(...both(k.id, k.points).map((b) => ({ ...b, gain: craft.sell.find((x) => x.id === b.item)?.keep ?? b.gain, skill: k.name })));
+    }
+    craft.both.sort((a, b) => b.gain - a.gain);
+  }
+} catch (err) {
+  console.error("No profession plan:", err);
+  for (const k of skills) delete k.plan;
+}
 const points = legacy(achRef, achievements.achievements ?? [], { level, skills, className: profile.character_class?.name });
 const groupQuests = nearby.quests.map((q) => ({ ...q, now: questXp(q.xp, q.lvl, level) }));
 const delves = dungeons(groupQuests, points.spelunker, level);

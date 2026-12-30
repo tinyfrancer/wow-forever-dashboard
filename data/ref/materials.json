@@ -1,0 +1,1285 @@
+{
+  "since": "2026-12-30T18:33:21.264Z",
+  "entries": {
+    "118": {
+      "name": "Minor Healing Potion",
+      "quality": "common"
+    },
+    "159": {
+      "name": "Refreshing Spring Water",
+      "quality": "common"
+    },
+    "723": {
+      "name": "Goretusk Liver",
+      "quality": "common"
+    },
+    "729": {
+      "name": "Stringy Vulture Meat",
+      "quality": "common"
+    },
+    "730": {
+      "name": "Murloc Eye",
+      "quality": "common"
+    },
+    "731": {
+      "name": "Goretusk Snout",
+      "quality": "common"
+    },
+    "769": {
+      "name": "Chunk of Boar Meat",
+      "quality": "common"
+    },
+    "785": {
+      "name": "Mageroyal",
+      "quality": "common"
+    },
+    "814": {
+      "name": "Flask of Oil",
+      "quality": "common"
+    },
+    "929": {
+      "name": "Healing Potion",
+      "quality": "common"
+    },
+    "1015": {
+      "name": "Lean Wolf Flank",
+      "quality": "common"
+    },
+    "1080": {
+      "name": "Tough Condor Meat",
+      "quality": "common"
+    },
+    "1081": {
+      "name": "Crisp Spider Meat",
+      "quality": "common"
+    },
+    "1179": {
+      "name": "Ice Cold Milk",
+      "quality": "common"
+    },
+    "1205": {
+      "name": "Melon Juice",
+      "quality": "common"
+    },
+    "1210": {
+      "name": "Shadowgem",
+      "quality": "uncommon"
+    },
+    "1251": {
+      "name": "Linen Bandage",
+      "quality": "common"
+    },
+    "1288": {
+      "name": "Large Venom Sac",
+      "quality": "common"
+    },
+    "1468": {
+      "name": "Murloc Fin",
+      "quality": "common"
+    },
+    "1475": {
+      "name": "Small Venom Sac",
+      "quality": "common"
+    },
+    "1529": {
+      "name": "Jade",
+      "quality": "uncommon"
+    },
+    "1645": {
+      "name": "Moonberry Juice",
+      "quality": "common"
+    },
+    "1708": {
+      "name": "Sweet Nectar",
+      "quality": "common"
+    },
+    "2251": {
+      "name": "Gooey Spider Leg",
+      "quality": "common"
+    },
+    "2289": {
+      "name": "Scroll of Strength II",
+      "quality": "common"
+    },
+    "2318": {
+      "name": "Light Leather",
+      "quality": "common"
+    },
+    "2319": {
+      "name": "Medium Leather",
+      "quality": "common"
+    },
+    "2320": {
+      "name": "Coarse Thread",
+      "quality": "common"
+    },
+    "2321": {
+      "name": "Fine Thread",
+      "quality": "common"
+    },
+    "2324": {
+      "name": "Bleach",
+      "quality": "common"
+    },
+    "2325": {
+      "name": "Black Dye",
+      "quality": "common"
+    },
+    "2447": {
+      "name": "Peacebloom",
+      "quality": "common"
+    },
+    "2450": {
+      "name": "Briarthorn",
+      "quality": "common"
+    },
+    "2452": {
+      "name": "Swiftthistle",
+      "quality": "common"
+    },
+    "2453": {
+      "name": "Bruiseweed",
+      "quality": "common"
+    },
+    "2455": {
+      "name": "Minor Mana Potion",
+      "quality": "common"
+    },
+    "2459": {
+      "name": "Swiftness Potion",
+      "quality": "common"
+    },
+    "2589": {
+      "name": "Linen Cloth",
+      "quality": "common"
+    },
+    "2592": {
+      "name": "Wool Cloth",
+      "quality": "common"
+    },
+    "2594": {
+      "name": "Flagon of Dwarven Honeymead",
+      "quality": "common"
+    },
+    "2596": {
+      "name": "Skin of Dwarven Stout",
+      "quality": "common"
+    },
+    "2604": {
+      "name": "Red Dye",
+      "quality": "common"
+    },
+    "2605": {
+      "name": "Green Dye",
+      "quality": "common"
+    },
+    "2672": {
+      "name": "Stringy Wolf Meat",
+      "quality": "common"
+    },
+    "2673": {
+      "name": "Coyote Meat",
+      "quality": "common"
+    },
+    "2674": {
+      "name": "Crawler Meat",
+      "quality": "common"
+    },
+    "2675": {
+      "name": "Crawler Claw",
+      "quality": "common"
+    },
+    "2677": {
+      "name": "Boar Ribs",
+      "quality": "common"
+    },
+    "2678": {
+      "name": "Mild Spices",
+      "quality": "common"
+    },
+    "2686": {
+      "name": "Thunder Ale",
+      "quality": "common"
+    },
+    "2692": {
+      "name": "Hot Spices",
+      "quality": "common"
+    },
+    "2723": {
+      "name": "Bottle of Dalaran Noir",
+      "quality": "common"
+    },
+    "2772": {
+      "name": "Iron Ore",
+      "quality": "common"
+    },
+    "2775": {
+      "name": "Silver Ore",
+      "quality": "uncommon"
+    },
+    "2842": {
+      "name": "Silver Bar",
+      "quality": "uncommon"
+    },
+    "2886": {
+      "name": "Crag Boar Rib",
+      "quality": "common"
+    },
+    "2894": {
+      "name": "Rhapsody Malt",
+      "quality": "common"
+    },
+    "2924": {
+      "name": "Crocolisk Meat",
+      "quality": "common"
+    },
+    "2996": {
+      "name": "Bolt of Linen Cloth",
+      "quality": "common"
+    },
+    "2997": {
+      "name": "Bolt of Woolen Cloth",
+      "quality": "common"
+    },
+    "3013": {
+      "name": "Scroll of Protection",
+      "quality": "common"
+    },
+    "3172": {
+      "name": "Boar Intestines",
+      "quality": "common"
+    },
+    "3173": {
+      "name": "Bear Meat",
+      "quality": "common"
+    },
+    "3174": {
+      "name": "Spider Ichor",
+      "quality": "common"
+    },
+    "3182": {
+      "name": "Spider's Silk",
+      "quality": "common"
+    },
+    "3356": {
+      "name": "Kingsblood",
+      "quality": "common"
+    },
+    "3357": {
+      "name": "Liferoot",
+      "quality": "common"
+    },
+    "3371": {
+      "name": "Empty Vial",
+      "quality": "common"
+    },
+    "3372": {
+      "name": "Leaded Vial",
+      "quality": "common"
+    },
+    "3383": {
+      "name": "Elixir of Wisdom",
+      "quality": "common"
+    },
+    "3404": {
+      "name": "Buzzard Wing",
+      "quality": "common"
+    },
+    "3577": {
+      "name": "Gold Bar",
+      "quality": "uncommon"
+    },
+    "3667": {
+      "name": "Tender Crocolisk Meat",
+      "quality": "common"
+    },
+    "3685": {
+      "name": "Raptor Egg",
+      "quality": "common"
+    },
+    "3712": {
+      "name": "Turtle Meat",
+      "quality": "common"
+    },
+    "3713": {
+      "name": "Soothing Spices",
+      "quality": "common"
+    },
+    "3730": {
+      "name": "Big Bear Meat",
+      "quality": "common"
+    },
+    "3731": {
+      "name": "Lion Meat",
+      "quality": "common"
+    },
+    "3818": {
+      "name": "Fadeleaf",
+      "quality": "common"
+    },
+    "3819": {
+      "name": "Wintersbite",
+      "quality": "common"
+    },
+    "3821": {
+      "name": "Goldthorn",
+      "quality": "common"
+    },
+    "3824": {
+      "name": "Shadow Oil",
+      "quality": "common"
+    },
+    "3827": {
+      "name": "Mana Potion",
+      "quality": "common"
+    },
+    "3829": {
+      "name": "Frost Oil",
+      "quality": "common"
+    },
+    "3864": {
+      "name": "Citrine",
+      "quality": "uncommon"
+    },
+    "4234": {
+      "name": "Heavy Leather",
+      "quality": "common"
+    },
+    "4291": {
+      "name": "Silken Thread",
+      "quality": "common"
+    },
+    "4304": {
+      "name": "Thick Leather",
+      "quality": "common"
+    },
+    "4305": {
+      "name": "Bolt of Silk Cloth",
+      "quality": "common"
+    },
+    "4306": {
+      "name": "Silk Cloth",
+      "quality": "common"
+    },
+    "4320": {
+      "name": "Spidersilk Boots",
+      "quality": "rare"
+    },
+    "4337": {
+      "name": "Thick Spider's Silk",
+      "quality": "common"
+    },
+    "4338": {
+      "name": "Mageweave Cloth",
+      "quality": "common"
+    },
+    "4339": {
+      "name": "Bolt of Mageweave",
+      "quality": "common"
+    },
+    "4340": {
+      "name": "Gray Dye",
+      "quality": "common"
+    },
+    "4341": {
+      "name": "Yellow Dye",
+      "quality": "common"
+    },
+    "4342": {
+      "name": "Purple Dye",
+      "quality": "common"
+    },
+    "4402": {
+      "name": "Small Flame Sac",
+      "quality": "common"
+    },
+    "4470": {
+      "name": "Simple Wood",
+      "quality": "common"
+    },
+    "4471": {
+      "name": "Flint and Tinder",
+      "quality": "common"
+    },
+    "4536": {
+      "name": "Shiny Red Apple",
+      "quality": "common"
+    },
+    "4589": {
+      "name": "Long Elegant Feather",
+      "quality": "common"
+    },
+    "4603": {
+      "name": "Raw Spotted Yellowtail",
+      "quality": "common"
+    },
+    "4605": {
+      "name": "Red-speckled Mushroom",
+      "quality": "common"
+    },
+    "4625": {
+      "name": "Firebloom",
+      "quality": "common"
+    },
+    "4655": {
+      "name": "Giant Clam Meat",
+      "quality": "common"
+    },
+    "5051": {
+      "name": "Dig Rat",
+      "quality": "common"
+    },
+    "5465": {
+      "name": "Small Spider Leg",
+      "quality": "common"
+    },
+    "5466": {
+      "name": "Scorpid Stinger",
+      "quality": "common"
+    },
+    "5467": {
+      "name": "Kodo Meat",
+      "quality": "common"
+    },
+    "5468": {
+      "name": "Soft Frenzy Flesh",
+      "quality": "common"
+    },
+    "5469": {
+      "name": "Strider Meat",
+      "quality": "common"
+    },
+    "5470": {
+      "name": "Thunder Lizard Tail",
+      "quality": "common"
+    },
+    "5471": {
+      "name": "Stag Meat",
+      "quality": "common"
+    },
+    "5498": {
+      "name": "Small Lustrous Pearl",
+      "quality": "uncommon"
+    },
+    "5500": {
+      "name": "Iridescent Pearl",
+      "quality": "uncommon"
+    },
+    "5503": {
+      "name": "Clam Meat",
+      "quality": "common"
+    },
+    "5504": {
+      "name": "Tangy Clam Meat",
+      "quality": "common"
+    },
+    "5637": {
+      "name": "Large Fang",
+      "quality": "common"
+    },
+    "6037": {
+      "name": "Truesilver Bar",
+      "quality": "uncommon"
+    },
+    "6048": {
+      "name": "Shadow Protection Potion",
+      "quality": "common"
+    },
+    "6217": {
+      "name": "Copper Rod",
+      "quality": "common"
+    },
+    "6218": {
+      "name": "Runed Copper Rod",
+      "quality": "common"
+    },
+    "6260": {
+      "name": "Blue Dye",
+      "quality": "common"
+    },
+    "6261": {
+      "name": "Orange Dye",
+      "quality": "common"
+    },
+    "6289": {
+      "name": "Raw Longjaw Mud Snapper",
+      "quality": "common"
+    },
+    "6291": {
+      "name": "Raw Brilliant Smallfish",
+      "quality": "common"
+    },
+    "6303": {
+      "name": "Raw Slitherskin Mackerel",
+      "quality": "common"
+    },
+    "6308": {
+      "name": "Raw Bristle Whisker Catfish",
+      "quality": "common"
+    },
+    "6317": {
+      "name": "Raw Loch Frenzy",
+      "quality": "common"
+    },
+    "6338": {
+      "name": "Silver Rod",
+      "quality": "common"
+    },
+    "6339": {
+      "name": "Runed Silver Rod",
+      "quality": "common"
+    },
+    "6361": {
+      "name": "Raw Rainbow Fin Albacore",
+      "quality": "common"
+    },
+    "6362": {
+      "name": "Raw Rockscale Cod",
+      "quality": "common"
+    },
+    "6370": {
+      "name": "Blackmouth Oil",
+      "quality": "common"
+    },
+    "6371": {
+      "name": "Fire Oil",
+      "quality": "common"
+    },
+    "6452": {
+      "name": "Anti-Venom",
+      "quality": "common"
+    },
+    "6453": {
+      "name": "Strong Anti-Venom",
+      "quality": "common"
+    },
+    "6522": {
+      "name": "Deviate Fish",
+      "quality": "common"
+    },
+    "6889": {
+      "name": "Small Egg",
+      "quality": "common"
+    },
+    "7067": {
+      "name": "Elemental Earth",
+      "quality": "common"
+    },
+    "7068": {
+      "name": "Elemental Fire",
+      "quality": "common"
+    },
+    "7069": {
+      "name": "Elemental Air",
+      "quality": "common"
+    },
+    "7070": {
+      "name": "Elemental Water",
+      "quality": "common"
+    },
+    "7071": {
+      "name": "Iron Buckle",
+      "quality": "common"
+    },
+    "7072": {
+      "name": "Naga Scale",
+      "quality": "common"
+    },
+    "7075": {
+      "name": "Core of Earth",
+      "quality": "common"
+    },
+    "7076": {
+      "name": "Essence of Earth",
+      "quality": "uncommon"
+    },
+    "7077": {
+      "name": "Heart of Fire",
+      "quality": "common"
+    },
+    "7078": {
+      "name": "Essence of Fire",
+      "quality": "uncommon"
+    },
+    "7079": {
+      "name": "Globe of Water",
+      "quality": "common"
+    },
+    "7080": {
+      "name": "Essence of Water",
+      "quality": "uncommon"
+    },
+    "7081": {
+      "name": "Breath of Wind",
+      "quality": "common"
+    },
+    "7082": {
+      "name": "Essence of Air",
+      "quality": "uncommon"
+    },
+    "7392": {
+      "name": "Green Whelp Scale",
+      "quality": "common"
+    },
+    "7909": {
+      "name": "Aquamarine",
+      "quality": "uncommon"
+    },
+    "7910": {
+      "name": "Star Ruby",
+      "quality": "uncommon"
+    },
+    "7971": {
+      "name": "Black Pearl",
+      "quality": "uncommon"
+    },
+    "7972": {
+      "name": "Ichor of Undeath",
+      "quality": "common"
+    },
+    "7974": {
+      "name": "Zesty Clam Meat",
+      "quality": "common"
+    },
+    "8146": {
+      "name": "Wicked Claw",
+      "quality": "common"
+    },
+    "8150": {
+      "name": "Deeprock Salt",
+      "quality": "common"
+    },
+    "8151": {
+      "name": "Flask of Mojo",
+      "quality": "common"
+    },
+    "8152": {
+      "name": "Flask of Big Mojo",
+      "quality": "common"
+    },
+    "8153": {
+      "name": "Wildvine",
+      "quality": "common"
+    },
+    "8170": {
+      "name": "Rugged Leather",
+      "quality": "common"
+    },
+    "8343": {
+      "name": "Heavy Silken Thread",
+      "quality": "common"
+    },
+    "8365": {
+      "name": "Raw Mithril Head Trout",
+      "quality": "common"
+    },
+    "8544": {
+      "name": "Mageweave Bandage",
+      "quality": "common"
+    },
+    "8766": {
+      "name": "Morning Glory Dew",
+      "quality": "common"
+    },
+    "8831": {
+      "name": "Purple Lotus",
+      "quality": "common"
+    },
+    "8838": {
+      "name": "Sungrass",
+      "quality": "common"
+    },
+    "8925": {
+      "name": "Crystal Vial",
+      "quality": "common"
+    },
+    "8959": {
+      "name": "Raw Spinefin Halibut",
+      "quality": "common"
+    },
+    "9061": {
+      "name": "Goblin Rocket Fuel",
+      "quality": "common"
+    },
+    "9210": {
+      "name": "Ghost Dye",
+      "quality": "common"
+    },
+    "9224": {
+      "name": "Potion of Demon Slaying",
+      "quality": "common"
+    },
+    "10284": {
+      "name": "Simple Flour",
+      "quality": "common"
+    },
+    "10285": {
+      "name": "Shadow Silk",
+      "quality": "common"
+    },
+    "10286": {
+      "name": "Heart of the Wild",
+      "quality": "common"
+    },
+    "10290": {
+      "name": "Pink Dye",
+      "quality": "common"
+    },
+    "10308": {
+      "name": "Scroll of Intellect IV",
+      "quality": "common"
+    },
+    "10938": {
+      "name": "Lesser Magic Essence",
+      "quality": "uncommon"
+    },
+    "10939": {
+      "name": "Greater Magic Essence",
+      "quality": "uncommon"
+    },
+    "10940": {
+      "name": "Strange Dust",
+      "quality": "common"
+    },
+    "10978": {
+      "name": "Small Glimmering Shard",
+      "quality": "rare"
+    },
+    "10998": {
+      "name": "Lesser Astral Essence",
+      "quality": "uncommon"
+    },
+    "11040": {
+      "name": "Morrowgrain",
+      "quality": "common"
+    },
+    "11082": {
+      "name": "Greater Astral Essence",
+      "quality": "uncommon"
+    },
+    "11083": {
+      "name": "Soul Dust",
+      "quality": "common"
+    },
+    "11084": {
+      "name": "Large Glimmering Shard",
+      "quality": "rare"
+    },
+    "11128": {
+      "name": "Golden Rod",
+      "quality": "common"
+    },
+    "11130": {
+      "name": "Runed Golden Rod",
+      "quality": "common"
+    },
+    "11134": {
+      "name": "Lesser Mystic Essence",
+      "quality": "uncommon"
+    },
+    "11135": {
+      "name": "Greater Mystic Essence",
+      "quality": "uncommon"
+    },
+    "11137": {
+      "name": "Vision Dust",
+      "quality": "common"
+    },
+    "11138": {
+      "name": "Small Glowing Shard",
+      "quality": "rare"
+    },
+    "11139": {
+      "name": "Large Glowing Shard",
+      "quality": "rare"
+    },
+    "11144": {
+      "name": "Truesilver Rod",
+      "quality": "common"
+    },
+    "11145": {
+      "name": "Runed Truesilver Rod",
+      "quality": "common"
+    },
+    "11174": {
+      "name": "Lesser Nether Essence",
+      "quality": "uncommon"
+    },
+    "11175": {
+      "name": "Greater Nether Essence",
+      "quality": "uncommon"
+    },
+    "11176": {
+      "name": "Dream Dust",
+      "quality": "common"
+    },
+    "11177": {
+      "name": "Small Radiant Shard",
+      "quality": "rare"
+    },
+    "11178": {
+      "name": "Large Radiant Shard",
+      "quality": "rare"
+    },
+    "11291": {
+      "name": "Star Wood",
+      "quality": "common"
+    },
+    "11382": {
+      "name": "Blood of the Mountain",
+      "quality": "uncommon"
+    },
+    "11754": {
+      "name": "Black Diamond",
+      "quality": "uncommon"
+    },
+    "12037": {
+      "name": "Mystery Meat",
+      "quality": "common"
+    },
+    "12184": {
+      "name": "Raptor Flesh",
+      "quality": "common"
+    },
+    "12202": {
+      "name": "Tiger Meat",
+      "quality": "common"
+    },
+    "12203": {
+      "name": "Red Wolf Meat",
+      "quality": "common"
+    },
+    "12204": {
+      "name": "Heavy Kodo Meat",
+      "quality": "common"
+    },
+    "12205": {
+      "name": "White Spider Meat",
+      "quality": "common"
+    },
+    "12206": {
+      "name": "Tender Crab Meat",
+      "quality": "common"
+    },
+    "12207": {
+      "name": "Giant Egg",
+      "quality": "common"
+    },
+    "12208": {
+      "name": "Tender Wolf Meat",
+      "quality": "common"
+    },
+    "12223": {
+      "name": "Meaty Bat Wing",
+      "quality": "common"
+    },
+    "12359": {
+      "name": "Thorium Bar",
+      "quality": "common"
+    },
+    "12360": {
+      "name": "Arcanite Bar",
+      "quality": "uncommon"
+    },
+    "12361": {
+      "name": "Blue Sapphire",
+      "quality": "uncommon"
+    },
+    "12363": {
+      "name": "Arcane Crystal",
+      "quality": "uncommon"
+    },
+    "12364": {
+      "name": "Huge Emerald",
+      "quality": "uncommon"
+    },
+    "12662": {
+      "name": "Demonic Rune",
+      "quality": "uncommon"
+    },
+    "12735": {
+      "name": "Frayed Abomination Stitching",
+      "quality": "uncommon"
+    },
+    "12753": {
+      "name": "Skin of Shadow",
+      "quality": "uncommon"
+    },
+    "12800": {
+      "name": "Azerothian Diamond",
+      "quality": "uncommon"
+    },
+    "12803": {
+      "name": "Living Essence",
+      "quality": "uncommon"
+    },
+    "12804": {
+      "name": "Powerful Mojo",
+      "quality": "common"
+    },
+    "12808": {
+      "name": "Essence of Undeath",
+      "quality": "uncommon"
+    },
+    "12809": {
+      "name": "Guardian Stone",
+      "quality": "uncommon"
+    },
+    "12810": {
+      "name": "Enchanted Leather",
+      "quality": "common"
+    },
+    "12811": {
+      "name": "Righteous Orb",
+      "quality": "uncommon"
+    },
+    "12938": {
+      "name": "Blood of Heroes",
+      "quality": "common"
+    },
+    "13180": {
+      "name": "Stratholme Holy Water",
+      "quality": "common"
+    },
+    "13458": {
+      "name": "Greater Nature Protection Potion",
+      "quality": "common"
+    },
+    "13464": {
+      "name": "Golden Sansam",
+      "quality": "common"
+    },
+    "13465": {
+      "name": "Mountain Silversage",
+      "quality": "common"
+    },
+    "13467": {
+      "name": "Icecap",
+      "quality": "common"
+    },
+    "13468": {
+      "name": "Black Lotus",
+      "quality": "uncommon"
+    },
+    "13754": {
+      "name": "Raw Glossy Mightfish",
+      "quality": "common"
+    },
+    "13755": {
+      "name": "Raw Winter Squid",
+      "quality": "common"
+    },
+    "13756": {
+      "name": "Raw Summer Bass",
+      "quality": "common"
+    },
+    "13758": {
+      "name": "Raw Redgill",
+      "quality": "common"
+    },
+    "13759": {
+      "name": "Raw Nightfin Snapper",
+      "quality": "common"
+    },
+    "13760": {
+      "name": "Raw Sunscale Salmon",
+      "quality": "common"
+    },
+    "13888": {
+      "name": "Darkclaw Lobster",
+      "quality": "common"
+    },
+    "13889": {
+      "name": "Raw Whitescale Salmon",
+      "quality": "common"
+    },
+    "13890": {
+      "name": "Raw Plated Armorfish",
+      "quality": "common"
+    },
+    "13893": {
+      "name": "Large Raw Mightfish",
+      "quality": "common"
+    },
+    "13926": {
+      "name": "Golden Pearl",
+      "quality": "uncommon"
+    },
+    "14047": {
+      "name": "Runecloth",
+      "quality": "common"
+    },
+    "14048": {
+      "name": "Bolt of Runecloth",
+      "quality": "common"
+    },
+    "14227": {
+      "name": "Ironweb Spider Silk",
+      "quality": "common"
+    },
+    "14256": {
+      "name": "Felcloth",
+      "quality": "common"
+    },
+    "14341": {
+      "name": "Rune Thread",
+      "quality": "common"
+    },
+    "14342": {
+      "name": "Mooncloth",
+      "quality": "common"
+    },
+    "14343": {
+      "name": "Small Brilliant Shard",
+      "quality": "rare"
+    },
+    "14344": {
+      "name": "Large Brilliant Shard",
+      "quality": "rare"
+    },
+    "14530": {
+      "name": "Heavy Runecloth Bandage",
+      "quality": "common"
+    },
+    "15407": {
+      "name": "Cured Rugged Hide",
+      "quality": "common"
+    },
+    "16202": {
+      "name": "Lesser Eternal Essence",
+      "quality": "uncommon"
+    },
+    "16203": {
+      "name": "Greater Eternal Essence",
+      "quality": "uncommon"
+    },
+    "16204": {
+      "name": "Illusion Dust",
+      "quality": "common"
+    },
+    "16206": {
+      "name": "Arcanite Rod",
+      "quality": "common"
+    },
+    "16207": {
+      "name": "Runed Arcanite Rod",
+      "quality": "common"
+    },
+    "17010": {
+      "name": "Fiery Core",
+      "quality": "rare"
+    },
+    "17011": {
+      "name": "Lava Core",
+      "quality": "rare"
+    },
+    "17012": {
+      "name": "Core Leather",
+      "quality": "common"
+    },
+    "17034": {
+      "name": "Maple Seed",
+      "quality": "common"
+    },
+    "17035": {
+      "name": "Stranglethorn Seed",
+      "quality": "common"
+    },
+    "17194": {
+      "name": "Holiday Spices",
+      "quality": "common"
+    },
+    "17196": {
+      "name": "Holiday Spirits",
+      "quality": "common"
+    },
+    "18240": {
+      "name": "Ogre Tannin",
+      "quality": "uncommon"
+    },
+    "18255": {
+      "name": "Runn Tum Tuber",
+      "quality": "common"
+    },
+    "18256": {
+      "name": "Imbued Vial",
+      "quality": "common"
+    },
+    "18512": {
+      "name": "Larval Acid",
+      "quality": "common"
+    },
+    "19441": {
+      "name": "Huge Venom Sac",
+      "quality": "common"
+    },
+    "19726": {
+      "name": "Bloodvine",
+      "quality": "uncommon"
+    },
+    "20381": {
+      "name": "Dreamscale",
+      "quality": "uncommon"
+    },
+    "20424": {
+      "name": "Sandworm Meat",
+      "quality": "common"
+    },
+    "20520": {
+      "name": "Dark Rune",
+      "quality": "uncommon"
+    },
+    "20725": {
+      "name": "Nexus Crystal",
+      "quality": "epic"
+    },
+    "21024": {
+      "name": "Chimaerok Tenderloin",
+      "quality": "common"
+    },
+    "21071": {
+      "name": "Raw Sagefish",
+      "quality": "common"
+    },
+    "21153": {
+      "name": "Raw Greater Sagefish",
+      "quality": "common"
+    },
+    "22682": {
+      "name": "Frozen Rune",
+      "quality": "rare"
+    },
+    "23567": {
+      "name": "DEPRECATED ITEM",
+      "quality": "common"
+    },
+    "213369": {
+      "name": "Faintly Glowing Leather",
+      "quality": "rare"
+    },
+    "213378": {
+      "name": "Unstable Microfilament",
+      "quality": "uncommon"
+    },
+    "213379": {
+      "name": "Hyperconductive Arcano-Filament",
+      "quality": "rare"
+    },
+    "234012": {
+      "name": "Hive Thistle",
+      "quality": "common"
+    },
+    "239016": {
+      "name": "Holy Salts",
+      "quality": "common"
+    },
+    "239017": {
+      "name": "Exquisite Spices",
+      "quality": "uncommon"
+    },
+    "247786": {
+      "name": "Mote of Magic",
+      "quality": "common"
+    },
+    "248819": {
+      "name": "Fel Crystal",
+      "quality": "uncommon"
+    },
+    "248820": {
+      "name": "Torbernite",
+      "quality": "uncommon"
+    },
+    "248822": {
+      "name": "Death Lotus",
+      "quality": "uncommon"
+    },
+    "249274": {
+      "name": "Stranglevine",
+      "quality": "uncommon"
+    },
+    "249391": {
+      "name": "Pyrite",
+      "quality": "uncommon"
+    },
+    "249399": {
+      "name": "Frilled Lichen",
+      "quality": "uncommon"
+    },
+    "249409": {
+      "name": "Cerulean Dye",
+      "quality": "uncommon"
+    },
+    "249410": {
+      "name": "Sulfuric Acid",
+      "quality": "uncommon"
+    },
+    "249424": {
+      "name": "Rosecap",
+      "quality": "uncommon"
+    },
+    "249425": {
+      "name": "Bauxite",
+      "quality": "uncommon"
+    },
+    "249427": {
+      "name": "Pristine Leather",
+      "quality": "uncommon"
+    },
+    "249428": {
+      "name": "Pristine Hide",
+      "quality": "uncommon"
+    },
+    "249429": {
+      "name": "Pristine Scale",
+      "quality": "uncommon"
+    },
+    "249430": {
+      "name": "Magenta Dye",
+      "quality": "uncommon"
+    },
+    "249431": {
+      "name": "Viridian Dye",
+      "quality": "uncommon"
+    },
+    "249432": {
+      "name": "Sandpaper",
+      "quality": "uncommon"
+    },
+    "249726": {
+      "name": "Azerothium Bar",
+      "quality": "uncommon"
+    },
+    "249796": {
+      "name": "Hyjal Berries",
+      "quality": "common"
+    },
+    "251524": {
+      "name": "Whimsyfin",
+      "quality": "common"
+    },
+    "255645": {
+      "name": "Swollen Venom Sac",
+      "quality": "common"
+    },
+    "272941": {
+      "name": "Thick Logs",
+      "quality": "common"
+    },
+    "273128": {
+      "name": "Maker's Spark",
+      "quality": "uncommon"
+    },
+    "273131": {
+      "name": "Bottled Screams",
+      "quality": "uncommon"
+    },
+    "273295": {
+      "name": "Seasonal Fish Steaks",
+      "quality": "common"
+    },
+    "274030": {
+      "name": "Malleable Essence of Nature",
+      "quality": "epic"
+    }
+  }
+}

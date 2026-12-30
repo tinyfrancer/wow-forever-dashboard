@@ -142,6 +142,17 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .tome { margin-bottom: 1rem; } .tome .bar { height: 12px; margin: .55rem 0 .5rem; }
 .quests li { padding: .3rem 0; align-items: baseline; } .quests li > div { flex: 1; } .quests li > .num { flex: none; } .quests .note { font-size: 1.0313rem; line-height: 1.24; }
 
+/* ---------- the way to 300 ---------- */
+.lead-in { margin-bottom: .5rem; font-size: 1.1875rem; } .lead-in b { font-size: 1.375rem; }
+.todo { color: var(--coin) !important; }
+.crafts { margin-top: .5rem; }
+.crafts .craft { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0 .5rem; align-items: start; justify-content: normal; padding: .55rem 0; border-top: 1px solid var(--seam); line-height: 1.24; }
+.crafts .at { color: var(--ash); } .crafts .at b { color: var(--plague); font-size: 1.1875rem; }
+.crafts small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.26; } .crafts small.good { color: var(--plague); }
+.crafts .craft > .r { color: var(--ash); text-align: right; } .crafts .craft > .r small { white-space: nowrap; font-size: 1rem; }
+.crafts .rank { display: block; background: linear-gradient(90deg, #6b3fb8, #6b3fb822); padding: .45rem .7rem; } .crafts .rank small { color: var(--bone); white-space: normal !important; text-align: left !important; }
+.plans .in .rows, .plans .in > details { border-top: 1px solid var(--seam); }
+
 /* ---------- the level 40 list ---------- */
 .tick { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .2rem .6rem; align-items: center; min-height: 52px; padding: .45rem 0; cursor: pointer; }
 .tick input { appearance: none; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
@@ -566,7 +577,7 @@ function selling(d) {
   if (!d.craft.at) return h("p.note", "No auction prices from the last twelve hours, so nothing is shown rather than old ones.");
   const moon = d.craft.sell.find((x) => x.name === "Mooncloth");
   const trend = (c) => { const move = c.each / c.was - 1; return Math.abs(move) < 0.05 ? `steady since ${day(c.since)}` : `${move > 0 ? "up" : "down"} ${Math.round(Math.abs(move) * 100)}% since ${day(c.since)}`; };
-  const line = (x) => h("li.row", h("div", h("b", link("item", x.id, x.name)), h("small", `Listed at ${money(x.ask)}, costs ${money(x.make)}`)), h("span.r", h("span.coin.num", `+${money(x.keep)}`), h("small.num", `${n(x.listings)} up now`)));
+  const line = (x) => h("li.row", h("div", h("b", link("item", x.id, x.name)), h("small", `Listed at ${money(x.ask)}, costs ${money(x.make)}`), x.skill ? h("small.good", x.skill.chance >= 1 ? `Gives a point in ${x.skill.name}` : `Gives ${x.skill.name} ${Math.round(x.skill.chance * 100)}% of the time`) : null), h("span.r", h("span.coin.num", `+${money(x.keep)}`), h("small.num", `${n(x.listings)} up now`)));
   const day = (x) => new Date(x + "T12:00").toLocaleDateString([], { month: "short", day: "numeric" });
   return [
     h("h3.sub", { style: "margin-top:0" }, "Worth making"),
@@ -577,8 +588,67 @@ function selling(d) {
     h("ul.cloth", d.craft.cloth.map((c) => h("li", link("item", c.id, c.name.replace(/ Cloth$/, "")), h("span.coin.num", money(c.each)), c.was ? h("small", trend(c)) : null))),
     h("p.note", { style: "margin-top:.8rem" }, `What sellers ask, less the 5% the house keeps, so a real sale may bring less. Cloth is priced each. ${priced(d)}`)];
 }
+// Every profession to 300: what to make next, what it costs, and where to learn the rest.
+const HALF_DAY = 12 * 36e5;
+const tidy = (copper) => copper >= 1000000 ? `${n(copper / 10000)}g` : copper >= 100000 ? `${(copper / 10000).toFixed(1).replace(/\.0$/, "")}g` : money(copper);
+const rough = (copper) => copper >= 1000 && copper < 100000 ? money(Math.round(copper / 100) * 100) : tidy(copper);
+const spent = (p) => p.mats - p.back + p.fees + p.ranks.reduce((v, k) => v + k.fee, 0);
+const PLACE = { auction: "at auction", vendor: "from", trainer: "from" };
+const person = (w) => w.who ? `${w.who.name} in ${/^(Undercity|Barrens|Hinterlands)$/.test(w.who.zone) ? "the " : ""}${w.who.zone}` : w.how === "trainer" ? "a trainer" : "a vendor";
 function skills(d) {
-  return list("rows.two", d.skills.map((x) => barred(x.name, `${plural(x.recipes, "recipe")}${x.points >= x.cap && x.cap < 300 ? ". At your cap: visit a trainer" : x.cap < 300 ? `, trained up to ${x.cap}` : ""}`, `${x.points} of 300`, x.points / 300)));
+  const at = Date.parse(d.craft.at), planned = d.skills.filter((x) => x.plan?.steps.length);
+  const learn = (x) => {
+    const w = x.learn, thing = x.name.startsWith("Enchant ") || /Oil$/.test(x.name) ? "formula" : "recipe";
+    if (w.how === "trainer") return `Learn it from ${person(w)}${w.fee ? `, ${money(w.fee)}` : ""}.`;
+    if (w.how === "vendor") return `Buy the ${thing} from ${person(w)}, ${money(w.fee)}${w.or?.how === "auction" ? `, or at auction for ${money(w.or.fee)}` : ""}.`;
+    return `Buy the ${thing} at auction, ${money(w.fee)} (${n(w.listings)} listed)${w.or?.how === "vendor" ? `, or from ${person(w.or)} for ${money(w.or.fee)}` : ""}.`;
+  };
+  const step = (x) => h("li.craft",
+    h("span.at.num", h("b", x.from), h("br"), `to ${x.to}`),
+    h("div",
+      h("b", `${n(x.crafts)} × `, link(x.item ? "item" : "spell", x.item ?? x.id, x.name)),
+      x.learn ? h("small.todo", learn(x)) : null,
+      h("small", x.buy.map((b, i) => [i ? ", " : "", `${n(b.amount)} `, link("item", b.id, b.name ?? "material"), b.vendor ? " (vendor)" : ""]), "."),
+      x.rod ? h("small", "Enchanting past here needs this rod.") : null,
+      x.sale ? h("small.good", `May turn a profit too: listed ${money(x.sale.gain)} above the materials, ${n(x.sale.listings)} up now.`) : null,
+      x.short.length ? h("small", `There aren't enough ${x.short.join(" or ")} listed for all of these, so the rest is a guess.`) : null,
+      x.instead ? h("small", `If the ${x.learn.listings === 1 ? "one copy is" : "last copies are"} gone, make ${x.instead.name} instead, about ${tidy(x.instead.more)} more.`) : null),
+    h("span.r.num", x.mats - x.back >= 1 ? h("span.coin", rough(x.mats - x.back)) : h("span.good", "free"), h("small", x.each >= 1 ? `${rough(x.each)} a point` : "vendors pay it back")));
+  const rank = (k, points) => h("li.rank", h("b", `${k.last <= points ? "Now" : k.skill >= k.last ? `At ${k.last}` : `Before ${k.last}`}: ${k.what}`), h("small", `${k.how === "quest" ? "" : "From "}${k.where}${k.fee ? `, ${money(k.fee)}` : ""}. Opens at ${k.skill}${k.level > d.character.level ? ` and level ${k.level}` : ""}.`));
+  function steps(x) { // the ranks go in where the skill would stop without them
+    const out = [], ranks = [...x.plan.ranks];
+    for (const st of x.plan.steps) {
+      while (ranks.length && ranks[0].last <= st.to) out.push(rank(ranks.shift(), x.points));
+      out.push(step(st));
+    }
+    return out;
+  }
+  const places = (x) => {
+    const out = [];
+    for (const p of x.places) {
+      if (p.from >= 225 && x.cap < 300) out.push(h("li.rank", h("b", "At 225: Artisan Fishing"), h("small", "Nat Pagle's quest, on the island southwest of Theramore in Dustwallow Marsh. He wants one fish each from Desolace, Feralas, Stranglethorn and the Swamp of Sorrows, and they only bite while you're on the quest.")));
+      out.push(h("li.craft", h("span.at.num", h("b", p.from), h("br"), `to ${p.to}`), h("div", h("b", p.name), p.text ? h("small", p.text) : null), h("span")));
+    }
+    return [h("ul.crafts", out), h("p.note", "Fishing only costs time and lures. The guides don't say how many casts a point takes.")];
+  };
+  const one = (x) => {
+    const p = x.plan, next = p?.steps[0], all = p?.steps.length ? steps(x) : null;
+    const small = x.points >= 300 ? "Maxed" : next ? `Next: ${n(next.crafts)} × ${next.name}` : x.places ? `Next: ${x.places[0].name}` : x.points >= x.cap ? "At your cap: visit a trainer" : `Trained up to ${x.cap}`;
+    const right = [h("b.num", `${x.points}`), h("small.num", p?.steps.length ? h("span.coin", `${tidy(spent(p))} to 300`) : x.places ? "free" : "of 300")];
+    if (!all && !x.places) return h("li.barred", h("div.row", h("div", h("b", x.name), h("small", small)), h("span.r", right)), bar(x.points / 300));
+    return h("details.zone", h("summary", h("div", h("b", x.name), h("small", small), bar(x.points / 300)), h("span.r", right)),
+      h("div.in", x.places ? places(x) : [
+        h("p.note", `Materials ${tidy(p.mats)}, and vendors pay back ${tidy(p.back)}. Recipes and training ${tidy(spent(p) - p.mats + p.back)}.${p.reached < 300 ? ` Nothing with a known price goes past ${p.reached}.` : ""}`),
+        h("ul.crafts", all.slice(0, 4)), all.length > 4 ? row(`${all.length - 4} more, to ${p.reached}`, null, "", h("ul.crafts", all.slice(4))) : null]));
+  };
+  const both = d.craft.both ?? [];
+  return [
+    planned.length ? h("p.lead-in", "Taking all your crafts to 300: about ", h("b.coin.num", tidy(planned.reduce((v, x) => v + Math.max(0, spent(x.plan)), 0)))) : h("p.note", { style: "margin-bottom:.7rem" }, "The plan to 300 needs auction prices from the last twelve hours, and there are none right now. It comes back with the next good update."),
+    planned.length && Date.now() - at > HALF_DAY ? h("p.note.todo", `These prices are ${n((Date.now() - at) / 36e5)} hours old, so check before you buy.`) : null,
+    h("div.rows.plans", d.skills.map(one)),
+    both.length ? [h("h3.sub", "Skill and gold together"), h("ul.rows.two", both.slice(0, 4).map((x) => h("li.row", h("div", h("b", link("item", x.item, x.name)), h("small", `${x.chance >= 1 ? "Always a point" : `A point ${Math.round(x.chance * 100)}% of the time`} in ${x.skill}${x.cooldown > 86400 ? `, one every ${Math.round(x.cooldown / 86400)} days` : ""}`)), h("span.r", h("span.coin.num", `+${money(x.gain)}`), h("small.num", `${n(x.listings)} up now`)))))] : null,
+    h("p.note", { style: "margin-top:.8rem" }, planned.length ? `Yellow and green crafts don't always give a point, so the counts are averages: bring a few extra. Costs assume you sell what you make to a vendor. ${priced(d)} Sellers' asking prices.` : ""),
+    row("How this is worked out", null, "", h("p.note", "Orange always gives a point. From yellow on the chance falls evenly to nothing at grey, as players worked out for Classic. Buying a lot gets dearer, so the prices follow the listings up. A recipe whose materials nobody is selling is left out. The gold marked above the materials is what sellers ask, less the house's 5%, and only for things with eight or more listings. It takes for granted that you have your Runed Silver Rod, and it leaves out the Legacy talent Working Overtime, which makes points a little likelier. Trainers' fees and skill needs are partly from Classic, so a trainer may ask a little more or less."))];
 }
 
 // ---------- goals ----------
@@ -664,7 +734,7 @@ function story(d) {
     h("p.note", { style: "margin-top:.3rem" }, `${(d.road.share * 100).toFixed(1)}% of all the experience between 1 and 60.`),
     h("footer", h("p", `Checked ${when(Date.parse(d.updated))}. It checks every few hours, and Blizzard only updates a character after a logout.`),
       h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead."),
-      h("p", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. They have no part in this page."))];
+      h("p", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. The plan to 300 uses the skill ranges and recipes in ", h("a", { href: "https://github.com/cjber/skillup-forever" }, "SkillUp Forever"), " by cjber, with fees from CMaNGOS. They have no part in this page."))];
 }
 
 // ---------- the page ----------
