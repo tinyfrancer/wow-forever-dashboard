@@ -247,6 +247,87 @@
         "id": 5207
       },
       "id": 3853191
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/117?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Tiny Snowman",
+        "id": 117
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/15671?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 15671
+      },
+      "id": 4306374
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/118?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Winter Reindeer",
+        "id": 118
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/15904?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 15904
+      },
+      "id": 4306538
+    },
+    {
+      "species": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/pet/120?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Winter's Little Helper",
+        "id": 120
+      },
+      "level": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "stats": {
+        "breed_id": 0,
+        "health": 100,
+        "power": 0,
+        "speed": 0
+      },
+      "creature_display": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/creature-display/15663?namespace=static-1.60.1_70399-forever-us"
+        },
+        "id": 15663
+      },
+      "id": 4306541
     }
   ],
   "unlocked_battle_pet_slots": 0

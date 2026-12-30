@@ -4,8 +4,8 @@
       "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/statistics?namespace=profile-forever-us"
     }
   },
-  "health": 1212,
-  "power": 2706,
+  "health": 1278,
+  "power": 2832,
   "power_type": {
     "key": {
       "href": "https://us.api.blizzard.com/data/wow/power-type/0?namespace=static-1.60.1_70399-forever-us"
@@ -19,24 +19,24 @@
     "rating_normalized": 0
   },
   "strength": {
-    "base": 24,
-    "effective": 27
+    "base": 25,
+    "effective": 28
   },
   "agility": {
     "base": 26,
     "effective": 33
   },
   "intellect": {
-    "base": 76,
-    "effective": 145
+    "base": 78,
+    "effective": 152
   },
   "stamina": {
-    "base": 34,
-    "effective": 61
+    "base": 35,
+    "effective": 64
   },
   "melee_crit": {
     "rating_bonus": 0,
-    "value": 2.4819002,
+    "value": 2.3219001,
     "rating_normalized": 0
   },
   "melee_haste": {
@@ -64,31 +64,31 @@
     "value": 0,
     "rating_normalized": 0
   },
-  "attack_power": 17,
-  "main_hand_damage_min": 38.52143,
-  "main_hand_damage_max": 56.52143,
+  "attack_power": 18,
+  "main_hand_damage_min": 38.728573,
+  "main_hand_damage_max": 56.728573,
   "main_hand_speed": 2.9,
-  "main_hand_dps": 16.3867,
-  "off_hand_damage_min": 1.7142859,
-  "off_hand_damage_max": 1.7142859,
+  "main_hand_dps": 16.458128,
+  "off_hand_damage_min": 1.7857144,
+  "off_hand_damage_max": 1.7857144,
   "off_hand_speed": 2,
-  "off_hand_dps": 0.8571429,
-  "spell_power": 98,
+  "off_hand_dps": 0.8928572,
+  "spell_power": 97,
   "spell_penetration": 0,
   "spell_crit": {
     "rating_bonus": 0,
-    "value": 4.4195,
+    "value": 4.4863997,
     "rating_normalized": 0
   },
   "mana_regen": 88,
   "mana_regen_combat": 0,
   "armor": {
     "base": 0,
-    "effective": 370
+    "effective": 376
   },
   "dodge": {
     "rating_bonus": 0,
-    "value": 4.7619,
+    "value": 4.7219,
     "rating_normalized": 0
   },
   "parry": {
@@ -103,7 +103,7 @@
   },
   "ranged_crit": {
     "rating_bonus": 0,
-    "value": 4.6419,
+    "value": 4.6819,
     "rating_normalized": 0
   },
   "ranged_haste": {
@@ -126,12 +126,12 @@
     "slug": "rommoirak-bombadil"
   },
   "spirit": {
-    "base": 80,
-    "effective": 91
+    "base": 81,
+    "effective": 92
   },
   "defense": {
-    "base": 176,
-    "effective": 176
+    "base": 180,
+    "effective": 180
   },
   "fire_resistance": {
     "base": 0,
@@ -160,7 +160,7 @@
   "expertise": 0,
   "off_hand_expertise": 0,
   "armor_penetration": 0,
-  "spell_healing": 98,
+  "spell_healing": 97,
   "melee_hit": {
     "rating_bonus": 0,
     "value": 0,

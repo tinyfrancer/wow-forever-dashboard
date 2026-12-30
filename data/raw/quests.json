@@ -16,6 +16,41 @@
   "in_progress": [
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95143?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Finding Tan'jani",
+      "id": 95143
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95144?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Overseas Delivery",
+      "id": 95144
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/213?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Hostile Takeover",
+      "id": 213
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/605?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Singing Blue Shards",
+      "id": 605
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/189?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Bloodscalp Ears",
+      "id": 189
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/518?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Crown of Will",
@@ -23,10 +58,10 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/338?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/94290?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "The Green Hills of Stranglethorn",
-      "id": 338
+      "name": "Craftsman's Writ: Mechanical Repair Kit",
+      "id": 94290
     },
     {
       "key": {
@@ -44,10 +79,17 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/677?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/568?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Call to Arms",
-      "id": 677
+      "name": "The Defense of Grom'gol",
+      "id": 568
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/638?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Trollbane",
+      "id": 638
     },
     {
       "key": {
@@ -58,10 +100,24 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/671?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/678?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Foul Magics",
-      "id": 671
+      "name": "Call to Arms",
+      "id": 678
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/570?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Mok'thardin's Enchantment",
+      "id": 570
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/701?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Guile of the Raptor",
+      "id": 701
     },
     {
       "key": {
@@ -72,6 +128,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/582?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Headhunting",
+      "id": 582
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/1089?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Den",
@@ -79,38 +142,31 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1136?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/1116?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Frostmaw",
-      "id": 1136
+      "name": "Dream Dust in the Swamp",
+      "id": 1116
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/92434?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/92519?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Blood in the Streets",
-      "id": 92434
+      "name": "Ward Restocking",
+      "id": 92519
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1164?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/577?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "To Steal From Thieves",
-      "id": 1164
+      "name": "Some Assembly Required",
+      "id": 577
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/672?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/97453?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Raising Spirits",
-      "id": 672
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1366?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Centaur Bounty",
-      "id": 1366
+      "name": "Weed Whacked",
+      "id": 97453
     },
     {
       "key": {
@@ -121,24 +177,17 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1112?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/1182?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Parts for Kravel",
-      "id": 1112
+      "name": "Goblin Sponsorship",
+      "id": 1182
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/1482?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/596?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "The Corrupter",
-      "id": 1482
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/6142?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Clam Bait",
-      "id": 6142
+      "name": "Bloody Bone Necklaces",
+      "id": 596
     },
     {
       "key": {
@@ -153,20 +202,6 @@
       },
       "name": "Amongst the Ruins",
       "id": 6921
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/6143?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Other Fish to Fry",
-      "id": 6143
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/6027?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Book of the Ancients",
-      "id": 6027
     },
     {
       "key": {
@@ -191,10 +226,10 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/79624?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/79677?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Anyone Can Cook",
-      "id": 79624
+      "name": "A Quick Grocery Run",
+      "id": 79677
     },
     {
       "key": {
@@ -216,6 +251,20 @@
       },
       "name": "A Conqueror's Crown",
       "id": 92743
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/96984?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Heart of Disruption",
+      "id": 96984
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95141?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Report to Rog'mar",
+      "id": 95141
     },
     {
       "key": {

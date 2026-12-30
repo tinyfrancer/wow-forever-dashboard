@@ -117,6 +117,22 @@
       "zone": "Stranglethorn Vale",
       "xp": 1300
     },
+    "189": {
+      "name": "Bloodscalp Ears",
+      "zone": "Stranglethorn Vale",
+      "xp": 2050,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 100
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -500
+        }
+      ]
+    },
     "190": {
       "name": "Panther Mastery",
       "zone": "Stranglethorn Vale",
@@ -145,6 +161,21 @@
         {
           "name": "Bloodsail Buccaneers",
           "value": -250
+        }
+      ]
+    },
+    "213": {
+      "name": "Hostile Takeover",
+      "zone": "Stranglethorn Vale",
+      "xp": 2800,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 100
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -500
         }
       ]
     },
@@ -1394,11 +1425,50 @@
         }
       ]
     },
+    "568": {
+      "name": "The Defense of Grom'gol",
+      "zone": "Stranglethorn Vale",
+      "xp": 2800,
+      "money": 4000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "570": {
+      "name": "Mok'thardin's Enchantment",
+      "zone": "Stranglethorn Vale",
+      "xp": 2150,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
     "575": {
       "name": "Supply and Demand",
       "zone": "Stranglethorn Vale",
       "xp": 1250,
       "money": 2200,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 100
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -500
+        }
+      ]
+    },
+    "577": {
+      "name": "Some Assembly Required",
+      "zone": "Stranglethorn Vale",
+      "xp": 1400,
+      "money": 3000,
       "reputations": [
         {
           "name": "Booty Bay",
@@ -1421,6 +1491,17 @@
         }
       ]
     },
+    "582": {
+      "name": "Headhunting",
+      "zone": "Stranglethorn Vale",
+      "xp": 2100,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
     "583": {
       "name": "Welcome to the Jungle",
       "zone": "Stranglethorn Vale",
@@ -1435,6 +1516,44 @@
         {
           "name": "Undercity",
           "value": 50
+        }
+      ]
+    },
+    "596": {
+      "name": "Bloody Bone Necklaces",
+      "zone": "Stranglethorn Vale",
+      "xp": 2100,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 100
+        }
+      ]
+    },
+    "605": {
+      "name": "Singing Blue Shards",
+      "zone": "Stranglethorn Vale",
+      "xp": 2750,
+      "money": 3500,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 100
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -500
+        }
+      ]
+    },
+    "638": {
+      "name": "Trollbane",
+      "zone": "Stranglethorn Vale",
+      "xp": 700,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 25
         }
       ]
     },
@@ -1471,6 +1590,28 @@
         }
       ]
     },
+    "674": {
+      "name": "Raising Spirits",
+      "zone": "Arathi Highlands",
+      "xp": 270,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "675": {
+      "name": "Raising Spirits",
+      "zone": "Arathi Highlands",
+      "xp": 270,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
     "676": {
       "name": "The Hammer May Fall",
       "zone": "Hillsbrad Foothills",
@@ -1487,6 +1628,28 @@
       "name": "Call to Arms",
       "zone": "Arathi Highlands",
       "xp": 2550,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "678": {
+      "name": "Call to Arms",
+      "zone": "Arathi Highlands",
+      "xp": 2850,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
+        }
+      ]
+    },
+    "701": {
+      "name": "Guile of the Raptor",
+      "zone": "Arathi Highlands",
+      "xp": 2850,
       "reputations": [
         {
           "name": "Orgrimmar",
@@ -3296,6 +3459,22 @@
       "xp": 1400,
       "money": 2000
     },
+    "1114": {
+      "name": "Delivery to the Gnomes",
+      "zone": "Thousand Needles",
+      "xp": 700,
+      "money": 1000
+    },
+    "1115": {
+      "name": "The Rumormonger",
+      "zone": "Thousand Needles",
+      "xp": 1400
+    },
+    "1116": {
+      "name": "Dream Dust in the Swamp",
+      "zone": "Thousand Needles",
+      "xp": 3500
+    },
     "1130": {
       "name": "Melor Sends Word",
       "zone": "Thunder Bluff"
@@ -3509,6 +3688,22 @@
       "name": "Goblin Sponsorship",
       "zone": "Thousand Needles",
       "xp": 290
+    },
+    "1182": {
+      "name": "Goblin Sponsorship",
+      "zone": "Thousand Needles",
+      "xp": 2850,
+      "money": 4000,
+      "reputations": [
+        {
+          "name": "Booty Bay",
+          "value": 100
+        },
+        {
+          "name": "Bloodsail Buccaneers",
+          "value": -500
+        }
+      ]
     },
     "1184": {
       "name": "Parts of the Swarm",
@@ -3770,6 +3965,11 @@
           "value": 25
         }
       ]
+    },
+    "1484": {
+      "name": "The Corrupter",
+      "zone": "Desolace",
+      "xp": 270
     },
     "1486": {
       "name": "Deviate Hides",
@@ -4634,6 +4834,12 @@
         }
       ]
     },
+    "6161": {
+      "name": "Claim Rackmore's Treasure!",
+      "zone": "Desolace",
+      "xp": 2800,
+      "money": 11500
+    },
     "6282": {
       "name": "Harpies Threaten",
       "zone": "Stonetalon Mountains",
@@ -5211,6 +5417,27 @@
         }
       ]
     },
+    "8744": {
+      "name": "A Carefully Wrapped Present",
+      "category": "Seasonal"
+    },
+    "8767": {
+      "name": "A Gently Shaken Gift",
+      "category": "Seasonal"
+    },
+    "8768": {
+      "name": "A Gaily Wrapped Present",
+      "category": "Seasonal"
+    },
+    "8803": {
+      "name": "A Festive Gift",
+      "category": "Seasonal"
+    },
+    "8828": {
+      "name": "Winter's Presents",
+      "category": "Seasonal",
+      "xp": 10
+    },
     "78127": {
       "name": "The Dalaran Digest",
       "category": "Special",
@@ -5269,6 +5496,12 @@
       "name": "Anyone Can Cook",
       "zone": "Arathi Highlands",
       "xp": 1550
+    },
+    "79677": {
+      "name": "A Quick Grocery Run",
+      "zone": "Arathi Highlands",
+      "xp": 3150,
+      "money": 5000
     },
     "79947": {
       "name": "Geomancy: The Stone-Cold Truth",
@@ -5591,6 +5824,12 @@
         }
       ]
     },
+    "92519": {
+      "name": "Ward Restocking",
+      "zone": "Arathi Highlands",
+      "xp": 2800,
+      "money": 2000
+    },
     "92528": {
       "name": "Among the Faithful",
       "zone": "Zephras Isle",
@@ -5849,6 +6088,18 @@
         {
           "name": "Ratchet",
           "value": 150
+        }
+      ]
+    },
+    "92707": {
+      "name": "The Giant in the Den",
+      "zone": "Arathi Highlands",
+      "xp": 3300,
+      "money": 6500,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 100
         }
       ]
     },
@@ -6335,6 +6586,20 @@
         }
       ]
     },
+    "94290": {
+      "name": "Craftsman's Writ: Mechanical Repair Kit",
+      "zone": "Crafting",
+      "reputations": [
+        {
+          "name": "Azeroth Commerce Authority",
+          "value": 225
+        },
+        {
+          "name": "Durotar Supply and Logistics",
+          "value": 225
+        }
+      ]
+    },
     "94411": {
       "name": "Meddlesome Mages",
       "zone": "Zephras Isle",
@@ -6516,6 +6781,39 @@
       "name": "The Fate of a Loved One",
       "zone": "Zephras Isle",
       "xp": 875
+    },
+    "95141": {
+      "name": "Report to Rog'mar",
+      "zone": "Stranglethorn Vale",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 75
+        }
+      ]
+    },
+    "95143": {
+      "name": "Finding Tan'jani",
+      "zone": "Arathi Highlands",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 10
+        }
+      ]
+    },
+    "95144": {
+      "name": "Overseas Delivery",
+      "zone": "Tanaris",
+      "xp": 290,
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 75
+        }
+      ]
     },
     "95189": {
       "name": "Crest of Lordaeron",
@@ -7015,6 +7313,12 @@
         }
       ]
     },
+    "96984": {
+      "name": "Heart of Disruption",
+      "zone": "City of Dalaran",
+      "type": "Dungeon",
+      "xp": 9400
+    },
     "97003": {
       "name": "Chol'aruk the Ravener",
       "zone": "The Barrens",
@@ -7210,6 +7514,11 @@
       "xp": 2750,
       "money": 1800
     },
+    "97453": {
+      "name": "Weed Whacked",
+      "zone": "Stranglethorn Vale",
+      "xp": 1450
+    },
     "97485": {
       "name": "Traditions of the Bluff",
       "zone": "Thunder Bluff",
@@ -7230,6 +7539,18 @@
       "reputations": [
         {
           "name": "Thunder Bluff",
+          "value": 100
+        }
+      ]
+    },
+    "97539": {
+      "name": "Silky Sutures",
+      "zone": "Arathi Highlands",
+      "xp": 2800,
+      "money": 4000,
+      "reputations": [
+        {
+          "name": "Orgrimmar",
           "value": 100
         }
       ]
@@ -7783,6 +8104,10 @@
           "value": 100
         }
       ]
+    },
+    "99145": {
+      "name": "A Winter Veil Gift",
+      "category": "Seasonal"
     },
     "99152": {
       "name": "As Above, So Below",

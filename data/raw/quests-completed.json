@@ -709,6 +709,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/99145?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Winter Veil Gift",
+      "id": 99145
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/829?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Neeru Fireblade",
@@ -734,6 +741,13 @@
       },
       "name": "Carved Centaur Totems",
       "id": 93225
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/677?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Call to Arms",
+      "id": 677
     },
     {
       "key": {
@@ -797,6 +811,13 @@
       },
       "name": "Wand to Bethor",
       "id": 491
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/674?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Raising Spirits",
+      "id": 674
     },
     {
       "key": {
@@ -916,6 +937,20 @@
       },
       "name": "Harpy Lieutenants",
       "id": 875
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/675?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Raising Spirits",
+      "id": 675
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/671?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Foul Magics",
+      "id": 671
     },
     {
       "key": {
@@ -1696,6 +1731,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1136?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Frostmaw",
+      "id": 1136
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/959?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Trouble at the Docks",
@@ -1738,10 +1780,24 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92434?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Blood in the Streets",
+      "id": 92434
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/837?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Encroachment",
       "id": 837
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8768?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Gaily Wrapped Present",
+      "id": 8768
     },
     {
       "key": {
@@ -1756,6 +1812,13 @@
       },
       "name": "Kolkar Leaders",
       "id": 850
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1164?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "To Steal From Thieves",
+      "id": 1164
     },
     {
       "key": {
@@ -1784,6 +1847,13 @@
       },
       "name": "Further Instructions",
       "id": 1094
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8767?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Gently Shaken Gift",
+      "id": 8767
     },
     {
       "key": {
@@ -1885,6 +1955,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1115?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Rumormonger",
+      "id": 1115
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/876?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Serena Bloodfeather",
@@ -1980,6 +2057,13 @@
       },
       "name": "The Sacred Flame",
       "id": 1195
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/672?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Raising Spirits",
+      "id": 672
     },
     {
       "key": {
@@ -2106,6 +2190,13 @@
       },
       "name": "The Hidden Niche",
       "id": 461
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1366?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Centaur Bounty",
+      "id": 1366
     },
     {
       "key": {
@@ -2438,6 +2529,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1112?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Parts for Kravel",
+      "id": 1112
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/757?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Rite of Strength",
@@ -2522,6 +2620,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1482?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Corrupter",
+      "id": 1482
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/1159?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Test of Lore",
@@ -2547,6 +2652,20 @@
       },
       "name": "Leaders of the Fang",
       "id": 914
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1484?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Corrupter",
+      "id": 1484
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1114?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Delivery to the Gnomes",
+      "id": 1114
     },
     {
       "key": {
@@ -2736,6 +2855,13 @@
       },
       "name": "Investigate the Alchemist Shop",
       "id": 1960
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6142?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Clam Bait",
+      "id": 6142
     },
     {
       "key": {
@@ -2984,6 +3110,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6161?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Claim Rackmore's Treasure!",
+      "id": 6161
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/6383?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Ashenvale Hunt",
@@ -3089,6 +3222,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8828?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Winter's Presents",
+      "id": 8828
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/7321?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Soothing Turtle Bisque",
@@ -3191,6 +3331,20 @@
       },
       "name": "Wind Rider",
       "id": 4767
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6143?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Other Fish to Fry",
+      "id": 6143
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6027?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Book of the Ancients",
+      "id": 6027
     },
     {
       "key": {
@@ -3404,6 +3558,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8744?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Carefully Wrapped Present",
+      "id": 8744
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/96821?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Legging It",
@@ -3471,6 +3632,13 @@
       },
       "name": "A Smokywood Pastures' Thank You!",
       "id": 6984
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8803?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Festive Gift",
+      "id": 8803
     },
     {
       "key": {
@@ -3625,6 +3793,13 @@
       },
       "name": "Eagle's Fist",
       "id": 79975
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/79624?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Anyone Can Cook",
+      "id": 79624
     },
     {
       "key": {
@@ -4650,10 +4825,24 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92707?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Giant in the Den",
+      "id": 92707
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/97292?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Unending Torment",
       "id": 97292
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97539?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Silky Sutures",
+      "id": 97539
     },
     {
       "key": {

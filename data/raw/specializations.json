@@ -115,7 +115,7 @@
                   "name": "Pyroblast",
                   "id": 11366
                 },
-                "description": "Hurls an immense fiery boulder that causes 225 to 266 Fire damage and an additional 111 Fire damage over 12 sec.",
+                "description": "Hurls an immense fiery boulder that causes 219 to 252 Fire damage and an additional 110 Fire damage over 12 sec.",
                 "cast_time": "6 sec cast",
                 "power_cost": "125 Mana",
                 "range": "35 yd range"
@@ -179,7 +179,7 @@
                   "name": "Blast Wave",
                   "id": 11113
                 },
-                "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 167 to 198 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
+                "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 168 to 200 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
                 "cast_time": "Instant",
                 "power_cost": "215 Mana",
                 "cooldown": "45 sec cooldown"
@@ -196,15 +196,15 @@
                   "name": "Fire Power",
                   "id": 11124
                 },
-                "description": "Increases the damage done by your Fire spells by 1% per your Fire effects on the target, up to a maximum increase of 4%. Effects which mix multiple schools of magic do not qualify.",
+                "description": "Increases the damage done by your Fire spells by 2% per your Fire effects on the target, up to a maximum increase of 8%. Effects which mix multiple schools of magic do not qualify.",
                 "cast_time": "Passive",
                 "power_cost": null
               },
-              "talent_rank": 1
+              "talent_rank": 2
             }
           ],
           "specialization_name": "Fire",
-          "spent_points": 26
+          "spent_points": 27
         },
         {
           "specialization": {

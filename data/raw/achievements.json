@@ -960,8 +960,8 @@
           },
           {
             "id": 127335,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 127336,
@@ -970,8 +970,8 @@
           },
           {
             "id": 127337,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 127338,
@@ -985,8 +985,8 @@
           },
           {
             "id": 127340,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 127341,
@@ -1010,13 +1010,13 @@
           },
           {
             "id": 127345,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 127346,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 127347,
@@ -1025,8 +1025,8 @@
           },
           {
             "id": 127348,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           }
         ]
       }
@@ -2227,8 +2227,8 @@
           },
           {
             "id": 127012,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 127013,
@@ -2249,6 +2249,122 @@
             "id": 127016,
             "amount": 1,
             "is_completed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 851,
+      "achievement": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement/851?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Explore Tanaris",
+        "id": 851
+      },
+      "criteria": {
+        "id": 123940,
+        "is_completed": false,
+        "child_criteria": [
+          {
+            "id": 123941,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123942,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123943,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123944,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123945,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123946,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123947,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123948,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123949,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123950,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123951,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123952,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123953,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123954,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123955,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123956,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123957,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123958,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 123959,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 123960,
+            "amount": 0,
+            "is_completed": false
           }
         ]
       }
