@@ -585,7 +585,7 @@ function skills(d) {
 function fortyList(d) {
   const c = d.character, mark = memory.read("forty", { done: {}, gold: "" });
   const riding = c.honored.length ? 90 : 100, portals = 3, need = riding + portals;
-  const wear = d.craft.upgrades.filter((u) => u.needs === 40).map((u) => u.name);
+  const wear = d.craft.upgrades.filter((u) => u.from === 40).map((u) => u.name);
   const moon = d.craft.sell.find((x) => x.name === "Mooncloth");
   const items = [
     ["ride", "Learn to ride in Brill", `Velma Warnam teaches it${c.honored.length ? `, with 10% off for your standing with ${c.honored.join(" and ")}` : ""}. Your first horse is included.`, `${riding}g`],
