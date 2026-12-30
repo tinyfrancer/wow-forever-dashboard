@@ -643,7 +643,7 @@ function skills(d) {
   };
   const both = d.craft.both ?? [];
   return [
-    planned.length ? h("p.lead-in", "Taking all your crafts to 300: about ", h("b.coin.num", tidy(planned.reduce((v, x) => v + Math.max(0, spent(x.plan)), 0)))) : h("p.note", { style: "margin-bottom:.7rem" }, "The plan to 300 needs auction prices from the last twelve hours, and there are none right now. It comes back with the next good update."),
+    planned.length ? h("p.lead-in", "Taking all your crafts to 300: about ", h("b.coin.num", tidy(planned.reduce((v, x) => v + Math.max(0, spent(x.plan)), 0)))) : h("p.note", { style: "margin-bottom:.7rem" }, d.craft.at ? "The recipe list couldn't be read at the last update, so there's no plan to 300 right now. It comes back with the next good update." : "The plan to 300 needs auction prices from the last twelve hours, and there are none right now. It comes back with the next good update."),
     planned.length && Date.now() - at > HALF_DAY ? h("p.note.todo", `These prices are ${n((Date.now() - at) / 36e5)} hours old, so check before you buy.`) : null,
     h("div.rows.plans", d.skills.map(one)),
     both.length ? [h("h3.sub", "Skill and gold together"), h("ul.rows.two", both.slice(0, 4).map((x) => h("li.row", h("div", h("b", link("item", x.item, x.name)), h("small", `${x.chance >= 1 ? "Always a point" : `A point ${Math.round(x.chance * 100)}% of the time`} in ${x.skill}${x.cooldown > 86400 ? `, one every ${Math.round(x.cooldown / 86400)} days` : ""}`)), h("span.r", h("span.coin.num", `+${money(x.gain)}`), h("small.num", `${n(x.listings)} up now`)))))] : null,
