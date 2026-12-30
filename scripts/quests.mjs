@@ -1,27 +1,32 @@
 // Works out which quests this character can take around their level, and where each part of them is.
+// It also keeps the Loremaster book: every quest this character could ever finish, and what stands in the way.
 // The quest list is QuestieDB (github.com/Questie/QuestieDB), read fresh into cache/, which is not
 // committed: only the character's own route ends up on the page. If anything here fails, the page
 // is built without a route.
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { list, object, parseLua } from "./lib/lua.mjs";
 import { DUNGEON_LEVELS } from "./lib/dungeons.mjs";
+import { notInGame } from "./lib/hidden.mjs";
+import { ledger } from "./lib/ledger.mjs";
 import { goalFor, ZONES } from "./lib/route.mjs";
 
 const SOURCE = "https://raw.githubusercontent.com/Questie/QuestieDB/master/";
+const QUESTIE = "https://raw.githubusercontent.com/Questie/Questie/master/Database/Corrections/"; // which quests aren't in the game
 const CACHE = new URL("../cache/questiedb/", import.meta.url);
 const OUT = new URL("../cache/quests.json", import.meta.url);
+const BOOK = new URL("../cache/ledger.json", import.meta.url);
 const FOREVER = "src/corrections/Forever/";
 const ENUM = "src/corrections/enum/";
 const load = async (name) => JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 
 // Each file is downloaded once a day. If that fails, yesterday's copy will do.
-async function read(path) {
+async function read(path, source = SOURCE) {
   const file = new URL(path, CACHE);
   const saved = await stat(file).then((s) => s.mtime.toISOString().slice(0, 10), () => null);
   if (saved === new Date().toISOString().slice(0, 10)) return readFile(file, "utf8");
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(SOURCE + path, { signal: AbortSignal.timeout(30000) });
+      const res = await fetch(source + path, { signal: AbortSignal.timeout(30000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       await mkdir(new URL(".", file), { recursive: true });
@@ -42,13 +47,13 @@ const tableAt = (src, marker, env, from = 0) => {
   return parseLua(src, env, src.indexOf("{", at));
 };
 
-await rm(OUT, { force: true });
+await Promise.all([OUT, BOOK].map((f) => rm(f, { force: true })));
 const [profile, completed, inLog, reputation, professions, questRef] = await Promise.all(
   ["raw/profile", "raw/quests-completed", "raw/quests", "raw/reputations", "raw/professions", "ref/quests"].map(load));
 const level = profile.level;
-const goal = goalFor(level);
+const goal = goalFor(level) ?? level;
 const horde = profile.faction.type === "HORDE";
-if (!goal || !horde) { console.log("No route: only for the Horde, below level 60"); process.exit(0); }
+if (!horde) { console.log("No quests: this only knows the Horde's side"); process.exit(0); }
 const done = new Set(completed.quests.map((q) => q.id));
 const log = new Set((inLog.in_progress ?? []).map((q) => q.id));
 const standing = Object.fromEntries((reputation.reputations ?? []).map((r) => [r.faction.id, r.standing.raw]));
@@ -308,8 +313,29 @@ for (const e of [...npcs.values(), ...objects.values()]) {
 const goods = (await load("ref/goods").catch(() => ({ entries: {} }))).entries;
 const sold = Object.keys(goods).map(Number).filter((id) => list(items.get(id)?.vendors).some((v) => npcs.get(v)?.friendlyToFaction !== (horde ? "A" : "H")));
 await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
-await writeFile(OUT, JSON.stringify({
+if (goal > level) await writeFile(OUT, JSON.stringify({
   character: profile.id, level, goal, sold, quests: result,
   shapes: Object.fromEntries(Object.entries(shapes).map(([z, b]) => [z, Buffer.from(b).toString("base64")])),
 }));
 console.log(`QuestieDB: ${quests.size} quests read, ${result.length} matter between level ${level} and ${goal}`);
+
+// ---------- the Loremaster book ----------
+// Losing this must not cost the route, so it stands on its own.
+try {
+  const [blacklist, phases, traces] = await Promise.all([read("QuestieQuestBlacklist.lua", QUESTIE), read("ContentPhases/Forever.lua", QUESTIE), read(`${FOREVER}traces/foreverQuestTraces.lua`)]);
+  const holidays = await Promise.all(["Brewfest", "ChildrensWeek", "DarkmoonFaire", "DayOfTheDead", "HallowsEnd", "HarvestFestival", "LoveIsInTheAir", "LunarFestival", "Midsummer", "Noblegarden", "PilgrimsBounty", "WinterVeil"]
+    .map((f) => read(`Holidays/quests/${f}.lua`, QUESTIE)));
+  const met = new Set([...worth.keys(), ...[...traces.matchAll(/^\s*\[(\d+)\] = \{/gm)].map((m) => +m[1])]);
+  if (met.size < 4000) throw new Error(`only ${met.size} quests seen by players`);
+  const book = ledger({
+    quests, npcs, objects, worth, met, hidden: notInGame(blacklist, phases), done, log, level, standing, skill, myRace, myClass, horde,
+    festive: new Set(holidays.flatMap((f) => [...f.matchAll(/eventQuests, \{"[^"]+", (\d+)/g)].map((m) => +m[1]))),
+    allows, starters, zoneOf, areaName, sortKeys, HOLIDAYS, classKeys, dungeonOf, parts, place, spawns, items,
+    factions: Object.fromEntries(Object.entries(names.factionIDs).map(([k, v]) => [v, k])),
+    factionNames: Object.fromEntries((reputation.reputations ?? []).map((r) => [r.faction.id, r.faction.name])),
+  });
+  await writeFile(BOOK, JSON.stringify({ character: profile.id, level, ...book }));
+  console.log(`Loremaster: ${book.done} done, ${book.left} left, ${book.gone.length} gone for good`);
+} catch (err) {
+  console.error("No Loremaster book:", err.message);
+}

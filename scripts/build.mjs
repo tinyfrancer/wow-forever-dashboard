@@ -2,6 +2,7 @@
 // Runs without network access, so you can run it locally: node scripts/build.mjs
 import { readFile, writeFile } from "node:fs/promises";
 import { costs, dungeons, legacy, toSell, upgrades } from "./lib/extras.mjs";
+import { DUNGEON_LEVELS, DUNGEON_NOTES, EASY_ALONE, LAST_BOSS, TRY_ALONE } from "./lib/dungeons.mjs";
 import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
@@ -202,6 +203,22 @@ const points = legacy(achRef, achievements.achievements ?? [], { level, skills, 
 const groupQuests = nearby.quests.map((q) => ({ ...q, now: questXp(q.xp, q.lvl, level) }));
 const delves = dungeons(groupQuests, points.spelunker, level);
 
+// ---------- the Loremaster book ----------
+// From scripts/quests.mjs, in a file of its own: the page fetches it when its tab is opened.
+const book = await load("../cache/ledger", {});
+const lore = book.character === profile.id && book.level === level ? book : null;
+if (lore) {
+  for (const g of lore.groups) {
+    if (g.kind !== "dungeon") continue;
+    const [low, high, where] = DUNGEON_LEVELS[g.name], boss = LAST_BOSS[g.name];
+    Object.assign(g, { low, high, where, note: DUNGEON_NOTES[g.name] });
+    if (boss) Object.assign(g, { boss, tryAt: boss + TRY_ALONE, easyAt: boss + EASY_ALONE });
+  }
+  const mine = new Set(lore.groups.map((g) => g.name));
+  lore.none = Object.entries(DUNGEON_LEVELS).filter(([name, [low]]) => !mine.has(name) && low <= level).map(([name]) => name);
+}
+await writeFile(new URL("../site/lore.json", import.meta.url), JSON.stringify(lore));
+
 const counters = {};
 (function walk(list) {
   for (const c of list ?? []) {
@@ -254,6 +271,7 @@ const out = {
   craft,
   legacy: { earned: points.earned, next: points.next.map(({ missing, ...a }) => a) },
   dungeons: delves,
+  lore: lore && { done: lore.done, left: lore.left },
   corrected: nearby.quests.length > 0,
   places,
   close,

@@ -65,7 +65,7 @@ header img { position: absolute; right: -10px; bottom: 0; width: 640px; height: 
 .xp u { position: absolute; inset-block: 0; width: 1px; background: #1d152999; }
 
 /* ---------- getting around ---------- */
-nav { position: fixed; z-index: 5; inset: auto 0 0; height: var(--bar); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--pit); border-top: 1px solid var(--seam); display: grid; grid-template-columns: repeat(5, 1fr); }
+nav { position: fixed; z-index: 5; inset: auto 0 0; height: var(--bar); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--pit); border-top: 1px solid var(--seam); display: grid; grid-template-columns: repeat(6, 1fr); }
 nav button { display: grid; justify-items: center; align-content: center; gap: 1px; color: var(--ash); font-size: .9375rem; line-height: 1.1; }
 nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 nav button[aria-selected=true] { color: var(--plague); font-weight: 600; box-shadow: inset 0 3px 0 var(--plague); }
@@ -138,6 +138,9 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .barred { padding-bottom: .55rem; } .barred .row { min-height: 42px; padding-bottom: .3rem; }
 .bar i { display: block; height: 100%; background: var(--violet); }
 .bar.full i { background: var(--plague); }
+.zone { position: relative; } .zone > summary { padding-bottom: .85rem; } .zone > summary > div > .bar { position: absolute; left: 0; right: 0; margin-top: .25rem; height: 5px; }
+.tome { margin-bottom: 1rem; } .tome .bar { height: 12px; margin: .55rem 0 .5rem; }
+.quests li { padding: .3rem 0; align-items: baseline; } .quests li > div { flex: 1; } .quests li > .num { flex: none; } .quests .note { font-size: 1.0313rem; line-height: 1.24; }
 
 /* ---------- the level 40 list ---------- */
 .tick { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .2rem .6rem; align-items: center; min-height: 52px; padding: .45rem 0; cursor: pointer; }
@@ -237,6 +240,7 @@ const WINTER_VEIL_ENDS = Date.parse("2027-01-02T06:00:00-05:00");
 const ICONS = {
   Route: ["M5 20c0-6 14-4 14-10", "M19 10a3.5 3.5 0 1 0-3.5-3.6C15.500 8.600 19 12 19 12", "M5 20m-1.600 0a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0"],
   Quests: ["M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z", "M6 4a2 2 0 0 0-2 2v2h2", "M12.500 8v5", "M12.500 16v.1"],
+  Lore: ["M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z", "M12 6.500V20"],
   Craft: ["M20 4 9 15", "M9 15c-1.500-1-3.500-.5-4 1.500S5.500 20 7 20s3-1.500 2-5", "M20 4c-1.500 0-3 1-3.500 2.500S18 8 20 4", "M13 14c3 0 5 2 7 5"],
   Goals: ["M12 3a7 7 0 0 1 7 7c0 2.500-1.300 4-2.500 5v3.500h-9V15C6.300 14 5 12.500 5 10a7 7 0 0 1 7-7z", "M9.300 10.500v.1", "M14.700 10.500v.1", "M12 13.500v1", "M10.500 18.500V21", "M13.500 18.500V21"],
   Hero: ["M4 17h16", "M6 17 10.500 4l5 3.500L14 9l4 8", "M8.500 13h7"],
@@ -422,6 +426,125 @@ function dungeonNights(d) {
     fits.length ? [h("h3.sub", "At your level, with no quest for them yet"), h("div.rows.two", fits.map(line))] : null];
 }
 
+// ---------- every quest there is ----------
+// The book is a file of its own, fetched the first time its tab opens.
+let book;
+const lore = (draw) => (d) => {
+  const root = h("div", h("p.note", { role: "status" }, "Opening the book."));
+  book ??= fetch("lore.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.status; return r.json(); });
+  book.then((b) => root.replaceChildren(...(b ? [draw(b, d)].flat(4).filter(Boolean) : [h("p.note", "The quest list couldn't be read at the last update, so the book is closed. Try again after the next one.")])))
+    .catch(() => { book = null; root.replaceChildren(h("p.note", "The quest list did not load. Open another tab and come back to try again.")); });
+  return root;
+};
+const spot = (q, here) => q.x == null ? "" : `${q.zone && q.zone !== here ? `${q.zone}, ` : ""}around ${Math.round(q.x)}, ${Math.round(q.y)}`;
+const giver = (q, here) => {
+  const at = spot(q, here);
+  if (q.how === "book") return at ? `Lying in ${at.replace(", around", " around")}` : "";
+  if (!q.from) return "";
+  const who = { drop: `Drops from ${q.from}`, item: `Starts from ${q.from}`, object: `From the ${q.from.replace(/^the /i, "")}` }[q.how] ?? `From ${q.from}`;
+  return at ? `${who}, ${at}` : who;
+};
+const sentence = (...parts) => parts.filter(Boolean).map((p) => (/[.!?]$/.test(p) ? p : `${p}.`)).join(" ");
+const status = (q, here) => ({
+  log: () => "In your log", open: () => giver(q, here), level: () => sentence(`From level ${q.why}`, giver(q, here)),
+  after: () => (/^\d+ library/.test(q.why) ? `Needs ${q.why}` : `After ${q.why}`), rep: () => `Needs ${q.why}`, skill: () => sentence(`Needs ${q.why}`, giver(q, here)),
+})[q.s]();
+const entry = (q, here, extra) => h("li", h("div", link("quest", q.id, q.name), h("p.note", status(q, here), extra)), h("span.num", q.elite ? `Elite, ${q.lvl}` : `Level ${q.lvl}`));
+// A long list opens a screenful at a time.
+function longList(items, line, step = 8) {
+  const ul = h("ul.quests", items.slice(0, step).map(line));
+  let shown = step;
+  const more = h("button.text", { onclick: () => { const next = items.slice(shown, shown + 25).map(line); ul.append(...next); shown += 25; label(); next[0]?.querySelector("a")?.focus({ preventScroll: true }); } });
+  const label = () => { more.textContent = `Show ${Math.min(25, items.length - shown)} more`; more.hidden = shown >= items.length; };
+  label();
+  return items.length > step ? [ul, more] : ul;
+}
+const levelNow = (d) => (d.character.level === 39 ? 40 : d.character.level); // at 39, plan for 40
+
+function byZone(b, d) {
+  const total = b.done + b.left, share = (g) => g.done / (g.done + g.quests.length);
+  const ready = (g) => g.quests.filter((q) => q.s === "log" || q.s === "open").length;
+  const middle = (g) => g.quests[Math.floor(g.quests.length / 2)]?.lvl ?? 0;
+  // A zone's list is only built when its row is opened.
+  const line = (g) => {
+    const held = g.quests.filter((q) => q.s === "log").length, open = ready(g) - held;
+    const e = h("details.zone", h("summary",
+      h("div", h("b", g.name), h("small", [`${n(g.quests.length)} left`, held && `${held} in your log`, open && `${open} open now`].filter(Boolean).join(", ")), bar(share(g))),
+      h("span.r.num", `${n(g.done)} of ${n(g.done + g.quests.length)}`)));
+    e.addEventListener("toggle", () => { if (e.open && e.children.length < 2) e.append(h("div.in", longList(g.quests, (q) => entry(q, g.name)))); });
+    return e;
+  };
+  const left = b.groups.filter((g) => g.quests.length), zones = left.filter((g) => g.kind === "zone");
+  const nearly = zones.filter((g) => share(g) >= 0.6 && g.quests.length <= 6 && g.done >= 4).sort((x, y) => share(y) - share(x));
+  const rest = zones.filter((g) => !nearly.includes(g));
+  const now = rest.filter((g) => ready(g) >= 3).sort((x, y) => ready(y) - ready(x)), later = rest.filter((g) => !now.includes(g)).sort((x, y) => middle(x) - middle(y));
+  const inside = left.filter((g) => g.kind === "dungeon" || g.kind === "raid").sort((x, y) => (x.boss ?? x.high ?? 60) - (y.boss ?? y.high ?? 60));
+  const yours = left.filter((g) => g.kind === "class").sort((x, y) => ready(y) - ready(x));
+  const done = b.groups.filter((g) => !g.quests.length && g.done > 2).map((g) => g.name).sort();
+  const sum = (l) => n(l.reduce((t, g) => t + g.quests.length, 0));
+  const fold = (name, small, l) => (l.length ? row(name, small, `${sum(l)} left`, h("div.rows.two", l.map(line))) : null);
+  const side = Object.fromEntries(b.sides.map((x) => [x.name, x]));
+  return [
+    h("div.tome", h("h2.num", `${n(b.done)} of ${n(total)} quests`), bar(b.done / total),
+      h("p.note", `${Math.floor((b.done / total) * 100)}% of every quest your ${d.character.class.toLowerCase()} can finish, with ${n(b.left)} left and ${n(b.open)} of those open to you now.`)),
+    nearly.length ? [h("h3", "Nearly finished"), h("div.rows.two", { style: "margin-top:.4rem" }, nearly.map(line))] : null,
+    h("div.rows",
+      fold("Open to you now", now.slice(0, 3).map((g) => g.name).join(", ") + (now.length > 3 ? ` and ${now.length - 3} more` : ""), now),
+      fold("Dungeons and raids", `${plural(inside.length, "place")}, easiest first`, inside),
+      fold("Class, crafts and books", yours.slice(0, 3).map((g) => g.name).join(", "), yours),
+      fold("Still ahead", "By level", later),
+      done.length ? row("Finished", `${done.slice(0, 3).join(", ")}${done.length > 3 ? ` and ${done.length - 3} more` : ""}`, "", h("p.note", `${done.join(", ")}.`)) : null,
+      row("Counted apart", "Holidays, writs and the like", "", [
+        h("ul", b.sides.map((x) => h("li", h("span", x.name), h("span.num", x.name === "Repeatable quests" ? `${n(x.total)}` : `${n(x.done)} of ${n(x.total)}`)))),
+        h("p.note", { style: "margin-top:.4rem" }, `Holiday quests come round once a year. Writs are random crafting orders.${side["Other professions"] ? " Other professions would mean giving up one of yours." : ""} Blizzard doesn't say which repeatable quests you've done.`)]),
+      row("What counts", null, "", h("p.note", `Every one-time quest that players have met in WoW Forever and that a Horde ${d.character.race.toLowerCase()} ${d.character.class.toLowerCase()} can take: zones, dungeons, raids that are open, your class and your own crafts. Quests for other races and classes, and ${n(b.later)} from raids and patches that aren't out yet, are left out. A quest that exists in several copies counts once.`)))];
+}
+
+function goBack(b, d) {
+  const at = levelNow(d), dungeons = b.groups.filter((g) => g.kind === "dungeon" && g.quests.length && g.boss && g.low <= at)
+    .sort((x, y) => Boolean(x.note) - Boolean(y.note) || y.quests.some((q) => q.s === "log") - x.quests.some((q) => q.s === "log") || x.boss - y.boss);
+  const word = (g) => (g.note ? "Hard to reach" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : h("span", "Alone at", h("br"), `${g.tryAt} to ${Math.min(60, g.easyAt)}`));
+  const line = (open) => (g) => h("details", { open }, h("summary",
+    h("div", h("b", g.name), h("small", `${plural(g.quests.length, "quest")}, last boss level ${g.boss}`)), h("span.r.num", word(g))),
+    h("div.in", h("p.note", sentence(g.where, g.note)), h("ul.quests", g.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(status(q, g.name), q.hint ?? q.text))))))));
+  const alone = dungeons.filter((g) => at >= g.tryAt), group = dungeons.filter((g) => at < g.tryAt);
+  const all = b.groups.filter((g) => g.kind === "zone" || g.kind === "class").flatMap((g) => g.quests.map((q) => ({ ...q, here: g.name }))).filter((q) => q.s === "log" || q.s === "open");
+  const elites = all.filter((q) => q.elite && q.top && q.top <= at + 1).sort((x, y) => x.top - y.top);
+  const books = all.filter((q) => q.how === "book" && q.lvl <= at).sort((x, y) => x.lvl - y.lvl || x.zone.localeCompare(y.zone));
+  const quick = all.filter((q) => !q.elite && q.how !== "book" && q.here !== "Library books" && q.lvl <= at - 5).sort((x, y) => x.lvl - y.lvl);
+  const place = (q) => (q.s === "log" && q.here ? `In your log, for ${q.here}` : giver(q));
+  return [
+    h("p.note", { style: "margin-bottom:.7rem" }, `Old quests worth returning for at level ${at}.`),
+    alone.length ? [h("h3", "Dungeons on your own"), h("div.rows", { style: "margin-top:.4rem" }, alone.map((g, i) => line(i === 0)(g)))] : null,
+    h("div.rows",
+      group.length ? row("Dungeons with a group", "Or alone in a few levels", plural(group.length, "dungeon"), h("div.rows", group.sort((x, y) => x.boss - y.boss).map(line(false)))) : null,
+      elites.length ? row("Elites outside", "Lowest first", plural(elites.length, "quest"), [
+        h("p.note", `Five or more levels under you should be fine alone. Closer than that, take one at a time or bring a friend.`),
+        h("ul.quests", elites.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(place(q), q.text))), h("span.num", `Elites, ${q.top}`))))]) : null,
+      quick.length ? row("Quick leftovers", "No elites, all below you", plural(quick.length, "quest"), longList(quick, (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", place(q))), h("span.num", `Level ${q.lvl}`)))) : null,
+      books.length ? row("Library books", `${b.books} handed in so far`, `${books.length} in reach`, [
+        h("p.note", "Pick them up as you pass, then take them to Owen Thadd in the Undercity. Ten make you a Friend of the Library."),
+        longList(books, (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", giver(q)))))]) : null),
+    b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${b.none.join(" and ").replace(" and The ", " and the ")} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde, so there's nothing to go back for.`) : null,
+    h("p.note", { style: "margin-top:.6rem" }, "“Alone” is an estimate: players who went in by themselves were mostly 10 to 15 levels above the last boss, and cloth wearers near the top of that. The list it comes from has no mage's solo run yet, so go carefully the first time.")];
+}
+
+function inOrder(b, d) {
+  const at = levelNow(d), soon = b.first.filter((q) => q.lvl <= at + 6), later = b.first.filter((q) => q.lvl > at + 6);
+  const line = (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(`Before you take ${q.next.name}`, q.s === "skill" && `Needs ${q.why}`, giver(q)))), h("span.num", `Level ${q.lvl}`));
+  const { Magram, Gelkis } = b.clans, honored = Magram.standing >= 9000 && Gelkis.standing < 0;
+  const names = (l) => l.map((q) => q.name).filter((x, i, a) => a.indexOf(x) === i).join(", ");
+  return [
+    soon.length ? [h("h3", "Pick these up first"), h("p.note", "Each one disappears once you take the quest it leads to."), h("div.in", h("ul.quests", soon.map(line)))] : null,
+    later.length ? h("div.rows", row("The same later on", `Levels ${later[0].lvl} to ${later.at(-1).lvl}`, plural(later.length, "quest"), longList(later, line, 12))) : null,
+    honored && Gelkis.left.length ? [h("h3.sub", "Finish the Magram, then the Gelkis"),
+      h("p.note", `The Gelkis hate you, which shuts ${plural(Gelkis.left.length, "quest")} in Desolace and Shen'dralas. Guides say Umarak in Desolace lets you change sides once, after you finish Khan Hratha, and that it turns the Magram against you. ${Magram.left.length ? `So do your last ${plural(Magram.left.length, "Magram quest")} before you switch.` : "You've finished the Magram's quests, so you can switch when you like."}`),
+      Magram.left.length ? h("div.rows", { style: "margin-top:.5rem" }, row("Magram quests left", null, n(Magram.left.length), h("p.note", `${names(Magram.left)}.`)), row("Waiting with the Gelkis", null, n(Gelkis.left.length), h("p.note", `${names(Gelkis.left)}.`))) : null] : null,
+    b.either.length ? [h("h3.sub", "One or the other"), h("div.in", h("ul", b.either.map(([x, y]) => h("li", h("span", link("quest", x.id, x.name), " or ", link("quest", y.id, y.name)), h("span.num", `Level ${x.lvl}`)))))] : null,
+    b.gone.length ? [h("h3.sub", "Already out of reach"), h("p.note", `${b.gone.map((q) => `${q.name} (${q.zone})`).join(", ")}. A later quest or another choice closed ${b.gone.length > 1 ? "them" : "it"}, and ${b.gone.length > 1 ? "they aren't" : "it isn't"} in your total.`)] : null,
+    h("p.note", { style: "margin-top:.8rem" }, "These rules come from Questie, not from Blizzard, so the game may turn out kinder.")];
+}
+
 // ---------- making and selling ----------
 const priced = (d) => d.craft.at ? `Horde auction house for Normal realms, ${when(Date.parse(d.craft.at))}.` : "";
 function forYou(d) {
@@ -541,7 +664,7 @@ function story(d) {
     h("p.note", { style: "margin-top:.3rem" }, `${(d.road.share * 100).toFixed(1)}% of all the experience between 1 and 60.`),
     h("footer", h("p", `Checked ${when(Date.parse(d.updated))}. It checks every few hours, and Blizzard only updates a character after a logout.`),
       h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead."),
-      h("p", "The route uses quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. They have no part in this page."))];
+      h("p", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. They have no part in this page."))];
 }
 
 // ---------- the page ----------
@@ -555,6 +678,7 @@ const sky = () => s("svg", { class: "sky", viewBox: "0 0 400 150", preserveAspec
 const TABS = {
   Route: (d) => ({ "": routeTab }),
   Quests: () => ({ "Your log": questLog, "Dungeon nights": dungeonNights }),
+  Lore: () => ({ "By zone": lore(byZone), "Go back": lore(goBack), "In order": lore(inOrder) }),
   Craft: () => ({ "For you": forYou, "To sell": selling, Skills: skills }),
   Goals: (d) => ({ ...(d.character.level <= 40 ? { "Level 40": fortyList } : {}), "Legacy Points": legacyPoints, "Almost there": almost }),
   Hero: () => ({ Gear: gear, Standing: standing, Explored: explored, Story: story }),

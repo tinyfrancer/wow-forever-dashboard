@@ -29,3 +29,22 @@ export const DUNGEON_LEVELS = {
   "Scholomance": [58, 60, "Western Plaguelands"],
   "Stratholme": [58, 60, "Eastern Plaguelands"],
 };
+
+// The level of each dungeon's last boss. The older ones are from QuestieDB, the new ones from timesaver.gg's list of
+// solo runs (Dec 28, 2026). Two new dungeons have no published figure, so theirs is the top of the level range.
+export const LAST_BOSS = {
+  "Ragefire Chasm": 16, "Hall of Thanes": 16, "Ruins of Lordaeron": 20, "Wailing Caverns": 22, "The Deadmines": 21, "Shadowfang Keep": 26,
+  "The Stockade": 29, "Excavation Site: Wetlands": 31, "Blackfathom Deeps": 28, "City of Dalaran": 33, "Gnomeregan": 34, "Razorfen Kraul": 33,
+  "Scarlet Monastery": 42, "The Drowned City": 40, "Razorfen Downs": 41, "Krol'dok Stronghold": 45, "Uldaman": 47, "Zul'Farrak": 48,
+};
+// Players who went in alone were mostly 10 to 15 levels above the last boss, cloth wearers nearer 15 or more.
+export const TRY_ALONE = 10, EASY_ALONE = 15;
+// What the quest text leaves out, from players' guides to the new dungeons and QuestieDB's map points.
+export const HINTS = {
+  95216: "Witherfang is the first boss, just inside.",
+  92401: "Edward is near the last boss, Rath'mael, so it's the whole dungeon.",
+  6563: "The sapphires are also in the cave before the entrance, so you may not need to go in.",
+};
+export const DUNGEON_NOTES = {
+  "Hall of Thanes": "Getting past the city's guards is the hard part.",
+};
