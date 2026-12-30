@@ -1253,6 +1253,44 @@
         ]
       ]
     },
+    "4399": {
+      "name": "Enchant Chest - Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          2
+        ],
+        [
+          10998,
+          1
+        ]
+      ]
+    },
+    "4401": {
+      "name": "Enchant Cloak - Lesser Fire Resistance",
+      "makes": 1,
+      "parts": [
+        [
+          6371,
+          1
+        ],
+        [
+          10998,
+          1
+        ]
+      ]
+    },
+    "4402": {
+      "name": "Enchant Boots - Minor Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          4
+        ]
+      ]
+    },
     "4408": {
       "name": "Stylish Blue Shirt",
       "item": 6384,
@@ -2048,6 +2086,21 @@
         ]
       ]
     },
+    "6616": {
+      "name": "Tuxedo Shirt",
+      "item": 10034,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
     "6619": {
       "name": "Cindercloth Boots",
       "item": 10044,
@@ -2068,6 +2121,21 @@
         [
           4304,
           2
+        ]
+      ]
+    },
+    "6620": {
+      "name": "Tuxedo Pants",
+      "item": 10035,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          8343,
+          3
         ]
       ]
     },
@@ -2102,10 +2170,39 @@
         ]
       ]
     },
+    "6624": {
+      "name": "Tuxedo Jacket",
+      "item": 10036,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          5
+        ],
+        [
+          8343,
+          3
+        ]
+      ]
+    },
     "7316": {
       "name": "Disenchant",
       "makes": 1,
       "parts": []
+    },
+    "7356": {
+      "name": "Enchant Shield - Minor Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ],
+        [
+          10940,
+          1
+        ]
+      ]
     },
     "7376": {
       "name": "Enchant Cloak - Minor Agility",
@@ -2113,6 +2210,44 @@
       "parts": [
         [
           10998,
+          1
+        ]
+      ]
+    },
+    "7377": {
+      "name": "Enchant Cloak - Lesser Protection",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          3
+        ],
+        [
+          10978,
+          1
+        ]
+      ]
+    },
+    "7422": {
+      "name": "Enchant Shield - Lesser Spirit",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ],
+        [
+          10940,
+          2
+        ]
+      ]
+    },
+    "7425": {
+      "name": "Enchant Bracer - Lesser Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
           1
         ]
       ]
@@ -2219,6 +2354,25 @@
         [
           3371,
           1
+        ]
+      ]
+    },
+    "13811": {
+      "name": "Enchanted Mageweave Pouch",
+      "item": 22246,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          11137,
+          4
+        ],
+        [
+          8343,
+          2
         ]
       ]
     },

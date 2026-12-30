@@ -1784,6 +1784,35 @@
       ],
       "icon": "item-10027.jpg"
     },
+    "10034": {
+      "name": "Tuxedo Shirt",
+      "quality": "common",
+      "level": 1,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 8000
+    },
+    "10035": {
+      "name": "Tuxedo Pants",
+      "quality": "common",
+      "level": 35,
+      "needs": 30,
+      "slot": "LEGS",
+      "price": 8676,
+      "icon": "item-10035.jpg"
+    },
+    "10036": {
+      "name": "Tuxedo Jacket",
+      "quality": "common",
+      "level": 35,
+      "needs": 30,
+      "slot": "CHEST",
+      "price": 8708,
+      "effects": [
+        "Equip: Impress others with your fashion sense."
+      ],
+      "icon": "item-10036.jpg"
+    },
     "10041": {
       "name": "Dreamweave Circlet",
       "quality": "rare",
@@ -2014,6 +2043,20 @@
         "Use: Turn a greater astral essence into three lesser ones. (0 Sec Cooldown)"
       ]
     },
+    "11083": {
+      "name": "Soul Dust",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 1
+    },
+    "11137": {
+      "name": "Vision Dust",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "price": 1
+    },
     "11178": {
       "name": "Large Radiant Shard",
       "quality": "rare",
@@ -2138,6 +2181,14 @@
       "effects": [
         "Use: While applied to target weapon it increases spell damage and healing by up to 8. Lasts for 30 minutes. (1 Sec Cooldown)"
       ]
+    },
+    "22246": {
+      "name": "Enchanted Mageweave Pouch",
+      "quality": "uncommon",
+      "level": 45,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 10000
     },
     "247786": {
       "name": "Mote of Magic",

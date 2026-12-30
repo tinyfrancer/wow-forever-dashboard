@@ -5,7 +5,7 @@
     }
   },
   "health": 1310,
-  "power": 2868,
+  "power": 2838,
   "power_type": {
     "key": {
       "href": "https://us.api.blizzard.com/data/wow/power-type/0?namespace=static-1.60.1_70399-forever-us"
@@ -28,7 +28,7 @@
   },
   "intellect": {
     "base": 79,
-    "effective": 153
+    "effective": 151
   },
   "stamina": {
     "base": 35,
@@ -73,22 +73,22 @@
   "off_hand_damage_max": 1.7857144,
   "off_hand_speed": 2,
   "off_hand_dps": 0.8928572,
-  "spell_power": 97,
+  "spell_power": 115,
   "spell_penetration": 0,
   "spell_crit": {
     "rating_bonus": 0,
-    "value": 4.4228,
+    "value": 4.3676,
     "rating_normalized": 0
   },
-  "mana_regen": 90,
+  "mana_regen": 94,
   "mana_regen_combat": 0,
   "armor": {
     "base": 0,
-    "effective": 378
+    "effective": 384
   },
   "dodge": {
     "rating_bonus": 0,
-    "value": 4.5914,
+    "value": 4.6314,
     "rating_normalized": 0
   },
   "parry": {
@@ -127,11 +127,11 @@
   },
   "spirit": {
     "base": 83,
-    "effective": 94
+    "effective": 101
   },
   "defense": {
-    "base": 182,
-    "effective": 182
+    "base": 183,
+    "effective": 183
   },
   "fire_resistance": {
     "base": 0,
@@ -160,7 +160,7 @@
   "expertise": 0,
   "off_hand_expertise": 0,
   "armor_penetration": 0,
-  "spell_healing": 97,
+  "spell_healing": 115,
   "melee_hit": {
     "rating_bonus": 0,
     "value": 0,

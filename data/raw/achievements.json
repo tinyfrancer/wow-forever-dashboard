@@ -59,7 +59,7 @@
         "child_criteria": [
           {
             "id": 221516,
-            "amount": 110,
+            "amount": 131,
             "is_completed": false
           }
         ]
@@ -80,7 +80,7 @@
         "child_criteria": [
           {
             "id": 221518,
-            "amount": 110,
+            "amount": 131,
             "is_completed": false
           }
         ]
@@ -101,7 +101,7 @@
         "child_criteria": [
           {
             "id": 221520,
-            "amount": 110,
+            "amount": 131,
             "is_completed": false
           }
         ]
@@ -192,7 +192,7 @@
           },
           {
             "id": 230760,
-            "amount": 1,
+            "amount": 2,
             "is_completed": true
           },
           {
@@ -1659,8 +1659,8 @@
           },
           {
             "id": 123721,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 123722,
@@ -1815,8 +1815,8 @@
           },
           {
             "id": 126407,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 126408,

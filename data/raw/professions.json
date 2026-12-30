@@ -145,10 +145,24 @@
             },
             {
               "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/6620?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Tuxedo Pants",
+              "id": 6620
+            },
+            {
+              "key": {
                 "href": "https://us.api.blizzard.com/data/wow/recipe/6623?namespace=static-1.60.1_70399-forever-us"
               },
               "name": "Dreamweave Circlet",
               "id": 6623
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/6624?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Tuxedo Jacket",
+              "id": 6624
             },
             {
               "key": {
@@ -579,6 +593,13 @@
             },
             {
               "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/13811?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchanted Mageweave Pouch",
+              "id": 13811
+            },
+            {
+              "key": {
                 "href": "https://us.api.blizzard.com/data/wow/recipe/10396?namespace=static-1.60.1_70399-forever-us"
               },
               "name": "Bolt of Runecloth",
@@ -667,6 +688,13 @@
               },
               "name": "Red Mageweave Bag",
               "id": 6610
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/6616?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Tuxedo Shirt",
+              "id": 6616
             },
             {
               "key": {
@@ -913,13 +941,34 @@
       },
       "tiers": [
         {
-          "skill_points": 110,
+          "skill_points": 131,
           "max_skill_points": 150,
           "tier": {
             "name": "Enchanting",
             "id": 2940
           },
           "known_recipes": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/4402?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Boots - Minor Stamina",
+              "id": 4402
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/7422?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Shield - Lesser Spirit",
+              "id": 7422
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/7425?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Bracer - Lesser Stamina",
+              "id": 7425
+            },
             {
               "key": {
                 "href": "https://us.api.blizzard.com/data/wow/recipe/7999?namespace=static-1.60.1_70399-forever-us"
@@ -1013,6 +1062,20 @@
             },
             {
               "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/4399?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Chest - Stamina",
+              "id": 4399
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/4401?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Cloak - Lesser Fire Resistance",
+              "id": 4401
+            },
+            {
+              "key": {
                 "href": "https://us.api.blizzard.com/data/wow/recipe/7316?namespace=static-1.60.1_70399-forever-us"
               },
               "name": "Disenchant",
@@ -1020,10 +1083,24 @@
             },
             {
               "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/7356?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Shield - Minor Stamina",
+              "id": 7356
+            },
+            {
+              "key": {
                 "href": "https://us.api.blizzard.com/data/wow/recipe/7376?namespace=static-1.60.1_70399-forever-us"
               },
               "name": "Enchant Cloak - Minor Agility",
               "id": 7376
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/7377?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Enchant Cloak - Lesser Protection",
+              "id": 7377
             },
             {
               "key": {

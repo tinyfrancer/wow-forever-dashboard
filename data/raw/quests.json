@@ -226,20 +226,6 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/95216?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "The New Plague",
-      "id": 95216
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/92401?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "A Frightened Request",
-      "id": 92401
-    },
-    {
-      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/92743?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "A Conqueror's Crown",

@@ -243,6 +243,26 @@
       "zone": "Stranglethorn Vale",
       "xp": 4700
     },
+    "339": {
+      "name": "Chapter I",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
+    "340": {
+      "name": "Chapter II",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
+    "341": {
+      "name": "Chapter III",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
+    "342": {
+      "name": "Chapter IV",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
     "354": {
       "name": "Deaths in the Family",
       "zone": "Tirisfal Glades",
