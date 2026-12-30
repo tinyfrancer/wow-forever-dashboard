@@ -1,8 +1,9 @@
 // Turns the raw API files into the one small file the page reads: site/data.json.
 // Runs without network access, so you can run it locally: node scripts/build.mjs
 import { readFile, writeFile } from "node:fs/promises";
-import { costs, dungeons, legacy, toSell, upgrades } from "./lib/extras.mjs";
-import { DUNGEON_LEVELS, DUNGEON_NOTES, EASY_ALONE, LAST_BOSS, TRY_ALONE } from "./lib/dungeons.mjs";
+import { costs, dungeons, toSell, upgrades } from "./lib/extras.mjs";
+import { DUNGEON_LEVELS, DUNGEON_NOTES, DUNGEON_WAYS, EASY_ALONE, LAST_BOSS, TRY_ALONE } from "./lib/dungeons.mjs";
+import { dungeonOf, legacyBook } from "./lib/legacy.mjs";
 import { chance, planner } from "./lib/plan.mjs";
 import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
@@ -232,19 +233,23 @@ try {
   console.error("No profession plan:", err);
   for (const k of skills) delete k.plan;
 }
-const points = legacy(achRef, achievements.achievements ?? [], { level, skills, className: profile.character_class?.name });
+const { spelunker, ...points } = legacyBook({ achievements: achRef, mine: achievements.achievements ?? [], level, skills, className: profile.character_class?.name, zones, reputations });
 const groupQuests = nearby.quests.map((q) => ({ ...q, now: questXp(q.xp, q.lvl, level) }));
-const delves = dungeons(groupQuests, points.spelunker, level);
+const delves = dungeons(groupQuests, spelunker, level);
 
 // ---------- the Loremaster book ----------
 // From scripts/quests.mjs, in a file of its own: the page fetches it when its tab is opened.
 const book = await load("../cache/ledger", {});
 const lore = book.character === profile.id && book.level === level ? book : null;
 if (lore) {
+  // A dungeon can be worth the trip with no quest in it, when a Spelunker challenge still needs its last boss.
+  const counts = {};
+  for (const a of spelunker) for (const part of a.missing) { const d = dungeonOf(part); if (d && !(counts[d] ??= []).includes(a.name)) counts[d].push(a.name); }
+  for (const name of Object.keys(counts)) if (!lore.groups.some((g) => g.name === name)) lore.groups.push({ name, kind: "dungeon", done: 0, gone: 0, quests: [] });
   for (const g of lore.groups) {
     if (g.kind !== "dungeon") continue;
     const [low, high, where] = DUNGEON_LEVELS[g.name], boss = LAST_BOSS[g.name];
-    Object.assign(g, { low, high, where, note: DUNGEON_NOTES[g.name] });
+    Object.assign(g, { low, high, where, note: DUNGEON_NOTES[g.name], counts: counts[g.name], ...DUNGEON_WAYS[g.name] });
     if (boss) Object.assign(g, { boss, tryAt: boss + TRY_ALONE, easyAt: boss + EASY_ALONE });
   }
   const mine = new Set(lore.groups.map((g) => g.name));
@@ -302,7 +307,7 @@ const out = {
   session,
   route,
   craft,
-  legacy: { earned: points.earned, next: points.next.map(({ missing, ...a }) => a) },
+  legacy: points,
   dungeons: delves,
   lore: lore && { done: lore.done, left: lore.left },
   corrected: nearby.quests.length > 0,

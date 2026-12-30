@@ -48,3 +48,31 @@ export const HINTS = {
 export const DUNGEON_NOTES = {
   "Hall of Thanes": "Getting past the city's guards is the hard part.",
 };
+
+// The boss that counts for each dungeon on the Spelunker lists, with its level. Levels are from QuestieDB, the new dungeons'
+// from timesaver.gg's list of solo runs; three have none published. The names on the left are Blizzard's.
+export const FINAL_BOSS = {
+  "Ragefire Chasm or Hall of Thanes": ["Bazzalan or Durgen Dirgehammer", 16], "Ruins of Lordaeron": ["Rath'mael", 20], "Wailing Caverns": ["Mutanus the Devourer", 22],
+  "The Deadmines": ["Edwin VanCleef", 21], "Shadowfang Keep": ["Archmage Arugal", 26], "Excavation Site: Wetlands": ["the Relic Guardian", 31],
+  "City of Dalaran": ["the Shade of the Archmage", 33], "Blackfathom Deeps": ["Aku'mai", 28], "Gnomeregan": ["Mekgineer Thermaplugg", 34], "The Drowned City": ["Min'loth the Serpent", 40],
+  "Scarlet Monastery: Graveyard": ["Bloodmage Thalnos", 34], "Scarlet Monastery: Library": ["Arcanist Doan", 37], "Scarlet Monastery: Armory": ["Herod", 40], "Scarlet Monastery: Cathedral": ["Scarlet Commander Mograine", 42],
+  "Razorfen Kraul": ["Charlga Razorflank", 33], "Krol'dok Stronghold": ["Overlord Mugg", 45],
+  "Razorfen Downs": ["Amnennar the Coldbringer", 41], "Uldaman": ["Archaedas", 47], "Zul'Farrak": ["Chief Ukorz Sandscalp", 48], "Maraudon": ["Princess Theradras", 51], "Alcaz Prison": ["Blazeroar"],
+  "The Temple of Atal'Hakkar": ["the Shade of Eranikus", 55], "Blackrock Depths": ["Emperor Dagran Thaurissan", 59], "Blackmaw Hold": ["Varrox Bleakhoof"], "Lower Blackrock Spire": ["Overlord Wyrmthalak", 60],
+  "Upper Blackrock Spire": ["General Drakkisath", 62], "Scholomance": ["Darkmaster Gandling", 61], "Stratholme: Live": ["Balnazzar", 62], "Stratholme: Dead": ["Baron Rivendare", 62],
+  "Dire Maul: East": ["Alzzin the Wildshaper", 58], "Dire Maul: North": ["King Gordok", 62], "Dire Maul: West": ["Immol'thar", 61], "The Shaper's Terrace": ["Nanaya"],
+};
+// For the ones worth going to for the point alone: how the Horde gets there and what to watch for. From Warcraft Tavern,
+// Conquest Capped, LFCarry and timesaver.gg.
+export const DUNGEON_WAYS = {
+  "The Deadmines": {
+    way: "Take the zeppelin to Grom'gol and follow the coast north into Westfall. The way in is the barn on the west side of Moonbrook, around 42, 72.",
+    tip: "Elites fill the mine before the entrance. Gunpowder from the goblins' foundry fires the cannon that opens the way to the ship, and VanCleef calls two more guards at half health.",
+    proof: "Others have done it alone from 21 to 38.",
+  },
+  "Excavation Site: Wetlands": {
+    way: "From Hammerfall in Arathi, ride south over the Thandol Span. The path up starts by Thelgen Rock, around 54, 65, and the entrance is near 48, 56.",
+    tip: "Raptors hide in the tall grass, so clear them before Shadetooth, whose roar can send you running into them. The Relic Guardian only wakes when you touch the panel beside it, so drink first.",
+    proof: "A druid and a hunter did it alone at 32. No mage's run turned up.",
+  },
+};

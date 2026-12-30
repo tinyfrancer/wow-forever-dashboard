@@ -1,6 +1,7 @@
 // The parts of the page that aren't the route: things to make, things to sell, what to do at 40,
-// Legacy Points and dungeons. Pure functions, no files and no network.
+// and dungeons. Pure functions, no files and no network.
 import { DUNGEON_LEVELS } from "./dungeons.mjs";
+import { dungeonOf } from "./legacy.mjs";
 
 const SLOTS = { HEAD: "Head", NECK: "Neck", SHOULDER: "Shoulders", CLOAK: "Back", BACK: "Back", CHEST: "Chest", ROBE: "Chest", WRIST: "Wrist", HAND: "Hands", HANDS: "Hands", WAIST: "Waist", LEGS: "Legs", FEET: "Feet" };
 // What a point of each stat is worth to a damage caster while leveling, next to one spell power.
@@ -73,33 +74,6 @@ export function toSell({ recipes, goods, prices }, cost) {
   return out.sort((a, b) => b.keep - a.keep).slice(0, 8);
 }
 
-export function legacy(achievements, mine, { level, skills, className }) {
-  const have = new Map(mine.map((a) => [a.id, a]));
-  const all = Object.entries(achievements).filter(([, a]) => /Legacy Point/.test(a.reward ?? "")).map(([id, a]) => ({ id: Number(id), ...a }));
-  const out = [];
-  for (const a of all) {
-    const m = have.get(a.id);
-    if (m?.completed_timestamp) continue;
-    const rank = /^(Novice|Experienced|Master) (.+)$/.exec(a.name);
-    if (rank && rank[2] === className) {
-      const need = { Novice: 25, Experienced: 45, Master: 60 }[rank[1]];
-      out.push({ name: a.name, share: level / need, left: `Reach level ${need}`, kind: "level" });
-    } else if (/Skill$/.test(a.criteria?.[0]?.name ?? "")) {
-      const skill = skills.find((s) => a.criteria[0].name.includes(s.name));
-      const need = a.criteria[0].amount;
-      if (skill) out.push({ name: a.name, share: skill.points / need, left: `${need - skill.points} ${skill.name} points to go${skill.cap < need ? `, and you're trained to ${skill.cap}` : ""}`, kind: skill.name });
-    } else if (/Spelunker$/.test(a.name)) {
-      const done = new Set((m?.criteria?.child_criteria ?? []).filter((c) => c.is_completed).map((c) => c.id));
-      const missing = a.criteria.filter((c) => !done.has(c.id)).map((c) => c.name);
-      out.push({ name: a.name, share: 1 - missing.length / a.criteria.length, left: missing.length > 6 ? `${missing.length} dungeons to finish` : `Still to finish: ${missing.join(" and ")}`, missing, kind: "dungeons" });
-    }
-  }
-  // One step at a time: the next rank of each kind, not the ones behind it.
-  const next = new Map();
-  for (const a of out.sort((x, y) => y.share - x.share)) if (!next.has(a.kind)) next.set(a.kind, a);
-  return { earned: all.filter((a) => have.get(a.id)?.completed_timestamp).map((a) => a.name), next: [...next.values()].sort((a, b) => b.share - a.share), spelunker: out.filter((a) => a.missing) };
-}
-
 export function dungeons(quests, spelunker, level) {
   const out = {};
   const at = (name) => (out[name] ??= { name, levels: DUNGEON_LEVELS[name].slice(0, 2), where: DUNGEON_LEVELS[name][2], xp: 0, quests: [], counts: [] });
@@ -110,7 +84,7 @@ export function dungeons(quests, spelunker, level) {
     d.xp += q.now;
   }
   for (const a of spelunker) for (const missing of a.missing) {
-    const name = Object.keys(DUNGEON_LEVELS).find((d) => missing.replace(/^The /, "").startsWith(d.replace(/^The /, "")));
+    const name = dungeonOf(missing);
     const [low, high] = DUNGEON_LEVELS[name] ?? [];
     // The first list in full, and from the later ones what is near the character's level.
     if (name && low <= level + 2 && (a.name.startsWith("Novice") || high >= level - 2 || out[name])) { const d = at(name); if (!d.counts.includes(a.name)) d.counts.push(a.name); }

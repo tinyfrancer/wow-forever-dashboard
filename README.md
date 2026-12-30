@@ -8,6 +8,7 @@ Every three hours a GitHub Action asks Blizzard's API for the character, works o
 - `scripts/quests.mjs` works out which quests the character can take, and where they are, and keeps the Loremaster book of every quest left
 - `scripts/build.mjs` plans the route, crafting, dungeon nights and goals, and turns everything into `site/data.json`
 - `scripts/lib/plan.mjs` finds the cheapest crafts from the current skill to 300
+- `scripts/lib/legacy.mjs` lists all 65 Legacy Point challenges, reads which are done from Blizzard, and says what to do for the rest
 - `site/index.html` is the page
 
 ## Setup

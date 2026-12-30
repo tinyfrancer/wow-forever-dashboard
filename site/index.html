@@ -124,7 +124,7 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .detail b { font-size: 1.1875rem; }
 .cloth { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
 .cloth li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; padding: .4rem 0; border-bottom: 1px solid var(--seam); } .cloth small { flex-basis: 100%; color: var(--ash); font-size: 1rem; line-height: 1.2; }
-.good { color: var(--plague); } .less { color: var(--ash); }
+.good, summary small.good { color: var(--plague); } .less { color: var(--ash); }
 .sub { margin: 1.3rem 0 .4rem; }
 .ding { background: linear-gradient(90deg, #6b3fb8, transparent); padding: .35rem .7rem; font-weight: 600; }
 .jump { color: var(--arcane); padding: .5rem 0; border-bottom: 1px solid var(--seam); }
@@ -159,6 +159,18 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .tick input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
 .tick input:checked ~ div b { text-decoration: line-through; color: var(--ash); }
 .tick small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.25; }
+/* ---------- Legacy Points ---------- */
+.parts { margin-top: .3rem; }
+.parts .part { display: block; padding: .55rem 0; border-top: 1px solid var(--seam); }
+.parts .part > div { display: flex; justify-content: space-between; gap: .8rem; }
+.parts .part > div > :last-child { color: var(--ash); white-space: nowrap; text-align: right; } .parts .part > div > .good { color: var(--plague); }
+.parts .note { font-size: 1.0313rem; line-height: 1.26; }
+.others { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 52px); align-items: center; }
+.others > span { color: var(--ash); text-align: center; } .others > b { font-size: 1.1875rem; }
+.others label, .hand { display: grid; place-items: center; height: 46px; cursor: pointer; }
+.others input, .hand input { appearance: none; place-self: center; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
+.others input:checked, .hand input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
+.hand { width: 46px; }
 .purse { background: var(--vault); padding: .7rem .9rem; border-radius: 3px; display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; margin-bottom: .4rem; }
 .purse input { width: 5.2rem; height: 44px; background: var(--pit); border: 1px solid var(--seam); border-radius: 3px; padding: 0 .5rem; font-size: 1.125rem; }
 .purse p { flex-basis: 100%; }
@@ -512,12 +524,13 @@ function byZone(b, d) {
 }
 
 function goBack(b, d) {
-  const at = levelNow(d), dungeons = b.groups.filter((g) => g.kind === "dungeon" && g.quests.length && g.boss && g.low <= at)
-    .sort((x, y) => Boolean(x.note) - Boolean(y.note) || y.quests.some((q) => q.s === "log") - x.quests.some((q) => q.s === "log") || x.boss - y.boss);
+  const at = levelNow(d), novice = (g) => Boolean(g.counts?.includes("Novice Spelunker"));
+  const dungeons = b.groups.filter((g) => g.kind === "dungeon" && (g.quests.length || g.counts) && g.boss && g.low <= at)
+    .sort((x, y) => Boolean(x.note) - Boolean(y.note) || y.quests.some((q) => q.s === "log") - x.quests.some((q) => q.s === "log") || novice(y) - novice(x) || x.boss - y.boss);
   const word = (g) => (g.note ? "Hard to reach" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : h("span", "Alone at", h("br"), `${g.tryAt} to ${Math.min(60, g.easyAt)}`));
   const line = (open) => (g) => h("details", { open }, h("summary",
-    h("div", h("b", g.name), h("small", `${plural(g.quests.length, "quest")}, last boss level ${g.boss}`)), h("span.r.num", word(g))),
-    h("div.in", h("p.note", sentence(g.where, g.note)), h("ul.quests", g.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(status(q, g.name), q.hint ?? q.text))))))));
+    h("div", h("b", g.name), h("small", `${g.quests.length ? plural(g.quests.length, "quest") : "No quests for you"}, last boss level ${g.boss}`), g.counts ? h("small.good", `Counts for ${g.counts[0]}`) : null), h("span.r.num", word(g))),
+    h("div.in", h("p.note", trip(g)), g.counts ? h("p.note", `${g.quests.length ? "Its last boss also counts" : "There's nothing to hand in here, but its last boss counts"} for ${g.counts[0]}, a Legacy Point.`) : null, h("ul.quests", g.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(status(q, g.name), q.hint ?? q.text))))))));
   const alone = dungeons.filter((g) => at >= g.tryAt), group = dungeons.filter((g) => at < g.tryAt);
   const all = b.groups.filter((g) => g.kind === "zone" || g.kind === "class").flatMap((g) => g.quests.map((q) => ({ ...q, here: g.name }))).filter((q) => q.s === "log" || q.s === "open");
   const elites = all.filter((q) => q.elite && q.top && q.top <= at + 1).sort((x, y) => x.top - y.top);
@@ -525,7 +538,7 @@ function goBack(b, d) {
   const quick = all.filter((q) => !q.elite && q.how !== "book" && q.here !== "Library books" && q.lvl <= at - 5).sort((x, y) => x.lvl - y.lvl);
   const place = (q) => (q.s === "log" && q.here ? `In your log, for ${q.here}` : giver(q));
   return [
-    h("p.note", { style: "margin-bottom:.7rem" }, `Old quests worth returning for at level ${at}.`),
+    h("p.note", { style: "margin-bottom:.7rem" }, `Old quests and Legacy Points worth returning for at level ${at}.`),
     alone.length ? [h("h3", "Dungeons on your own"), h("div.rows", { style: "margin-top:.4rem" }, alone.map((g, i) => line(i === 0)(g)))] : null,
     h("div.rows",
       group.length ? row("Dungeons with a group", "Or alone in a few levels", plural(group.length, "dungeon"), h("div.rows", group.sort((x, y) => x.boss - y.boss).map(line(false)))) : null,
@@ -536,7 +549,7 @@ function goBack(b, d) {
       books.length ? row("Library books", `${b.books} handed in so far`, `${books.length} in reach`, [
         h("p.note", "Pick them up as you pass, then take them to Owen Thadd in the Undercity. Ten make you a Friend of the Library."),
         longList(books, (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", giver(q)))))]) : null),
-    b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${b.none.join(" and ").replace(" and The ", " and the ")} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde, so there's nothing to go back for.`) : null,
+    b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${listed(b.none)} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde and no Legacy Point, so there's nothing to go back for.`) : null,
     h("p.note", { style: "margin-top:.6rem" }, "“Alone” is an estimate: players who went in by themselves were mostly 10 to 15 levels above the last boss, and cloth wearers near the top of that. The list it comes from has no mage's solo run yet, so go carefully the first time.")];
 }
 
@@ -679,10 +692,72 @@ function fortyList(d) {
       h("div", h("b", title), h("small", text)), h("span.coin.num", cost)))),
     h("p.note", { style: "margin-top:.7rem" }, "Your gold isn't in Blizzard's data, so type it in. It stays on this device. Costs are from players' guides.")];
 }
+// How a dungeon looks to someone going in alone, and what to know before the trip. Used here and under Lore.
+const alone = (g, at) => (g.note ? "Hard to reach" : !g.last ? "" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : g.tryAt >= 60 ? "With a group" : `Alone from ${g.tryAt}`);
+const trip = (g) => [g.way ?? sentence(g.where, g.note), g.tip].filter(Boolean).join(" ");
+const listed = (names) => names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] ?? "";
+
+// All 65 points. Blizzard says which ones this character has. The rest of the account is ticked by hand, and kept on this device.
 function legacyPoints(d) {
+  const L = d.legacy, at = levelNow(d), mark = memory.read("legacy", {}), sure = new Set(L.earned.map((e) => e.name));
+  const has = (name) => sure.has(name) || Boolean(mark[name]);
+  const head = h("h2.num"), fill = h("div"), say = h("p.note", { role: "status" }), otherSum = h("span.num");
+  const hand = [...L.others.classes, ...L.others.crafts].flatMap((o) => o.steps);
+  const count = () => {
+    const ticked = Object.keys(mark).filter((k) => mark[k] && !sure.has(k)).length, have = sure.size + ticked, goal = L.rewards.find(([n]) => n > have);
+    head.textContent = `${n(have)} of ${n(L.total)} Legacy Points`;
+    fill.replaceChildren(bar(have / L.total));
+    say.textContent = [ticked ? `${n(sure.size)} from this mage and ${n(ticked)} you ticked.` : "", goal ? `${n(goal[0] - have)} more ${goal[0] - have === 1 ? "brings" : "bring"} ${goal[1]}, at ${goal[0]}.` : "You have every reward on the track.",
+      have < L.spend ? `One character can spend up to ${L.spend}.` : `That's enough to spend all ${L.spend} on one character.`].filter(Boolean).join(" ");
+    otherSum.textContent = `${n(hand.filter(has).length)} of ${n(hand.length)}`;
+  };
+  const save = () => { memory.write("legacy", mark); count(); };
+  const set = (name, on) => { if (on) mark[name] = true; else delete mark[name]; };
+
+  const part = (p) => h("div.part", h("div", h("b", p.name), h("span", alone(p, at))), h("p.note", `Kill ${p.boss}${p.last ? `, level ${p.last}` : ""}. ${trip(p)}${p.proof ? ` ${p.proof}` : ""}`));
+  const parts = (a) => {
+    const left = a.parts.filter((p) => !p.done), done = a.parts.filter((p) => p.done).map((p) => p.name);
+    return [
+      done.length ? h("p.note", h("b.good", "Done: "), `${listed(done)}.`) : h("p.note", `The last boss of each one counts, alone or in a group.`),
+      h("div.parts", left.map(part))];
+  };
+  const crafts = (a) => a.crafts ? `${listed(a.crafts.slice(0, 3).map((c) => `${n(c.times)} × ${c.name}`))}${a.crafts.length > 3 ? ` and ${a.crafts.length - 3} more crafts` : ""}` : "";
+  const craftText = (a) => sentence(a.train && `You're trained to ${a.train}, so visit a trainer first`, crafts(a) && `The cheapest way is ${crafts(a)}`, a.cost != null ? `About ${rough(a.cost)} in all, from the auction prices ${when(Date.parse(d.craft.at))}` : "Craft, then Skills, has what to make");
+  const body = (a) => a.kind === "dungeons" ? parts(a) : a.kind === "craft" ? [h("p.note", craftText(a)), h("button.text", { onclick: () => visit("Craft", "Skills") }, "Open the plan")] : h("p.note", a.text);
+  const line = (openIt) => (a) => h("details.zone", { open: openIt?.(a) }, h("summary", h("div", h("b", a.name), h("small", a.left), bar(a.share)), h("span.r.num", a.kind === "craft" && a.cost != null ? h("span.coin", rough(a.cost)) : a.so ?? `${Math.floor(a.share * 100)}%`)), h("div.in", body(a)));
+  const small = (a) => {
+    const text = [a.left && `${a.left}.`, a.kind === "craft" ? (a.cost != null ? `About ${rough(a.cost)}.` : "") : a.text].filter(Boolean).join(" ");
+    if (a.parts) return h("details", h("summary", h("div", h("b", a.name), h("small", text)), h("span")), h("div.in", parts(a)));
+    return h("div.row", { style: "border-bottom:1px solid var(--seam)" }, h("div", h("b", a.title ? `${a.name}, ${a.title}` : a.name), h("small", text)),
+      a.byHand ? h("label.hand", h("input", { type: "checkbox", "aria-label": `${a.name} is done`, checked: has(a.name), onchange: (e) => { set(a.name, e.target.checked); save(); } })) : h("span"));
+  };
+
+  const pick = L.next.find((a) => a.name === L.pick), rest = L.next.filter((a) => a !== pick);
+  // A higher step means the ones under it are done too, and the other way round.
+  const steps = (o) => {
+    const boxes = o.steps.map((name, i) => h("input", { type: "checkbox", "aria-label": name, checked: has(name), disabled: sure.has(name), onchange: (e) => {
+      boxes.forEach((b, j) => { if (b.disabled || (e.target.checked ? j > i : j < i)) return; b.checked = e.target.checked; set(o.steps[j], b.checked); });
+      save();
+    } }));
+    return [h("b", o.name), boxes.map((b) => h("label", b))];
+  };
+  count();
   return [
-    h("p.note", { style: "margin-bottom:.7rem" }, `${plural(d.legacy.earned.length, "point")} from this character so far: ${d.legacy.earned.join(", ")}. A character can spend up to 16.`),
-    list("rows.two", d.legacy.next.map((a) => barred(a.name, a.left, `${Math.floor(a.share * 100)}%`, a.share)))];
+    h("div.tome", head, fill, say),
+    pick ? h("section.stop", h("p.note", "Your next point"), h("h2", pick.name),
+      h("p", pick.kind === "craft" ? `${pick.left}${pick.cost != null ? `, for about ${rough(pick.cost)}` : ""}.` : `${pick.left}.`),
+      pick.kind === "craft" ? [h("p.note", sentence(pick.train && `You're trained to ${pick.train}, so visit a trainer first`, crafts(pick) && `Make ${crafts(pick)}`)), h("div.go", h("button.main", { onclick: () => visit("Craft", "Skills") }, "See what to buy"))]
+        : pick.kind === "dungeons" ? h("ul", pick.parts.filter((p) => !p.done).map((p) => h("li", h("div", h("b", p.name), h("p", `Kill ${p.boss}. ${trip(p)}`))))) : h("p.note", pick.text)) : null,
+    rest.length ? [h("h3.sub", "Closest first"), h("div.rows", rest.map(line((a) => a.name === "Novice Spelunker")))] : null,
+    h("div.rows", { style: "margin-top:1.1rem" },
+      L.further.length ? row("Further along", "The next ranks, and raids at 60", plural(L.further.length, "point"), h("div", L.further.map(small))) : null,
+      L.fields.length ? row("Battlegrounds", "Ranks, reputations and weekly quests", plural(L.fields.length, "point"), [h("p.note", "A win gives 100 rank points and a loss 25, by players' count. How high you can climb opens up week by week, and a new season starts you over."), h("div", L.fields.map(small))]) : null,
+      h("details", h("summary", h("div", h("b", "Your other characters"), h("small", "Tick what they've reached")), otherSum), h("div.in",
+        h("p.note", "Points count for the whole account, once each. Blizzard's data here only covers this mage."),
+        h("div.others", { style: "margin-top:.5rem" }, h("b", "Level"), [25, 45, 60].map((x) => h("span.num", x)), L.others.classes.map(steps)),
+        h("div.others", { style: "margin-top:.8rem" }, h("b", "Skill"), [150, 225, 300].map((x) => h("span.num", x)), L.others.crafts.map(steps)))),
+      L.earned.length ? row("Already yours", listed(L.earned.map((e) => e.name)), plural(L.earned.length, "point"), h("ul", L.earned.map((e) => h("li", h("span", e.name), h("span.num", new Date(e.at).toLocaleDateString([], { month: "short", day: "numeric" })))))) : null),
+    h("p.note", { style: "margin-top:.8rem" }, "Every challenge is worth one point. Boxes are for what Blizzard's data doesn't show, and your ticks stay on this device. “Alone” is a guess from other players' runs: 10 to 15 levels above the last boss, and cloth wearers near the top of that.")];
 }
 function almost(d) {
   const line = (c) => barred(c.title, c.left, `${Math.floor(c.share * 100)}%`, c.share);
@@ -754,6 +829,7 @@ const TABS = {
   Hero: () => ({ Gear: gear, Standing: standing, Explored: explored, Story: story }),
 };
 
+let visit = () => {}; // set by the page: opens a tab from inside another
 function page(d) {
   const c = d.character, main = h("main.wrap"), nav = h("nav", { role: "tablist", "aria-label": "Sections" });
   const slug = (t) => t.toLowerCase().replace(/ /g, "-");
@@ -767,6 +843,7 @@ function page(d) {
     if (push) { try { history.replaceState(null, "", `#${slug(tab)}${part ? `-${slug(part)}` : ""}`); } catch { /* a sandboxed frame may refuse */ } }
   }
   nav.append(...Object.keys(TABS).map((t) => h("button", { role: "tab", "data-tab": t, onclick: () => { show(t, null, true); scrollTo(0, 0); } }, s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...ICONS[t].map((p) => s("path", { d: p }))), t)));
+  visit = (tab, part) => { show(tab, part, true); scrollTo(0, 0); };
   const share = c.xpNeeded ? c.xp / c.xpNeeded : 1;
   document.getElementById("app").replaceChildren(
     h("header", sky(), moonrise(), h("div.wrap",
