@@ -37,17 +37,17 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/192?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Panther Mastery",
+      "id": 192
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/605?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Singing Blue Shards",
       "id": 605
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/189?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Bloodscalp Ears",
-      "id": 189
     },
     {
       "key": {
@@ -128,13 +128,6 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/582?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Headhunting",
-      "id": 582
-    },
-    {
-      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/1089?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Den",
@@ -163,6 +156,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/195?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Raptor Mastery",
+      "id": 195
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/97453?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Weed Whacked",
@@ -184,13 +184,6 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/596?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Bloody Bone Necklaces",
-      "id": 596
-    },
-    {
-      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/6563?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Essence of Aku'Mai",
@@ -205,10 +198,10 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/97328?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/8746?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "Anything of Value",
-      "id": 97328
+      "name": "Metzen the Reindeer",
+      "id": 8746
     },
     {
       "key": {

@@ -39,8 +39,8 @@
         "id": 577
       },
       "standing": {
-        "raw": 2750,
-        "value": 2750,
+        "raw": 2800,
+        "value": 2800,
         "max": 3000,
         "tier": 3,
         "name": "Neutral"
@@ -55,8 +55,8 @@
         "id": 81
       },
       "standing": {
-        "raw": 15872,
-        "value": 6872,
+        "raw": 15935,
+        "value": 6935,
         "max": 12000,
         "tier": 5,
         "name": "Honored"
@@ -87,8 +87,8 @@
         "id": 87
       },
       "standing": {
-        "raw": -7375,
-        "value": 34625,
+        "raw": -7875,
+        "value": 34125,
         "max": 36000,
         "tier": 0,
         "name": "Hated"
@@ -103,8 +103,8 @@
         "id": 470
       },
       "standing": {
-        "raw": 5137,
-        "value": 2137,
+        "raw": 5187,
+        "value": 2187,
         "max": 6000,
         "tier": 4,
         "name": "Friendly"
@@ -119,8 +119,8 @@
         "id": 76
       },
       "standing": {
-        "raw": 18508,
-        "value": 9508,
+        "raw": 18571,
+        "value": 9571,
         "max": 12000,
         "tier": 5,
         "name": "Honored"
@@ -135,8 +135,8 @@
         "id": 530
       },
       "standing": {
-        "raw": 13820,
-        "value": 4820,
+        "raw": 14032,
+        "value": 5032,
         "max": 12000,
         "tier": 5,
         "name": "Honored"
@@ -151,8 +151,8 @@
         "id": 21
       },
       "standing": {
-        "raw": 2837,
-        "value": 2837,
+        "raw": 2937,
+        "value": 2937,
         "max": 3000,
         "tier": 3,
         "name": "Neutral"
@@ -215,8 +215,8 @@
         "id": 369
       },
       "standing": {
-        "raw": 2750,
-        "value": 2750,
+        "raw": 2800,
+        "value": 2800,
         "max": 3000,
         "tier": 3,
         "name": "Neutral"
@@ -247,8 +247,8 @@
         "id": 68
       },
       "standing": {
-        "raw": 21702,
-        "value": 702,
+        "raw": 21802,
+        "value": 802,
         "max": 21000,
         "tier": 6,
         "name": "Revered"
@@ -295,8 +295,8 @@
         "id": 2827
       },
       "standing": {
-        "raw": 2750,
-        "value": 2750,
+        "raw": 2800,
+        "value": 2800,
         "max": 3000,
         "tier": 3,
         "name": "Neutral"

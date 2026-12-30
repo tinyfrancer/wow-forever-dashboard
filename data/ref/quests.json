@@ -117,6 +117,16 @@
       "zone": "Stranglethorn Vale",
       "xp": 1300
     },
+    "187": {
+      "name": "Tiger Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 2050
+    },
+    "188": {
+      "name": "Tiger Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 2850
+    },
     "189": {
       "name": "Bloodscalp Ears",
       "zone": "Stranglethorn Vale",
@@ -143,10 +153,20 @@
       "zone": "Stranglethorn Vale",
       "xp": 1300
     },
+    "192": {
+      "name": "Panther Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 2150
+    },
     "194": {
       "name": "Raptor Mastery",
       "zone": "Stranglethorn Vale",
       "xp": 1350
+    },
+    "195": {
+      "name": "Raptor Mastery",
+      "zone": "Stranglethorn Vale",
+      "xp": 1400
     },
     "201": {
       "name": "Investigate the Camp",
@@ -5421,12 +5441,27 @@
       "name": "A Carefully Wrapped Present",
       "category": "Seasonal"
     },
+    "8746": {
+      "name": "Metzen the Reindeer",
+      "category": "Seasonal",
+      "xp": 550,
+      "reputations": [
+        {
+          "name": "Steamwheedle Cartel",
+          "value": 200
+        }
+      ]
+    },
     "8767": {
       "name": "A Gently Shaken Gift",
       "category": "Seasonal"
     },
     "8768": {
       "name": "A Gaily Wrapped Present",
+      "category": "Seasonal"
+    },
+    "8769": {
+      "name": "A Ticking Present",
       "category": "Seasonal"
     },
     "8803": {
@@ -6912,6 +6947,17 @@
         }
       ]
     },
+    "95511": {
+      "name": "Your First Feline Friend",
+      "zone": "Darnassus",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Darnassus",
+          "value": 25
+        }
+      ]
+    },
     "95621": {
       "name": "Trouble in the Valley",
       "zone": "The Barrens",
@@ -7313,11 +7359,66 @@
         }
       ]
     },
+    "96982": {
+      "name": "Your First Riding Kodo",
+      "zone": "Mulgore",
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
+    },
     "96984": {
       "name": "Heart of Disruption",
       "zone": "City of Dalaran",
       "type": "Dungeon",
       "xp": 9400
+    },
+    "96989": {
+      "name": "Your First Riding Raptor",
+      "zone": "Durotar",
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 25
+        }
+      ]
+    },
+    "96994": {
+      "name": "Your First Riding Wolf",
+      "zone": "Orgrimmar",
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "96996": {
+      "name": "Your First Riding Galestrider",
+      "zone": "Zephras Isle",
+      "xp": 3150,
+      "reputations": [
+        {
+          "name": "High Order",
+          "value": 25
+        },
+        {
+          "name": "Windshapers",
+          "value": 25
+        }
+      ]
+    },
+    "96997": {
+      "name": "A Steed in Death as They Were in Life",
+      "zone": "Tirisfal Glades",
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
     },
     "97003": {
       "name": "Chol'aruk the Ravener",
@@ -7335,6 +7436,133 @@
           "value": 150
         }
       ]
+    },
+    "97017": {
+      "name": "Your First Riding Ram",
+      "zone": "Dun Morogh",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Ironforge",
+          "value": 25
+        }
+      ]
+    },
+    "97018": {
+      "name": "Learning to Ride",
+      "zone": "Dun Morogh",
+      "reputations": [
+        {
+          "name": "Ironforge",
+          "value": 25
+        }
+      ]
+    },
+    "97045": {
+      "name": "Your First Horse",
+      "zone": "Elwynn Forest",
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 25
+        }
+      ]
+    },
+    "97046": {
+      "name": "Your First Mechanostrider",
+      "zone": "Dun Morogh",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Gnomeregan Exiles",
+          "value": 25
+        }
+      ]
+    },
+    "97074": {
+      "name": "Learning to Ride",
+      "zone": "Darnassus",
+      "reputations": [
+        {
+          "name": "Ironforge",
+          "value": 25
+        }
+      ]
+    },
+    "97170": {
+      "name": "Learning to Ride",
+      "zone": "Elwynn Forest",
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 25
+        }
+      ]
+    },
+    "97171": {
+      "name": "Your First Horse",
+      "zone": "Wetlands",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 25
+        }
+      ]
+    },
+    "97188": {
+      "name": "Learning to Ride",
+      "zone": "Dun Morogh",
+      "reputations": [
+        {
+          "name": "Gnomeregan Exiles",
+          "value": 25
+        }
+      ]
+    },
+    "97194": {
+      "name": "Learning to Ride",
+      "zone": "Orgrimmar",
+      "reputations": [
+        {
+          "name": "Orgrimmar",
+          "value": 25
+        }
+      ]
+    },
+    "97200": {
+      "name": "Learning to Ride",
+      "zone": "Orgrimmar",
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 25
+        }
+      ]
+    },
+    "97203": {
+      "name": "Learning to Ride",
+      "zone": "Tirisfal Glades",
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "97204": {
+      "name": "Learning to Ride",
+      "zone": "Mulgore",
+      "reputations": [
+        {
+          "name": "Undercity",
+          "value": 25
+        }
+      ]
+    },
+    "97205": {
+      "name": "Learning to Ride",
+      "zone": "Zephras Isle"
     },
     "97223": {
       "name": "Bloodtalon Matriarch",
@@ -7513,6 +7741,16 @@
       "zone": "Stranglethorn Vale",
       "xp": 2750,
       "money": 1800
+    },
+    "97446": {
+      "name": "Your First Riding Kodo",
+      "zone": "Stonetalon Mountains",
+      "reputations": [
+        {
+          "name": "Thunder Bluff",
+          "value": 25
+        }
+      ]
     },
     "97453": {
       "name": "Weed Whacked",
@@ -7760,6 +7998,17 @@
         {
           "name": "Thunder Bluff",
           "value": 150
+        }
+      ]
+    },
+    "98166": {
+      "name": "Your First Horse",
+      "zone": "Wetlands",
+      "xp": 1550,
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 25
         }
       ]
     },
@@ -8140,6 +8389,16 @@
         {
           "name": "Undercity",
           "value": 100
+        }
+      ]
+    },
+    "99326": {
+      "name": "Your First Horse",
+      "zone": "Hillsbrad Foothills",
+      "reputations": [
+        {
+          "name": "Stormwind",
+          "value": 25
         }
       ]
     },

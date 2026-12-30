@@ -24,6 +24,16 @@
         "id": 3130
       },
       "is_useable": true
+    },
+    {
+      "mount": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/mount/66?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Blue Skeletal Horse",
+        "id": 66
+      },
+      "is_useable": true
     }
   ]
 }

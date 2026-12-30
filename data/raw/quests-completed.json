@@ -373,6 +373,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/189?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Bloodscalp Ears",
+      "id": 189
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/374?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Proof of Demise",
@@ -506,6 +513,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/188?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Tiger Mastery",
+      "id": 188
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/450?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "A Recipe For Death",
@@ -580,6 +594,13 @@
       },
       "name": "The Damned",
       "id": 376
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8769?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Ticking Present",
+      "id": 8769
     },
     {
       "key": {
@@ -1126,6 +1147,13 @@
       },
       "name": "Ignition",
       "id": 858
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/582?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Headhunting",
+      "id": 582
     },
     {
       "key": {
@@ -1780,6 +1808,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/187?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Tiger Mastery",
+      "id": 187
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/92434?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Blood in the Streets",
@@ -2277,6 +2312,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95511?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Feline Friend",
+      "id": 95511
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/567?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Dangerous!",
@@ -2694,6 +2736,13 @@
       },
       "name": "Nether-lace Garment",
       "id": 1946
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/596?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Bloody Bone Necklaces",
+      "id": 596
     },
     {
       "key": {
@@ -3548,6 +3597,13 @@
       },
       "name": "Camping 101: Cooking",
       "id": 96629
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97328?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Anything of Value",
+      "id": 97328
     },
     {
       "key": {
@@ -4454,6 +4510,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/96997?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Steed in Death as They Were in Life",
+      "id": 96997
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/92818?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Big, No, MASSIVE Iron Axes",
@@ -4475,10 +4538,52 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97045?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Horse",
+      "id": 97045
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/96996?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Riding Galestrider",
+      "id": 96996
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/96608?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Great Outdoors",
       "id": 96608
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97046?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Mechanostrider",
+      "id": 97046
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/96989?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Riding Raptor",
+      "id": 96989
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/96982?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Riding Kodo",
+      "id": 96982
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/96994?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Riding Wolf",
+      "id": 96994
     },
     {
       "key": {
@@ -4573,6 +4678,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97171?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Horse",
+      "id": 97171
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/92471?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Aetheen of the Gales",
@@ -4608,6 +4720,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97170?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97170
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/96897?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Cult of the Damned",
@@ -4633,6 +4752,27 @@
       },
       "name": "Remnants of War",
       "id": 96898
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97205?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97205
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97074?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97074
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97188?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97188
     },
     {
       "key": {
@@ -4671,6 +4811,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97194?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97194
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/96059?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Camping 101: Enchanting",
@@ -4678,10 +4825,38 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97200?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97200
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/96896?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "A Righteous Cause",
       "id": 96896
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97017?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Riding Ram",
+      "id": 97017
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97203?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97203
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97018?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97018
     },
     {
       "key": {
@@ -4696,6 +4871,13 @@
       },
       "name": "Camping 101: First Aid",
       "id": 96047
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97204?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Learning to Ride",
+      "id": 97204
     },
     {
       "key": {
@@ -4731,6 +4913,13 @@
       },
       "name": "Shipping Label",
       "id": 98248
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/97446?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Riding Kodo",
+      "id": 97446
     },
     {
       "key": {
@@ -5049,6 +5238,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/98166?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Horse",
+      "id": 98166
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/98093?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Field to Clear",
@@ -5102,6 +5298,13 @@
       },
       "name": "The Longwalkers",
       "id": 98430
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/99326?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Your First Horse",
+      "id": 99326
     },
     {
       "key": {

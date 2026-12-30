@@ -496,8 +496,8 @@
         }
       },
       "durability": {
-        "value": 80,
-        "display_string": "Durability 80 / 80"
+        "value": 79,
+        "display_string": "Durability 79 / 80"
       }
     },
     {
