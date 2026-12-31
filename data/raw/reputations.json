@@ -39,11 +39,11 @@
         "id": 577
       },
       "standing": {
-        "raw": 2800,
-        "value": 2800,
-        "max": 3000,
-        "tier": 3,
-        "name": "Neutral"
+        "raw": 3000,
+        "value": 0,
+        "max": 6000,
+        "tier": 4,
+        "name": "Friendly"
       }
     },
     {
@@ -103,8 +103,8 @@
         "id": 470
       },
       "standing": {
-        "raw": 5187,
-        "value": 2187,
+        "raw": 5387,
+        "value": 2387,
         "max": 6000,
         "tier": 4,
         "name": "Friendly"
@@ -151,11 +151,11 @@
         "id": 21
       },
       "standing": {
-        "raw": 2937,
-        "value": 2937,
-        "max": 3000,
-        "tier": 3,
-        "name": "Neutral"
+        "raw": 3137,
+        "value": 137,
+        "max": 6000,
+        "tier": 4,
+        "name": "Friendly"
       }
     },
     {
@@ -215,11 +215,11 @@
         "id": 369
       },
       "standing": {
-        "raw": 2800,
-        "value": 2800,
-        "max": 3000,
-        "tier": 3,
-        "name": "Neutral"
+        "raw": 3000,
+        "value": 0,
+        "max": 6000,
+        "tier": 4,
+        "name": "Friendly"
       }
     },
     {
@@ -295,11 +295,11 @@
         "id": 2827
       },
       "standing": {
-        "raw": 2800,
-        "value": 2800,
-        "max": 3000,
-        "tier": 3,
-        "name": "Neutral"
+        "raw": 3000,
+        "value": 0,
+        "max": 6000,
+        "tier": 4,
+        "name": "Friendly"
       }
     },
     {

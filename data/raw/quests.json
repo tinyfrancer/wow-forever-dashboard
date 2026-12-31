@@ -191,17 +191,17 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6623?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Horde Trauma",
+      "id": 6623
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/6921?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Amongst the Ruins",
       "id": 6921
-    },
-    {
-      "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/8746?namespace=static-1.60.1_70399-forever-us"
-      },
-      "name": "Metzen the Reindeer",
-      "id": 8746
     },
     {
       "key": {

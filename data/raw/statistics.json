@@ -4,7 +4,7 @@
       "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/statistics?namespace=profile-forever-us"
     }
   },
-  "health": 1310,
+  "health": 1340,
   "power": 2838,
   "power_type": {
     "key": {
@@ -24,7 +24,7 @@
   },
   "agility": {
     "base": 27,
-    "effective": 34
+    "effective": 45
   },
   "intellect": {
     "base": 79,
@@ -32,11 +32,11 @@
   },
   "stamina": {
     "base": 35,
-    "effective": 64
+    "effective": 66
   },
   "melee_crit": {
     "rating_bonus": 0,
-    "value": 2.1114001,
+    "value": 2.7945004,
     "rating_normalized": 0
   },
   "melee_haste": {
@@ -49,7 +49,7 @@
     "value": 0,
     "rating_normalized": 0
   },
-  "bonus_armor": 0,
+  "bonus_armor": 60,
   "lifesteal": {
     "rating_bonus": 0,
     "value": 0,
@@ -83,12 +83,12 @@
   "mana_regen": 94,
   "mana_regen_combat": 0,
   "armor": {
-    "base": 0,
-    "effective": 384
+    "base": 60,
+    "effective": 466
   },
   "dodge": {
     "rating_bonus": 0,
-    "value": 4.6314,
+    "value": 5.3145003,
     "rating_normalized": 0
   },
   "parry": {
@@ -103,7 +103,7 @@
   },
   "ranged_crit": {
     "rating_bonus": 0,
-    "value": 4.5113997,
+    "value": 5.1945,
     "rating_normalized": 0
   },
   "ranged_haste": {

@@ -4,7 +4,7 @@
       "href": "https://us.api.blizzard.com/profile/wow/character/rommoirak-bombadil/achievements?namespace=profile-forever-us"
     }
   },
-  "total_quantity": 8,
+  "total_quantity": 10,
   "total_points": 0,
   "achievements": [
     {
@@ -55,15 +55,16 @@
       },
       "criteria": {
         "id": 221515,
-        "is_completed": false,
+        "is_completed": true,
         "child_criteria": [
           {
             "id": 221516,
-            "amount": 131,
-            "is_completed": false
+            "amount": 225,
+            "is_completed": true
           }
         ]
-      }
+      },
+      "completed_timestamp": 1798680360000
     },
     {
       "id": 62019,
@@ -76,15 +77,16 @@
       },
       "criteria": {
         "id": 221517,
-        "is_completed": false,
+        "is_completed": true,
         "child_criteria": [
           {
             "id": 221518,
-            "amount": 131,
-            "is_completed": false
+            "amount": 225,
+            "is_completed": true
           }
         ]
-      }
+      },
+      "completed_timestamp": 1798686720000
     },
     {
       "id": 62020,
@@ -101,7 +103,7 @@
         "child_criteria": [
           {
             "id": 221520,
-            "amount": 131,
+            "amount": 225,
             "is_completed": false
           }
         ]
@@ -2254,6 +2256,57 @@
       }
     },
     {
+      "id": 850,
+      "achievement": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement/850?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Explore Dustwallow Marsh",
+        "id": 850
+      },
+      "criteria": {
+        "id": 127353,
+        "is_completed": false,
+        "child_criteria": [
+          {
+            "id": 127354,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 127355,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127356,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127357,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127358,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127359,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127360,
+            "amount": 0,
+            "is_completed": false
+          }
+        ]
+      }
+    },
+    {
       "id": 851,
       "achievement": {
         "key": {
@@ -2288,8 +2341,8 @@
           },
           {
             "id": 123945,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 123946,
@@ -2328,8 +2381,8 @@
           },
           {
             "id": 123953,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 123954,
@@ -2358,8 +2411,8 @@
           },
           {
             "id": 123959,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 123960,
@@ -2494,6 +2547,17 @@
     {
       "category": {
         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement-category/15589?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Enchanting",
+        "id": 15589
+      },
+      "quantity": 2,
+      "points": 0
+    },
+    {
+      "category": {
+        "key": {
           "href": "https://us.api.blizzard.com/data/wow/achievement-category/14778?namespace=static-1.60.1_70399-forever-us"
         },
         "name": "Kalimdor",
@@ -2521,11 +2585,31 @@
         "name": "Tradeskills",
         "id": 15586
       },
-      "quantity": 2,
+      "quantity": 4,
       "points": 0
     }
   ],
   "recent_events": [
+    {
+      "achievement": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement/62019?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Expert Enchanter",
+        "id": 62019
+      },
+      "timestamp": 1798686720000
+    },
+    {
+      "achievement": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement/62018?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Journeyman Enchanter",
+        "id": 62018
+      },
+      "timestamp": 1798680360000
+    },
     {
       "achievement": {
         "key": {
