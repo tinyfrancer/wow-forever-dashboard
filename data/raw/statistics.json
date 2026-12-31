@@ -5,7 +5,7 @@
     }
   },
   "health": 1340,
-  "power": 2838,
+  "power": 3063,
   "power_type": {
     "key": {
       "href": "https://us.api.blizzard.com/data/wow/power-type/0?namespace=static-1.60.1_70399-forever-us"
@@ -28,7 +28,7 @@
   },
   "intellect": {
     "base": 79,
-    "effective": 151
+    "effective": 166
   },
   "stamina": {
     "base": 35,
@@ -36,7 +36,7 @@
   },
   "melee_crit": {
     "rating_bonus": 0,
-    "value": 2.7945004,
+    "value": 5.7945004,
     "rating_normalized": 0
   },
   "melee_haste": {
@@ -77,11 +77,11 @@
   "spell_penetration": 0,
   "spell_crit": {
     "rating_bonus": 0,
-    "value": 4.3676,
+    "value": 7.7816,
     "rating_normalized": 0
   },
   "mana_regen": 94,
-  "mana_regen_combat": 0,
+  "mana_regen_combat": 47,
   "armor": {
     "base": 60,
     "effective": 466
@@ -103,7 +103,7 @@
   },
   "ranged_crit": {
     "rating_bonus": 0,
-    "value": 5.1945,
+    "value": 8.1945,
     "rating_normalized": 0
   },
   "ranged_haste": {
@@ -178,7 +178,7 @@
   },
   "spell_hit": {
     "rating_bonus": 0,
-    "value": 6,
+    "value": 4,
     "rating_normalized": 0
   }
 }

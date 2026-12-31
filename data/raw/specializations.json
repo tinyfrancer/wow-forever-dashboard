@@ -20,38 +20,23 @@
         {
           "specialization": {
             "key": {
-              "href": "https://us.api.blizzard.com/data/wow/playable-specialization/8?namespace=static-1.60.1_70399-forever-us"
+              "href": "https://us.api.blizzard.com/data/wow/playable-specialization/237?namespace=static-1.60.1_70399-forever-us"
             },
-            "name": "Fire",
-            "id": 8
+            "name": "Arcane",
+            "id": 237
           },
           "talents": [
             {
               "talent": {
-                "name": "Incineration",
-                "id": 135326
+                "name": "Improved Channeling",
+                "id": 135343
               },
               "spell_tooltip": {
                 "spell": {
-                  "name": "Incineration",
-                  "id": 18459
+                  "name": "Improved Channeling",
+                  "id": 11237
                 },
-                "description": "Increases the critical strike chance of your Fire Blast, Ice Lance, Arcane Blast, and Scorch spells by 4%.",
-                "cast_time": "Passive"
-              },
-              "talent_rank": 2
-            },
-            {
-              "talent": {
-                "name": "Accelerant",
-                "id": 135325
-              },
-              "spell_tooltip": {
-                "spell": {
-                  "name": "Accelerant",
-                  "id": 11069
-                },
-                "description": "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by 0.5 sec.",
+                "description": "Gives your Arcane Missiles spell a 100% chance and your Arcane Blast and Arcane Wrath spells a 70% chance to not lose casting time when you take damage.",
                 "cast_time": "Passive",
                 "power_cost": null
               },
@@ -59,15 +44,15 @@
             },
             {
               "talent": {
-                "name": "Ignite",
-                "id": 135324
+                "name": "Arcane Concentration",
+                "id": 135340
               },
               "spell_tooltip": {
                 "spell": {
-                  "name": "Ignite",
-                  "id": 11119
+                  "name": "Arcane Concentration",
+                  "id": 11213
                 },
-                "description": "Your critical strikes from Fire damage spells cause the target to burn for an additional 40% of your spell's damage over 4 sec.",
+                "description": "Gives you a 10% chance of entering a Clearcasting state after any damage spell hits a target.  The Clearcasting state reduces the mana cost of your next damage spell by 100%.",
                 "cast_time": "Passive",
                 "power_cost": null
               },
@@ -75,95 +60,30 @@
             },
             {
               "talent": {
-                "name": "Flame Throwing",
-                "id": 135323
+                "name": "Missile Barrage",
+                "id": 135339
               },
               "spell_tooltip": {
                 "spell": {
-                  "name": "Flame Throwing",
-                  "id": 11100
+                  "name": "Missile Barrage",
+                  "id": 400588
                 },
-                "description": "Increases the range of your Fire spells by 6 yards.",
-                "cast_time": "Passive",
-                "power_cost": null
-              },
-              "talent_rank": 2
-            },
-            {
-              "talent": {
-                "name": "Burning Soul",
-                "id": 135319
-              },
-              "spell_tooltip": {
-                "spell": {
-                  "name": "Burning Soul",
-                  "id": 11083
-                },
-                "description": "Gives your Fire spells a 70% chance to not lose casting time when you take damage and reduces the threat caused by your Fire spells by 30%.",
-                "cast_time": "Passive",
-                "power_cost": null
-              },
-              "talent_rank": 3
-            },
-            {
-              "talent": {
-                "name": "Pyroblast",
-                "id": 135320
-              },
-              "spell_tooltip": {
-                "spell": {
-                  "name": "Pyroblast",
-                  "id": 11366
-                },
-                "description": "Hurls an immense fiery boulder that causes 213 to 259 Fire damage and an additional 113 Fire damage over 12 sec.",
-                "cast_time": "6 sec cast",
-                "power_cost": "125 Mana",
-                "range": "35 yd range"
-              },
-              "talent_rank": 1
-            },
-            {
-              "talent": {
-                "name": "Improved Fire Blast",
-                "id": 135327
-              },
-              "spell_tooltip": {
-                "spell": {
-                  "name": "Improved Fire Blast",
-                  "id": 11078
-                },
-                "description": "Reduces the cooldown of your Fire Blast spell by 2 sec and increases its range by 15 yards.",
-                "cast_time": "Passive",
-                "power_cost": null
-              },
-              "talent_rank": 2
-            },
-            {
-              "talent": {
-                "name": "Heating Up",
-                "id": 135316
-              },
-              "spell_tooltip": {
-                "spell": {
-                  "name": "Heating Up",
-                  "id": 400624
-                },
-                "description": "Non-periodic critical strikes with Fireball, Frostfire Bolt, Fire Blast, and Scorch reduce the cast time of your next Pyroblast cast within 20 sec by 25%, stacking up to 3 times. Fire Blast grants an additional stack every time it deals damage.",
+                "description": "Gives your Arcane Blast spell a 40% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a 20% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
                 "cast_time": "Passive"
               },
-              "talent_rank": 1
+              "talent_rank": 2
             },
             {
               "talent": {
-                "name": "Critical Mass",
-                "id": 135314
+                "name": "Arcane Impact",
+                "id": 135337
               },
               "spell_tooltip": {
                 "spell": {
-                  "name": "Critical Mass",
-                  "id": 11115
+                  "name": "Arcane Impact",
+                  "id": 11242
                 },
-                "description": "Increases the critical strike chance of your Fire spells by 6%.",
+                "description": "Increases the critical strike chance of your Arcane spells by 6%.",
                 "cast_time": "Passive",
                 "power_cost": null
               },
@@ -171,40 +91,105 @@
             },
             {
               "talent": {
-                "name": "Blast Wave",
-                "id": 135313
+                "name": "Arcane Blast",
+                "id": 135336
               },
               "spell_tooltip": {
                 "spell": {
-                  "name": "Blast Wave",
-                  "id": 11113
+                  "name": "Arcane Blast",
+                  "id": 400574
                 },
-                "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 167 to 201 Fire damage, and Dazing them for 50% reduced movement speed for 6 sec.",
+                "description": "Blasts the target with energy, dealing 90 to 99 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+                "cast_time": "1.5 sec cast",
+                "power_cost": "128 Mana",
+                "range": "30 yd range"
+              },
+              "talent_rank": 1
+            },
+            {
+              "talent": {
+                "name": "Arcane Meditation",
+                "id": 135333
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Arcane Meditation",
+                  "id": 18462
+                },
+                "description": "Allows 50% of your Mana regeneration to continue while casting.",
+                "cast_time": "Passive"
+              },
+              "talent_rank": 3
+            },
+            {
+              "talent": {
+                "name": "Arcane Wrath",
+                "id": 145958
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Arcane Wrath",
+                  "id": 1326079
+                },
+                "description": "Launches a projectile of pure Arcane energy at the enemy target, causing 262 to 293 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+                "cast_time": "3.5 sec cast",
+                "power_cost": "140 Mana",
+                "range": "30 yd range",
+                "cooldown": "6 sec cooldown"
+              },
+              "talent_rank": 1
+            },
+            {
+              "talent": {
+                "name": "Presence of Mind",
+                "id": 135331
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Presence of Mind",
+                  "id": 12043
+                },
+                "description": "When activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell.",
                 "cast_time": "Instant",
-                "power_cost": "215 Mana",
-                "cooldown": "45 sec cooldown"
+                "power_cost": null,
+                "cooldown": "3 min cooldown"
               },
               "talent_rank": 1
             },
             {
               "talent": {
-                "name": "Fire Power",
-                "id": 135312
+                "name": "Arcane Mind",
+                "id": 135330
               },
               "spell_tooltip": {
                 "spell": {
-                  "name": "Fire Power",
-                  "id": 11124
+                  "name": "Arcane Mind",
+                  "id": 11232
                 },
-                "description": "Increases the damage done by your Fire spells by 3% per your Fire effects on the target, up to a maximum increase of 12%. Effects which mix multiple schools of magic do not qualify.",
+                "description": "Increases your Intellect by 10% and increases the critical strike damage bonus of your Arcane spells by 100%.",
                 "cast_time": "Passive",
                 "power_cost": null
+              },
+              "talent_rank": 5
+            },
+            {
+              "talent": {
+                "name": "Arcane Instability",
+                "id": 135329
+              },
+              "spell_tooltip": {
+                "spell": {
+                  "name": "Arcane Instability",
+                  "id": 15058
+                },
+                "description": "Increases the damage done by your spells by 3% and your critical strike chance by 3%.",
+                "cast_time": "Passive"
               },
               "talent_rank": 3
             }
           ],
-          "specialization_name": "Fire",
-          "spent_points": 28
+          "specialization_name": "Arcane",
+          "spent_points": 29
         },
         {
           "specialization": {
@@ -225,15 +210,15 @@
                   "name": "Precision",
                   "id": 29438
                 },
-                "description": "Improves your chance to hit with all spells by 6%.",
+                "description": "Improves your chance to hit with all spells by 4%.",
                 "cast_time": "Passive",
                 "power_cost": null
               },
-              "talent_rank": 3
+              "talent_rank": 2
             }
           ],
           "specialization_name": "Frost",
-          "spent_points": 3
+          "spent_points": 2
         }
       ]
     }
