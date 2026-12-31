@@ -44,6 +44,12 @@
       "level": 42,
       "icon": "item-7064.jpg"
     },
+    "7714": {
+      "icon": "item-7714.jpg"
+    },
+    "7757": {
+      "icon": "item-7757.jpg"
+    },
     "10009": {
       "level": 43,
       "icon": "item-10009.jpg"
@@ -51,6 +57,14 @@
     "10019": {
       "level": 45,
       "icon": "item-10019.jpg"
+    },
+    "11263": {
+      "level": 40,
+      "icon": "item-11263.jpg"
+    },
+    "15981": {
+      "level": 47,
+      "icon": "item-15981.jpg"
     },
     "16975": {
       "level": 27,
@@ -60,9 +74,40 @@
       "level": 20,
       "icon": "item-16981.jpg"
     },
+    "17719": {
+      "icon": "item-17719.jpg"
+    },
+    "18338": {
+      "icon": "item-18338.jpg"
+    },
+    "20035": {
+      "icon": "item-20035.jpg"
+    },
+    "221344": {
+      "level": 55,
+      "icon": "item-221344.jpg"
+    },
+    "249144": {
+      "level": 42,
+      "icon": "item-249144.jpg"
+    },
+    "249453": {
+      "level": 50,
+      "icon": "item-249453.jpg"
+    },
+    "271803": {
+      "level": 42,
+      "icon": "item-271803.jpg"
+    },
+    "274998": {
+      "icon": "item-274998.jpg"
+    },
     "276895": {
       "level": 30,
       "icon": "item-276895.jpg"
+    },
+    "279886": {
+      "icon": "item-279886.jpg"
     },
     "281265": {
       "level": 20,
