@@ -793,7 +793,7 @@ function uldaman(d) {
   const extra = t?.steps.find((s) => !s.rod), solo = level >= 50 ? "You could try it alone now." : `Alone, I'd wait until about 50.`;
   const lessons = b ? [...b.ranks.map((k) => ({ id: `k${k.cap}`, at: k.skill, name: k.what, text: `From ${k.where}. You need it to pass ${k.last}.`, fee: k.fee })), ...b.learn.map((l) => ({ id: `l${l.id}`, at: l.from, name: l.name, text: `${l.how === "auction" ? "At auction" : `From ${person(l)}`}.`, fee: l.fee }))].sort((x, y) => x.at - y.at) : [];
   return [
-    h("section.stop", h("p.note", "Annora, inside Uldaman"), h("h2", b?.steps.length ? `Get Enchanting to ${u.stop} first` : u.points >= u.stop ? "You're ready to go" : "The trip to Annora"),
+    h("section.stop", h("p.note", "Annora, inside Uldaman"), h("h2", b?.steps.length ? `Get Enchanting to ${u.stop} first` : u.points >= u.stop ? (level >= 50 ? "You're ready to go" : "Your Enchanting is ready") : "The trip to Annora"),
       h("p", `She's the only one who trains past 225. ${total == null ? `Her training and ${left.length} recipes cost ${tidy(hers(u))}.` : `Everything comes to about ${tidy(total)}: ${tidy(total - hers(u))} to get your skill there, and ${tidy(hers(u))} for her training and ${left.length} recipes.`}`),
       h("p.note", `${level >= u.artisan.level ? `You're past level ${u.artisan.level}, so she'll train you.` : `She trains from level ${u.artisan.level}.`} Groups go from about 41. ${solo}`)),
     b ? h("div.rows", { style: "margin-top:1rem" },
@@ -802,11 +802,11 @@ function uldaman(d) {
         h("h3", { style: "margin-top:.8rem" }, "Learn"), h("div.ticks", lessons.map((l) => tick(l.id, `At ${l.at}: ${l.name}`, l.text, money(l.fee)))),
         h("h3", { style: "margin-top:.8rem" }, "Make, in this order"), h("ul", b.steps.map((s) => h("li", h("span", `${n(s.crafts)} × `, link(s.item ? "item" : "spell", s.item ?? s.id, s.name)), h("span.num", `${s.from} to ${s.to}`)))),
         h("p.note", { style: "margin-top:.4rem" }, `${u.points <= 150 && b.ranks.length ? "One trip will do: get to 150 in the Undercity, buy the rest there, and do everything after 150 beside Hgarth. He teaches each step as you reach it. " : ""}The counts are averages, so bring a few extra.`)]) : null,
-      h("details", { open: true }, h("summary", h("div", h("b", "2. In your bags"), h("small", "There's no bank or auction house near her")), h("span")), h("div.in", h("div.ticks",
+      h("details", { open: true }, h("summary", h("div", h("b", b.steps.length ? "2. In your bags" : "1. In your bags"), h("small", "There's no bank or auction house near her")), h("span")), h("div.in", h("div.ticks",
         tick("rod", rod, "Your best rod is enough. It does every lower enchant, as you found."),
         t.buy.map((x) => tick(`t${x.id}`, `${n(x.amount)} ${x.name}`, extra && t.buy.length === 1 ? `For ${extra.name}: about ${n(extra.crafts)} on average, and ${n(extra.sure)} to be all but sure.` : null, rough(x.amount * x.each))),
         tick("gold", `${tidy(Math.ceil(hers(u) / 10000) * 10000)} in your purse`, `${u.cap < 300 ? `${money(u.artisan.fee)} for Artisan Enchanting, and ` : ""}${money(left.reduce((v, r) => v + r.fee, 0))} for ${plural(left.length, "recipe")}.`)))),
-      row("3. In her room: 225 to 250", `${plural(left.length, "recipe")} nobody else teaches`, h("span.coin", tidy(hers(u))), [
+      row(`${b.steps.length ? 3 : 2}. In her room: 225 to 250`, `${plural(left.length, "recipe")} nobody else teaches`, h("span.coin", tidy(hers(u))), [
         h("p.note", `Learn Artisan first, then make ${extra?.name ?? "your enchants"} on your own gear and stop at each step to learn what opened up. The last ones need 250.`),
         h("div.ticks", tick("artisan", "Artisan Enchanting", `Needs ${u.artisan.skill} and level ${u.artisan.level}. Takes your limit to 300.`, money(u.artisan.fee), u.cap >= 300), u.recipes.map((r) => tick(`r${r.id}`, `At ${r.skill}: ${r.name.replace(/^Enchant /, "")}`, null, money(r.fee), r.known)))])) :
       h("p.note", { style: "margin:1rem 0" }, "The shopping list needs fresh auction prices and the recipe list. It comes back with the next good update."),
