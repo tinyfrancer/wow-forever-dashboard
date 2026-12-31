@@ -49,27 +49,15 @@ async function get(token, path, namespace, timeout = 20000) {
 const token = await getToken();
 const each = async (ids, one) => { const out = {}, q = [...ids]; await Promise.all(Array.from({ length: 20 }, async () => { while (q.length) { const id = q.shift(); try { out[id] = await one(id); } catch (e) { out[id] = { error: String(e) }; } } })); return out; };
 const g = (path) => get(token, `/data/wow/${path}`, "static");
-const out = { at: new Date().toISOString(), tried: {} };
-out.trees = {};
-for (const spec of [237, 8, 6]) { const s = (await g(`playable-specialization/${spec}`)).body; const href = s?.spec_talent_tree?.key?.href ?? ""; const path = /data\/wow\/(.*?)\?/.exec(href)?.[1]; const r = path ? await g(path) : { status: "no tree" }; out.trees[spec] = r.body ?? [r.status, JSON.stringify(s).slice(0, 1500)]; }
-out.index = (await g("talent-tree/index")).body;
-if (Array.isArray(out.trees[237])) for (const t of [...(out.index?.spec_talent_trees ?? []), ...(out.index?.class_talent_trees ?? [])]) if (/Arcane|Mage|Fire|Frost/.test(t.name)) { const path = /data\/wow\/(.*?)\?/.exec(t.key.href)[1]; out.trees[path] = (await g(path)).body; }
-out.raw = await each([271803, 6505, 7713, 7714], async (id) => (await g(`item/${id}`)).body);
-const NAMES = ["Shadowlight Athame", "Farraki Kris", "Farraki Papyrus", "Peacekeeper Wand", "White Obsidian Wand", "Sacrificial Sword", "Tidesong Wand", "Staff of Sorrow", "Lethtendris's Wand", "Sparklance Wand", "Dancing Flame", "Coldbringer Spine", "Soulsplatter Mace", "Greatstaff of the Necrokhans", "Obsidian Power Source", "Tome of the Lost"];
-out.named = {};
-for (const n of NAMES) { const r = await fetch(`${API}/data/wow/search/item?namespace=static-forever-us&_pageSize=20&orderby=id&name.en_US=${encodeURIComponent(n)}`, { headers: { Authorization: `Bearer ${token}` } }); const b = r.ok ? await r.json() : null; out.named[n] = b?.results?.map((x) => [x.data.id, x.data.name?.en_US, x.data.level]).filter((x) => x[1] === n) ?? r.status; }
+const out = { at: new Date().toISOString(), listed: {}, names: {}, icons: {} };
 const profile = JSON.parse(await readFile(new URL("../data/raw/profile.json", import.meta.url)));
 const old = JSON.parse(await readFile(new URL("../cache/prices.json", import.meta.url)));
 const single = await get(token, `/data/wow/ruleset/${profile.ruleset.id}/auctions/${old.house}`, "dynamic", 60000);
-const listed = new Set((single.body?.auctions ?? []).map((a) => a.item.id));
-const known = new Set(JSON.parse(await readFile(new URL("arms-ids.json", import.meta.url))));
-const wanted = new Set([...known, ...[...listed].filter((id) => id > 200000), ...Object.values(out.named).flat().filter(Array.isArray).map((x) => x[0]), 873, 11904, 20035, 221344]);
-out.count = [listed.size, wanted.size];
-const all = await each([...wanted].slice(0, 6000), async (id) => { const b = (await g(`item/${id}`)).body, p = b?.preview_item; if (!b || !(b.item_class?.id === 2 && ["Sword", "Staff", "Dagger", "Wand"].includes(b.item_subclass?.name) || b.inventory_type?.type === "HOLDABLE") || b.level < 35) return null; return { name: b.name, q: b.quality?.type, cls: b.item_class?.id, sub: b.item_subclass?.name, slot: b.inventory_type?.type, level: b.level, need: b.required_level, sell: b.sell_price, bind: p?.binding?.type, stats: p?.stats?.map((s) => s.display.display_string), dps: p?.weapon?.dps?.value, dmg: p?.weapon?.damage?.display_string, speed: p?.weapon?.attack_speed?.value, fx: p?.spells?.map((s) => s.description), req: p?.requirements && JSON.stringify(p.requirements).slice(0, 400) }; });
-out.items = Object.fromEntries(Object.entries(all).filter(([, v]) => v));
-out.auctionsAt = single.at; out.offers = {};
-for (const a of single.body?.auctions ?? []) if (out.items[a.item.id] && a.buyout) (out.offers[a.item.id] ??= []).push([a.buyout, a.item.bonus_lists, a.item.modifiers]);
-for (const id in out.offers) out.offers[id] = out.offers[id].sort((a, b) => a[0] - b[0]).slice(0, 15);
-await mkdir(new URL("../cache/", import.meta.url), { recursive: true });
+const known = new Set([...JSON.parse(await readFile(new URL("arms-ids.json", import.meta.url))), 873, 7757, 12250, 12252, 249144, 249234, 249232, 13034, 15928, 7611, 20750, 20749, 20748, 20746, 20745, 20744]);
+out.auctionsAt = single.at;
+for (const a of single.body?.auctions ?? []) if (known.has(a.item.id) && a.buyout) (out.listed[a.item.id] ??= []).push([a.buyout, a.item.bonus_lists, a.item.modifiers, a.quantity]);
+for (const id in out.listed) out.listed[id] = out.listed[id].sort((a, b) => a[0] - b[0]).slice(0, 12);
+out.names = await each([873, 7757, 7713, 7714, 18082, 20035, 279886, 11784, 11750, 17719, 9527, 6505, 221344, 7515, 11263, 271803, 249234, 249144, 249232], async (id) => { const r = await g(`item/${id}`), m = await g(`media/item/${id}`); return [r.status, r.body?.name, r.body?.preview_item?.stats?.map((s) => s.display.display_string), m.status, m.body?.assets?.[0]?.value]; });
+out.spells = await each([400574, 1326079, 5143, 12042, 12043, 116, 122, 6057, 11237, 11210, 11213, 400588, 11242, 18462, 11232, 15058, 11247, 18459, 11069, 11078, 29438], async (id) => { const r = await g(`spell/${id}`), m = await g(`media/spell/${id}`); return [r.status, r.body?.name, r.body?.description, m.status, m.body?.assets?.[0]?.value]; });
 await writeFile(new URL("../cache/arms.json", import.meta.url), JSON.stringify(out));
-console.log(out.count, Object.keys(out.items).length, "items", Object.keys(out.offers).length, "listed", JSON.stringify(out.named));
+console.log(Object.keys(out.listed).length, "listed", JSON.stringify(out.names).slice(0, 3000));
