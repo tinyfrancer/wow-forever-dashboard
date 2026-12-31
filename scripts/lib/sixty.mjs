@@ -12,8 +12,13 @@ export const RIDING = { full: 1000, honored: 900 };
 const SPELLS = { 42: 12.4, 44: 7, 46: 10.7, 48: 18.7, 50: 20.8, 52: 17.9, 54: 18.2, 56: 18.1, 58: 16.2, 60: 39.3 };
 // Median hours a level takes, from the Icy Veins app's players (timesaver.gg).
 const HOURS = (level) => (level < 40 ? 3.7 : level < 50 ? 4.5 : 5.3);
-// What a quest pays on average: the share that pay any coin times what those pay, in gold (hardcorehelper.com, from the game's quest data).
+// A quest pays what Blizzard's data says. For one that isn't looked up yet, the average: the share that pay any coin times
+// what those pay, in gold (hardcorehelper.com, from the game's quest data).
 const PAYS = (questLevel) => (questLevel < 40 ? 0.1 : questLevel < 48 ? 0.25 * 0.63 : questLevel < 55 ? 0.61 * 1.1 : 0.39 * 1.8);
+// Quests that charge gold, by their own text.
+const TAKES = { 5514: 15, 84157: 20, 8921: 40 };
+// Its reward sells for 25g, and the quest after it takes that away for 1g 60s and an insignia.
+const BOX = { quest: 96337, next: 96376, sells: 25 };
 const MOON = 14342; // Mooncloth
 const COOLDOWN = 95 / 24; // days
 
@@ -30,13 +35,15 @@ export function questShare(route) {
 
 // Finish one zone after the other, by the level of its quests, and see what level that makes. Shuffling the zones changes the
 // XP by about 2%, so the order is a suggestion. Half of the kills still count for a quest that's done late.
-export function sweep(groups, { level, xp, share }) {
+export function sweep(groups, { level, xp, share, rewards = {} }) {
   let at = level, have = xp;
-  const pays = {}; // gold from quests at each level
+  const pays = {}; // gold from quests at each level: coin, and what a vendor gives for the rewards
   const zones = groups.filter((g) => g.kind === "zone" && g.quests.length >= 5 && !CITIES.has(g.name)).sort((a, b) => middle(a) - middle(b) || b.quests.length - a.quests.length).map((g) => {
     const from = at;
     for (const q of [...g.quests].sort((a, b) => a.lvl - b.lvl)) {
-      pays[at] = (pays[at] ?? 0) + PAYS(q.lvl);
+      const r = rewards[q.id], here = (pays[at] ??= { coin: 0, items: 0 });
+      here.coin += r ? r.coin / 10000 : PAYS(q.lvl);
+      here.items += r ? r.items / 10000 : 0;
       if (at >= MAX_LEVEL) continue;
       have += questXp(q.xp ?? 0, q.lvl, at) * (0.5 + 0.5 / share);
       while (at < MAX_LEVEL && have >= xpForLevel(at)) { have -= xpForLevel(at); at++; }
@@ -46,9 +53,28 @@ export function sweep(groups, { level, xp, share }) {
   return { zones, pays };
 }
 
+// Everything the quests left would bring, in gold. Of two quests where doing one shuts the other, only the first counts.
+export function haul({ groups, either = [] }, rewards) {
+  const shut = new Set(either.map(([, b]) => b.id)), has = new Set(), out = { quests: 0, known: 0, coin: 0, items: 0, group: 0 };
+  for (const g of groups) for (const q of g.quests) {
+    if (shut.has(q.id)) continue;
+    has.add(q.id);
+    out.quests++;
+    const r = rewards[q.id];
+    if (!r) { out.coin += PAYS(q.lvl); continue; }
+    out.known++;
+    out.coin += r.coin / 10000;
+    out.items += r.items / 10000;
+    if (g.kind === "dungeon" || g.kind === "raid" || q.elite) out.group += (r.coin + r.items) / 10000;
+  }
+  for (const k of ["coin", "items", "group"]) out[k] = Math.round(out[k]);
+  const takes = Object.keys(TAKES).filter((id) => has.has(+id));
+  return { ...out, takes: takes.length ? { quests: takes.length, gold: takes.reduce((t, id) => t + TAKES[id], 0) } : undefined, box: has.has(BOX.quest) ? BOX : undefined };
+}
+
 // Four stretches of five levels, each with its zones, its dungeons and what the trainer wants.
-export function road({ groups, spelunker, level, xp, route, dungeonOf }) {
-  const { zones, pays } = sweep(groups, { level, xp, share: questShare(route) });
+export function road({ groups, spelunker, level, xp, route, dungeonOf, rewards }) {
+  const { zones, pays } = sweep(groups, { level, xp, share: questShare(route), rewards });
   const counts = {};
   for (const a of spelunker) for (const part of a.missing) { const d = dungeonOf(part); if (d && !(counts[d] ??= []).includes(a.name)) counts[d].push(a.name); }
   // Class quests that open at a level still to come.
@@ -84,11 +110,11 @@ export function purse({ level, xp, history, pays, sell, reputations, plan, tailo
   const moon = sell.find((x) => x.id === MOON);
   // Level by level: hours, coin from quests and what the trainer takes. Spells at 60 can wait for the mount.
   const levels = [];
-  for (let l = level; l < MAX_LEVEL; l++) levels.push({ level: l, at: roadTo(l, l === level ? xp : 0), hours: l === level ? HOURS(l) * (1 - xp / xpForLevel(l)) : HOURS(l), quests: pays[l] ?? 0, spells: SPELLS[l] && l > level ? SPELLS[l] : 0 });
+  for (let l = level; l < MAX_LEVEL; l++) levels.push({ level: l, at: roadTo(l, l === level ? xp : 0), hours: l === level ? HOURS(l) * (1 - xp / xpForLevel(l)) : HOURS(l), quests: pays[l]?.coin ?? 0, items: pays[l]?.items ?? 0, spells: SPELLS[l] && l > level ? SPELLS[l] : 0 });
   const out = {
     goal: honored ? RIDING.honored : RIDING.full, full: RIDING.full, honored,
     hours: Math.round(hours), days, span: Math.round(span), levels, at: roadTo(level, xp), end: roadTo(MAX_LEVEL, 0), at60: SPELLS[60],
-    quests: Math.round(levels.reduce((n, l) => n + l.quests, 0)), spells: Math.round(levels.reduce((n, l) => n + l.spells, 0)),
+    quests: Math.round(levels.reduce((n, l) => n + l.quests, 0)), items: Math.round(levels.reduce((n, l) => n + l.items, 0)), spells: Math.round(levels.reduce((n, l) => n + l.spells, 0)),
     moon: moon && { keep: moon.keep, ask: moon.ask, make: moon.make, listings: moon.listings, every: COOLDOWN },
   };
   // Tailoring now, or after Mooncloth has carried it as far as it always gives a point.

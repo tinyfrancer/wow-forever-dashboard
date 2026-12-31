@@ -116,6 +116,8 @@ async function main() {
   }
 
   await updateReference(token, bodies);
+  // Without these the gold plan goes by averages.
+  await updateRewards(token).catch((err) => console.log(`::warning::No quest rewards: ${err.message}`));
   await updateHistory(bodies);
   // Without the recipe book the page has no profession plan, and everything else as usual.
   await updateBook(token, bodies.professions).catch((err) => console.log(`::warning::No recipe book: ${err.message}`));
@@ -175,6 +177,30 @@ async function saveImage(src, file) {
   } catch {
     return null;
   }
+}
+
+// What the quests still to do pay: their coin, and what a vendor gives for their items, in copper. The last build
+// wrote down which quests those are. Where there's a choice, it's the reward that sells for the most.
+async function updateRewards(token) {
+  await mkdir(REF, { recursive: true });
+  const wanted = await readJson(new URL("rewards-wanted.json", REF), []);
+  const game = (path) => get(token, `/data/wow/${path}`, "static").then((r) => r.body);
+  const items = new Map();
+  const sells = (id) => {
+    if (!items.has(id)) items.set(id, game(`item/${id}`).then((x) => { if (!x) throw new Error(`item ${id}`); return x.preview_item?.sell_price?.value ?? x.sell_price ?? 0; }));
+    return items.get(id);
+  };
+  await withCache("rewards", wanted, async (id) => {
+    const q = await game(`quest/${id}`);
+    if (!q) return null;
+    const worth = (list) => Promise.all((list ?? []).map((x) => sells(x.item.id)));
+    try {
+      const given = await worth(q.rewards?.items?.items), choice = await worth(q.rewards?.items?.choice_of);
+      return { coin: q.rewards?.money?.value ?? 0, items: given.reduce((t, v) => t + v, 0) + Math.max(0, ...choice) };
+    } catch {
+      return null; // tried again next time
+    }
+  });
 }
 
 async function updateReference(token, bodies) {

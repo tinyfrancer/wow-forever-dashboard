@@ -680,12 +680,12 @@ const gold = {
   // Where the saving began, so the page can tell whether he's ahead.
   begin(mark, at) { const v = parseFloat(mark.gold); if (!mark.from && v >= 0) mark.from = { at, gold: v }; },
 };
-// How far along the saving should be at a point of the road: quest coin and Mooncloth come in level by level, spells go out.
+// How far along the saving should be at a point of the road: quests and Mooncloth come in level by level, spells go out.
 function pace(g, from) {
   const bits = g.levels.map((l) => ({ ...l, from: l.at })), hours = bits.reduce((t, l) => t + l.hours, 0) || 1;
-  const rest = Math.max(0, g.goal - from.gold - g.quests + g.spells);
+  const rest = Math.max(0, g.goal - from.gold - g.quests - g.items + g.spells);
   let sum = 0;
-  const steps = bits.map((l) => { const s = [l.at, sum]; sum += Math.max(0, l.quests - l.spells + (rest * l.hours) / hours); return s; });
+  const steps = bits.map((l) => { const s = [l.at, sum]; sum += Math.max(0, l.quests + l.items - l.spells + (rest * l.hours) / hours); return s; });
   steps.push([g.end, sum]);
   return (at) => {
     const i = steps.findIndex(([x]) => x > at);
@@ -696,7 +696,7 @@ function pace(g, from) {
 }
 const five = (v) => Math.round(v / 5) * 5;
 const startOf = (g, level) => g.levels.find((l) => l.level === level)?.at ?? g.end;
-const mooncloths = (g, have) => (g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - have) / (g.moon.keep / 10000)) : null);
+const mooncloths = (g, have, items = g.items) => (g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - items - have) / (g.moon.keep / 10000)) : null);
 const spell = (days) => (days < 12 ? plural(Math.round(days), "day") : days < 75 ? plural(Math.round(days / 7), "week") : plural(Math.round(days / 30.4), "month"));
 
 function toSixty(d) {
@@ -706,7 +706,7 @@ function toSixty(d) {
   const lesson = (q) => h("li", h("span", `${q.at}: `, link("quest", q.id, q.name)), h("span", q.zone ?? q.from ?? ""));
   const extras = {
     40: [tick("portal", "Learn your first two portals", "Orgrimmar and the Undercity, from your mage trainer.", "3g")],
-    45: [h("p.note", h("b", "At 45: "), "Experienced Mage, a Legacy Point."), h("p.note", h("b", "From 48: "), "about six in ten quests pay coin, a gold or so each. Before that it's one in four.")],
+    45: [h("p.note", h("b", "At 45: "), "Experienced Mage, a Legacy Point."), h("p.note", h("b", "From 48: "), "more than half the quests pay coin, about 1g 50s each. Before that it's three in ten, and about 50s.")],
     50: [tick("bluff", "Learn the Thunder Bluff portal", "At 50, from your mage trainer.", "3g 20s")],
   };
   const stage = (s, i) => {
@@ -745,24 +745,29 @@ function goldPlan(d) {
   const deal = (a, b, cls) => h("li", h("span", a), h("span.num" + (cls ?? ""), b));
 
   function draw() {
-    const { have } = gold.read(), now = have ?? 0, left = Math.max(0, g.goal - now), moons = mooncloths(g, now), fits = g.days && g.moon ? Math.floor(g.days / g.moon.every) : null;
+    const { have } = gold.read(), now = have ?? 0, left = Math.max(0, g.goal - now), moons = mooncloths(g, now), plain = mooncloths(g, now, 0), fits = g.days && g.moon ? Math.floor(g.days / g.moon.every) : null;
     const aim = mark.from ? pace(g, mark.from) : pace(g, { gold: now }), due = mark.from && aim(g.at), ahead = have != null && due != null ? now - due : 0;
     const marks = [45, 50, 55, 60].filter((l) => l > d.character.level);
     head.replaceChildren(h("h2.num", have == null ? `${gp(g.goal)} by 60` : `${n(now)} of ${gp(g.goal)}`), bar(now / g.goal));
     const t = g.tailoring, cost = t && t.ways[t.points] / 10000, reach = t && moons != null ? Math.min(270, t.points + moons) : null, later = t && reach > t.points ? t.ways[Math.min(270, Math.floor(reach / 5) * 5)] ?? t.ways[270] : null;
-    const half = g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - now) / (g.moon.ask * 0.475 / 10000 - g.moon.make / 10000)) : null;
+    const half = g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - g.items - now) / (g.moon.ask * 0.475 / 10000 - g.moon.make / 10000)) : null;
     rest.replaceChildren(...[
       left === 0 ? h("section.stop", h("h2", "You have it"), h("p.note", d.character.level >= 60 ? "See Velma Warnam in Brill." : `Keep ${gp(g.goal)} aside, and the rest is yours to spend.`))
         : moons != null ? h("section.stop", h("p.note", "The plan"), h("h2", moons ? "Mooncloth, whenever it's ready" : "Quests will cover it"),
-          moons ? h("p", `${moons} more would do it at today's price, about ${gp(per)} each after costs. ${g.levels.length && g.quests >= g.spells ? `Quest coin pays for your spells${g.quests - g.spells >= 25 ? `, with about ${gp(five(g.quests - g.spells))} left over` : ""}.` : ""}`) : null,
+          moons ? h("p", `${moons} more would do it at today's price, about ${gp(per)} each after costs${g.items ? `, if you sell the rewards from your quests. ${plain > moons ? `On quest coin alone it's ${plain}.` : ""}` : "."}`) : null,
           moons ? h("p.note", `The cooldown is 95 hours, so ${moons === 1 ? "that's 4 days" : `${moons} of them take about ${Math.round(moons * g.moon.every)} days`} if you make each one as soon as it's ready.${g.days ? ` At the pace of your last ${g.span} days, 60 is about ${spell(g.days)} away, which is time for ${fits}.` : ""}`) : null)
           : h("p.note", { style: "margin-bottom:.8rem" }, "Without fresh auction prices there's no Mooncloth plan right now. It comes back with the next good update."),
       marks.length && left && have != null ? [h("h3.sub", "What to have by"), h("ul.cloth.num", marks.map((l) => h("li", `Level ${l}`, h("span.coin", gp(l === 60 ? g.goal : five(aim(startOf(g, l))))))))] : null,
       marks.length && left && Math.abs(ahead) >= 10 ? h("p.note" + (ahead > 0 ? ".good" : ""), { style: "margin-top:.5rem" }, ahead > 0 ? `You're ${gp(ahead)} ahead of that.` : `That's ${gp(-ahead)} more than you have now, so sell something before you buy.`) : null,
       h("div.rows", { style: "margin-top:.9rem" },
         moons != null && left ? row("Where it comes from", g.levels.length ? "And what the trainer takes" : null, "", [
-          h("ul", deal("You have", gp(now)), moons ? deal(`${n(moons)} Mooncloth`, `+ ${gp(moons * per)}`) : null, g.levels.length ? [deal("Quests on the way to 60", `+ about ${gp(five(g.quests))}`), deal("New spells before 60", `− about ${gp(five(g.spells))}`)] : null),
-          h("p.note", { style: "margin-top:.4rem" }, "Greys, coins and cloth from kills come on top and aren't counted, because nobody has measured them. Two players on Blizzard's forum put quests and vendoring from 50 to 60 at 300 to 400g.")]) : null,
+          h("ul", deal("You have", gp(now)), moons ? deal(`${n(moons)} Mooncloth`, `+ ${gp(moons * per)}`) : null, g.levels.length ? [deal("Quest coin on the way to 60", `+ about ${gp(five(g.quests))}`), g.items ? deal("Quest rewards, sold to a vendor", `+ about ${gp(five(g.items))}`) : null, deal("New spells before 60", `− about ${gp(five(g.spells))}`)] : null),
+          h("p.note", { style: "margin-top:.4rem" }, "Greys, coins and cloth from kills come on top and aren't counted, because nobody has measured them. A reward you wear instead of selling brings less.")]) : null,
+        g.all?.coin ? row("Every quest you have left", g.levels.length ? `${plural(g.all.quests, "quest")}, before and after 60` : plural(g.all.quests, "quest"), h("span.coin", gp(five(g.all.coin + g.all.items))), [
+          h("ul", g.levels.length ? [deal("Before 60, coin", gp(five(g.quests))), deal("Before 60, rewards sold", gp(five(g.items))), deal("At 60, coin", gp(five(g.all.coin - g.quests))), deal("At 60, rewards sold", gp(five(g.all.items - g.items)))] : [deal("Coin", gp(five(g.all.coin))), deal("Rewards sold", gp(five(g.all.items)))]),
+          g.all.group ? h("p.note", { style: "margin-top:.4rem" }, `About ${gp(five(g.all.group))} of it is from dungeons, raids and elites. ${g.all.takes ? `${g.all.takes.quests === 1 ? "One quest charges" : `${g.all.takes.quests} of the quests charge`} ${gp(g.all.takes.gold)}${g.all.takes.quests === 1 ? "" : " between them"}, which isn't taken off here.` : ""}`) : null,
+          h("p.note", { style: "margin-top:.4rem" }, "XP doesn't turn into gold at 60, so there's nothing to gain by saving quests for later."),
+          g.all.box ? h("p.note", { style: "margin-top:.4rem" }, h("b", "Before you hand it on: "), link("quest", g.all.box.quest, "More Valuable Than Gold"), ` in Alcaz Prison gives a box that sells for ${gp(g.all.box.sells)}. `, link("quest", g.all.box.next, "State Secrets"), " takes that box for 1g 60s and an insignia you can sell.") : null]) : null,
         t && t.points < 300 ? row("Tailoring to 300 now?", `You're at ${t.points}`, h("span.coin", tidy(t.ways[t.points])), [
           h("p.note", `That's about ${plural(Math.max(1, Math.round(cost / per)), "Mooncloth")}, or ${spell((cost / per) * g.moon.every)} of saving.`),
           later != null && t.points < 270 ? h("p.note", { style: "margin-top:.4rem" }, `If you wait, Mooncloth raises Tailoring for you: it always gives a point until 270. ${plural(reach - t.points, "of them takes", "of them take")} you to ${reach}, and the rest then costs about ${tidy(later)} at today's prices.`) : null]) : null,
@@ -770,7 +775,7 @@ function goldPlan(d) {
         d.craft.apart?.length ? row("Greens and blues you find", "What they bring taken apart", "", apart(d)) : null,
         g.moon && left ? row("If Mooncloth gets cheaper", `Listed at ${money(g.moon.ask)} now`, "", h("p.note", `One guide saw it fall from about 65g on December 6 to about 37g, and stay mostly flat from December 16. At half of today's price you'd need ${half} instead of ${moons}, so sell each one when it's made.`)) : null,
         row("Why 900", null, "", h("p.note", `Journeyman Riding costs 1,000g at 60, and ${g.honored ? "your standing with the Undercity takes" : "being Honored with the Undercity would take"} a tenth off. A swift mount comes with it. Guides differ on a bigger discount at Revered; players who tried found none, so look at Velma Warnam's price in Brill when you're there.`))),
-      h("p.note", { style: "margin-top:.8rem" }, `Your gold isn't in Blizzard's data, so type it in. It stays on this device. Riding, spells and quest coin are players' figures for Forever, and quest coin is an average. Mooncloth is what sellers ask, less the house's 5%. ${priced(d)}`),
+      h("p.note", { style: "margin-top:.8rem" }, `Your gold isn't in Blizzard's data, so type it in. It stays on this device. Riding and spells are players' figures for Forever. ${g.all ? `Quest coin and sell prices are Blizzard's${g.all.known < g.all.quests ? `, with an average for the ${n(g.all.quests - g.all.known)} not looked up yet` : ""}. ` : ""}Which quests come before 60 follows the zones on To 60. Mooncloth is what sellers ask, less the house's 5%. ${priced(d)}`),
     ].flat(4).filter(Boolean));
   }
   root.append(h("div.tome", head), h("div.purse", h("label", { for: "gold" }, "Gold you have"), field), rest);

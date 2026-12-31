@@ -9,7 +9,7 @@ Every three hours a GitHub Action asks Blizzard's API for the character, works o
 - `scripts/build.mjs` plans the route, crafting, dungeon nights and goals, and turns everything into `site/data.json`
 - `scripts/lib/plan.mjs` finds the cheapest crafts from the current skill to 300
 - `scripts/lib/legacy.mjs` lists all 65 Legacy Point challenges, reads which are done from Blizzard, and says what to do for the rest
-- `scripts/lib/sixty.mjs` lays out the road to 60: zones in order, the gold for the fast mount, and the trip to Uldaman for Enchanting
+- `scripts/lib/sixty.mjs` lays out the road to 60: zones in order, the gold for the fast mount, and the trip to Uldaman for Enchanting. What each quest left pays comes from Blizzard's data in `data/ref/rewards.json`; the build lists the quests to look up in `data/ref/rewards-wanted.json`
 - `site/index.html` is the page
 
 ## Setup

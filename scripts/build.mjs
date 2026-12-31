@@ -5,7 +5,7 @@ import { costs, dungeons, toSell, upgrades } from "./lib/extras.mjs";
 import { DUNGEON_LEVELS, DUNGEON_NOTES, DUNGEON_WAYS, EASY_ALONE, LAST_BOSS, TRY_ALONE } from "./lib/dungeons.mjs";
 import { dungeonOf, legacyBook } from "./lib/legacy.mjs";
 import { chance, planner } from "./lib/plan.mjs";
-import { apart, purse, road, uldaman } from "./lib/sixty.mjs";
+import { apart, haul, purse, road, uldaman } from "./lib/sixty.mjs";
 import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
@@ -264,9 +264,15 @@ if (lore) {
 // The book knows every quest left, so without it there is no road, and the gold plan does without quest coin.
 let sixty = null, gold = null, trip = null;
 try {
-  const way = lore && level < MAX_LEVEL ? road({ groups: lore.groups, spelunker, level, xp: profile.experience, route, dungeonOf }) : null;
+  const rewards = await ref("rewards");
+  const way = lore && level < MAX_LEVEL ? road({ groups: lore.groups, spelunker, level, xp: profile.experience, route, dungeonOf, rewards }) : null;
   if (way) sixty = { stages: way.stages, after: way.after, lessons: way.lessons };
   gold = purse({ level, xp: level < MAX_LEVEL ? profile.experience : 0, history, pays: way?.pays ?? {}, sell: craft.sell, reputations, plan: learn, tailoring: learn && skills.find((k) => k.name === "Tailoring") });
+  if (lore) {
+    gold.all = haul(lore, rewards);
+    // For the next look at Blizzard's data.
+    await writeFile(new URL("../data/ref/rewards-wanted.json", import.meta.url), JSON.stringify(lore.groups.flatMap((g) => g.quests.map((q) => q.id)).sort((a, b) => a - b)));
+  }
   if (crafts) trip = uldaman({ book: crafts, plan: learn ?? (() => ({ steps: [] })), skill: skills.find((k) => k.name === "Enchanting"), level, group: lore?.groups.find((g) => g.name === "Uldaman"), name: (id) => crafts.names?.[id] });
 } catch (err) {
   console.error("No road to 60:", err);
