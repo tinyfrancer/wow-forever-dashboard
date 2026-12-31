@@ -1,6 +1,9 @@
 {
   "since": "2026-12-21T23:46:07.964Z",
   "entries": {
+    "6057": {
+      "icon": "spell-6057.jpg"
+    },
     "11069": {
       "icon": "spell-11069.jpg"
     },
@@ -25,17 +28,56 @@
     "11124": {
       "icon": "spell-11124.jpg"
     },
+    "11210": {
+      "icon": "spell-11210.jpg"
+    },
+    "11213": {
+      "icon": "spell-11213.jpg"
+    },
+    "11232": {
+      "icon": "spell-11232.jpg"
+    },
+    "11237": {
+      "icon": "spell-11237.jpg"
+    },
+    "11242": {
+      "icon": "spell-11242.jpg"
+    },
+    "11247": {
+      "icon": "spell-11247.jpg"
+    },
     "11366": {
       "icon": "spell-11366.jpg"
+    },
+    "12042": {
+      "icon": "spell-12042.jpg"
+    },
+    "12043": {
+      "icon": "spell-12043.jpg"
+    },
+    "15058": {
+      "icon": "spell-15058.jpg"
     },
     "18459": {
       "icon": "spell-18459.jpg"
     },
+    "18462": {
+      "icon": "spell-18462.jpg"
+    },
     "29438": {
       "icon": "spell-29438.jpg"
     },
+    "400574": {
+      "icon": "spell-400574.jpg"
+    },
+    "400588": {
+      "icon": "spell-400588.jpg"
+    },
     "400624": {
       "icon": "spell-400624.jpg"
+    },
+    "1326079": {
+      "icon": "spell-1326079.jpg"
     }
   }
 }
