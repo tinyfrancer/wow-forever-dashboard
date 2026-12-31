@@ -9,6 +9,7 @@ Every three hours a GitHub Action asks Blizzard's API for the character, works o
 - `scripts/build.mjs` plans the route, crafting, dungeon nights and goals, and turns everything into `site/data.json`
 - `scripts/lib/plan.mjs` finds the cheapest crafts from the current skill to 300
 - `scripts/lib/legacy.mjs` lists all 65 Legacy Point challenges, reads which are done from Blizzard, and says what to do for the rest
+- `scripts/lib/sixty.mjs` lays out the road to 60: zones in order, the gold for the fast mount, and the trip to Uldaman for Enchanting
 - `site/index.html` is the page
 
 ## Setup
@@ -20,6 +21,8 @@ Every three hours a GitHub Action asks Blizzard's API for the character, works o
 To refresh by hand: Actions > Update dashboard > Run workflow. To follow another character, change the defaults at the top of `scripts/fetch.mjs`.
 
 To work on the page locally: `node scripts/quests.mjs`, `node scripts/build.mjs`, then serve `site/`, for example with `npx serve site`.
+
+Riding prices, spell costs and what quests pay on average are from players' guides to Forever, named in `scripts/lib/sixty.mjs`.
 
 Game data and images belong to Blizzard Entertainment. Not affiliated with or endorsed by Blizzard. Fonts: Grenze and Grenze Gotisch (SIL Open Font License).
 

@@ -1,5 +1,4 @@
-// The parts of the page that aren't the route: things to make, things to sell, what to do at 40,
-// and dungeons. Pure functions, no files and no network.
+// The parts of the page that aren't the route: things to make, things to sell and dungeons. Pure functions, no files and no network.
 import { DUNGEON_LEVELS } from "./dungeons.mjs";
 import { dungeonOf } from "./legacy.mjs";
 
@@ -52,7 +51,7 @@ export function upgrades({ recipes, goods, prices, gear, level, tree }, cost) {
     const when = item.needs <= level ? "now" : "later";
     const spot = `${slot} ${when}`;
     if (!best[spot] || gain > best[spot].gain) best[spot] = {
-      slot, gain, id: r.item, name: item.name, quality: item.quality, level: item.level, needs: item.needs > level ? item.needs : undefined, from: item.needs,
+      slot, gain, id: r.item, name: item.name, quality: item.quality, level: item.level, needs: item.needs > level ? item.needs : undefined,
       icon: item.icon, stats: item.stats.map((s) => s[2]), change: difference(sum, worn[slot]?.sum ?? {}), over: worn[slot]?.name,
       make: cost.of(r), buy: item.bound ? null : prices[r.item]?.low ?? null, bound: item.bound,
       parts: r.parts.map(([id, amount]) => ({ id, name: goods[id]?.name ?? "Unknown", amount, cost: cost.each(id) })),

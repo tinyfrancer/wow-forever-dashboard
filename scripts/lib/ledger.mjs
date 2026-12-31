@@ -175,7 +175,7 @@ export function ledger(g) {
     const [name, kind] = group(id, p);
     const tops = p.obj.map((o) => o.hi).filter(Boolean);
     const row = {
-      id, name: q.name, lvl: lvl(id), min: q.requiredLevel > 1 ? q.requiredLevel : undefined, ...wall(id),
+      id, name: q.name, lvl: lvl(id), xp: worth.get(id)?.xp, min: q.requiredLevel > 1 ? q.requiredLevel : undefined, ...wall(id),
       from: start.from, how: start.book ? "book" : start.drop ? "drop" : start.item ? "item" : start.object ? "object" : undefined, zone: place(start.z), x: start.x, y: start.y,
       elite: (kind !== "dungeon" && kind !== "raid" && p.elite) || undefined, top: p.elite && tops.length ? Math.max(...tops) : undefined,
       text: kind === "dungeon" || p.elite ? short(list(q.objectivesText).join(" ")) : undefined, hint: HINTS[id],

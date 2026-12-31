@@ -5,6 +5,7 @@ import { costs, dungeons, toSell, upgrades } from "./lib/extras.mjs";
 import { DUNGEON_LEVELS, DUNGEON_NOTES, DUNGEON_WAYS, EASY_ALONE, LAST_BOSS, TRY_ALONE } from "./lib/dungeons.mjs";
 import { dungeonOf, legacyBook } from "./lib/legacy.mjs";
 import { chance, planner } from "./lib/plan.mjs";
+import { apart, purse, road, uldaman } from "./lib/sixty.mjs";
 import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
@@ -212,11 +213,13 @@ const CATCHES = [ // fishing costs nothing, so it gets places instead: raiddex.c
   { from: 150, to: 225, name: "Stranglethorn Vale, by Grom'gol", text: "At 225 nothing gets away there. Dustwallow Marsh and Desolace are the same difficulty." },
   { from: 225, to: 300, name: "Tanaris, by Steamwheedle Port", text: "Feralas and the Hinterlands are the same difficulty." },
 ];
+let learn = null; // finds the cheapest plan, for the parts below that ask what else a craft could cost
 try {
   if (crafts) {
     const names = await ref("materials");
     crafts.names = { ...Object.fromEntries(Object.values(crafts.recipes).filter((r) => r.item).map((r) => [r.item, r.name])), ...Object.fromEntries(Object.entries(goods).map(([id, g]) => [id, g.name])), ...Object.fromEntries(Object.entries(names).map(([id, m]) => [id, m.name])) };
     const { plan, both } = planner({ book: crafts, prices, people, level });
+    if (fresh) learn = plan;
     const lines = Object.fromEntries(Object.values(crafts.recipes).filter((r) => r.item && chance(r.band, skills.find((x) => x.id === r.line)?.points ?? 0) > 0).map((r) => [r.item, r]));
     for (const x of craft.sell) { const r = lines[x.id]; if (r) x.skill = { name: skills.find((k) => k.id === r.line).name, chance: chance(r.band, skills.find((k) => k.id === r.line).points) }; }
     craft.both = [];
@@ -233,6 +236,7 @@ try {
   console.error("No profession plan:", err);
   for (const k of skills) delete k.plan;
 }
+craft.apart = skills.some((k) => k.name === "Enchanting") ? apart(prices, level) : [];
 const { spelunker, ...points } = legacyBook({ achievements: achRef, mine: achievements.achievements ?? [], level, skills, className: profile.character_class?.name, zones, reputations });
 const groupQuests = nearby.quests.map((q) => ({ ...q, now: questXp(q.xp, q.lvl, level) }));
 const delves = dungeons(groupQuests, spelunker, level);
@@ -255,6 +259,19 @@ if (lore) {
   const mine = new Set(lore.groups.map((g) => g.name));
   lore.none = Object.entries(DUNGEON_LEVELS).filter(([name, [low]]) => !mine.has(name) && low <= level).map(([name]) => name);
 }
+
+// ---------- the road to 60 ----------
+// The book knows every quest left, so without it there is no road, and the gold plan does without quest coin.
+let sixty = null, gold = null, trip = null;
+try {
+  const way = lore && level < MAX_LEVEL ? road({ groups: lore.groups, spelunker, level, xp: profile.experience, route, dungeonOf }) : null;
+  if (way) sixty = { stages: way.stages, after: way.after, lessons: way.lessons };
+  gold = purse({ level, xp: level < MAX_LEVEL ? profile.experience : 0, history, pays: way?.pays ?? {}, sell: craft.sell, reputations, plan: learn, tailoring: learn && skills.find((k) => k.name === "Tailoring") });
+  if (crafts) trip = uldaman({ book: crafts, plan: learn ?? (() => ({ steps: [] })), skill: skills.find((k) => k.name === "Enchanting"), level, group: lore?.groups.find((g) => g.name === "Uldaman"), name: (id) => crafts.names?.[id] });
+} catch (err) {
+  console.error("No road to 60:", err);
+}
+if (lore) for (const g of lore.groups) for (const q of g.quests) delete q.xp; // only needed here
 await writeFile(new URL("../site/lore.json", import.meta.url), JSON.stringify(lore));
 
 const counters = {};
@@ -308,6 +325,9 @@ const out = {
   route,
   craft,
   legacy: points,
+  sixty,
+  gold,
+  uldaman: trip,
   dungeons: delves,
   lore: lore && { done: lore.done, left: lore.left },
   corrected: nearby.quests.length > 0,

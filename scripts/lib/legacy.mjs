@@ -60,7 +60,7 @@ export function legacyBook({ achievements, mine, level, skills, className, zones
     const k = skills.find((x) => x.name === craft);
     if (k) ranks(who, SKILLS, (need) => {
       const way = costTo(k.plan, need);
-      return { kind: "craft", share: Math.min(1, k.points / need), left: `${need - k.points} ${craft} points to go`, cost: way?.cost, crafts: way?.crafts, train: k.cap < need ? k.cap : undefined };
+      return { kind: "craft", share: Math.min(1, k.points / need), craft, left: `${need - k.points} ${craft} points to go`, cost: way?.cost, crafts: way?.crafts, train: k.cap < need ? k.cap : undefined };
     });
     else { others.crafts.push({ name: craft, steps: SKILLS.map(([rank]) => `${rank} ${who}`) }); all.push(...others.crafts.at(-1).steps); }
   }
@@ -97,13 +97,15 @@ export function legacyBook({ achievements, mine, level, skills, className, zones
   for (const list of [further, fields]) for (const a of list) if (UNLISTED.has(a.name)) a.byHand = true;
   next.sort((a, b) => b.share - a.share);
   const earned = all.filter(at).map((name) => ({ name, at: at(name) })).sort((a, b) => a.at - b.at);
-  return { total: all.length, spend: SPEND, rewards: REWARDS, earned, pick: pick(next, level), next, further, fields, others, spelunker };
+  return { total: all.length, spend: SPEND, rewards: REWARDS, earned, picks: picks(next, level), next, further, fields, others, spelunker };
 }
 
-// What to do next: a craft rank that costs pocket money, then dungeons that are easy alone by now, then the closest.
+// What to do next, best first: a craft rank that costs pocket money, dungeons that are easy alone by now, one with a part
+// that is, then the closest. The page takes the first that isn't a craft the player has put on hold.
 const POCKET = 50000;
-function pick(next, level) {
-  const cheap = next.filter((a) => a.kind === "craft" && a.cost != null && a.cost <= POCKET).sort((a, b) => a.cost - b.cost)[0];
-  const easy = next.find((a) => a.kind === "dungeons" && a.parts.every((p) => p.done || (p.easyAt && level >= p.easyAt)));
-  return (cheap ?? easy ?? next[0])?.name;
+function picks(next, level) {
+  const cheap = next.filter((a) => a.kind === "craft" && a.cost != null && a.cost <= POCKET).sort((a, b) => a.cost - b.cost);
+  const easy = (p) => !p.done && p.easyAt && level >= p.easyAt, caves = next.filter((a) => a.kind === "dungeons");
+  const best = [...cheap, ...caves.filter((a) => a.parts.every((p) => p.done || easy(p))), ...caves.filter((a) => a.parts.some(easy)), ...next.filter((a) => a.kind !== "craft"), ...next];
+  return [...new Set(best.map((a) => a.name))];
 }

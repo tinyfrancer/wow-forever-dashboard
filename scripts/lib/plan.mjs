@@ -8,6 +8,7 @@
 export const MAX_SKILL = 300;
 const HOUSE_KEEPS = 0.05;
 const EFFORT = 100; // a silver a craft, so forty near-grey casts don't beat five good ones to save coppers
+const DULL = 0.15; // and nothing this close to grey while something better can be made
 // Lesser and greater essences turn into each other, three to one.
 const ESSENCES = [[10938, 10939], [10998, 11082], [11134, 11135], [11174, 11175], [16202, 16203]];
 const RODS = [6218, 6339, 11130, 11145, 16207]; // copper to arcanite: each does the work of those before it
@@ -146,18 +147,20 @@ export function planner({ book, prices, people, level }) {
         // Only the cheapest way to have each rod matters for a change of recipe.
         const best = new Map();
         for (const st of states.values()) if (!best.has(st.rod) || st.cost < best.get(st.rod).cost) best.set(st.rod, st);
+        const brighter = options.some((o) => s >= o.r.learn.from && chance(o.r.band, s) >= DULL);
         for (const o of options) {
           const p = chance(o.r.band, s);
-          if (!p || s < o.r.learn.from) continue;
+          if (!p || s < o.r.learn.from || (brighter && p < DULL)) continue;
           const cost = (Math.max(o.net, 0) * tilt(o.r.id) + EFFORT) / p, needs = rod(o.r);
           const step = (st, extra) => put({ cost: st.cost + cost + extra, rod: st.rod, last: o, path: { s, o, p, before: st.path } });
           for (const st of states.values()) if (st.last === o && st.rod >= needs) step(st, 0);
           for (const st of best.values()) if (st.last !== o && st.rod >= needs) step(st, o.r.learn.fee + (o.r.learn.trip ?? 0) + change);
         }
-        // Making the next rod is a craft too. It gives its point while it is orange.
-        for (const st of best.values()) {
-          const o = rods[st.rod + 1] && options.find((x) => x.r.id === rods[st.rod + 1].id);
-          if (o && s >= o.r.learn.from && chance(o.r.band, s) === 1) put({ cost: st.cost + o.mats + o.r.learn.fee, rod: st.rod + 1, last: null, path: { s, o, p: 1, rod: true, before: st.path } });
+        // Making a better rod is a craft too. It gives its point while it is orange, and mostly does a little later.
+        // None of them needs the one before it, so one can be left out.
+        for (const st of best.values()) for (let i = st.rod + 1; i < rods.length; i++) {
+          const o = rods[i] && options.find((x) => x.r.id === rods[i].id), p = o && s >= o.r.learn.from ? chance(o.r.band, s) : 0;
+          if (p) put({ cost: st.cost + o.mats / p + o.r.learn.fee, rod: i, last: null, path: { s, o, p, rod: true, before: st.path } });
         }
         if (!next.size) break;
         states = next; reached = s + 1;
