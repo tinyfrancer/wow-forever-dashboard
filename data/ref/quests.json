@@ -243,6 +243,26 @@
       "zone": "Stranglethorn Vale",
       "xp": 4700
     },
+    "339": {
+      "name": "Chapter I",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
+    "340": {
+      "name": "Chapter II",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
+    "341": {
+      "name": "Chapter III",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
+    "342": {
+      "name": "Chapter IV",
+      "zone": "Stranglethorn Vale",
+      "xp": 775
+    },
     "354": {
       "name": "Deaths in the Family",
       "zone": "Tirisfal Glades",
@@ -3771,6 +3791,26 @@
         }
       ]
     },
+    "1251": {
+      "name": "The Black Shield",
+      "zone": "Dustwallow Marsh",
+      "xp": 700
+    },
+    "1268": {
+      "name": "Suspicious Hoofprints",
+      "zone": "Dustwallow Marsh",
+      "xp": 1350
+    },
+    "1269": {
+      "name": "Lieutenant Paval Reethe",
+      "zone": "Dustwallow Marsh",
+      "xp": 700
+    },
+    "1321": {
+      "name": "The Black Shield",
+      "zone": "Dustwallow Marsh",
+      "xp": 280
+    },
     "1358": {
       "name": "Sample for Helbrim",
       "zone": "Undercity",
@@ -5226,11 +5266,26 @@
         }
       ]
     },
+    "6610": {
+      "name": "Clamlette Surprise",
+      "category": "Cooking",
+      "xp": 3900
+    },
+    "6611": {
+      "name": "To Gadgetzan You Go!",
+      "category": "Cooking",
+      "xp": 975
+    },
     "6621": {
       "name": "King of the Foulweald",
       "zone": "Ashenvale",
       "xp": 2650,
       "money": 2000
+    },
+    "6623": {
+      "name": "Horde Trauma",
+      "category": "First Aid",
+      "xp": 975
     },
     "6627": {
       "name": "Test of Lore",

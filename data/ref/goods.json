@@ -11,6 +11,16 @@
         "Use: Restores 88 to 113 health. (2 Min Cooldown)"
       ]
     },
+    "929": {
+      "name": "Healing Potion",
+      "quality": "common",
+      "level": 22,
+      "needs": 12,
+      "price": 300,
+      "effects": [
+        "Use: Restores 350 to 450 health. (2 Min Cooldown)"
+      ]
+    },
     "1210": {
       "name": "Shadowgem",
       "quality": "uncommon",
@@ -346,6 +356,13 @@
       "needs": 0,
       "price": 4
     },
+    "3372": {
+      "name": "Leaded Vial",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 40
+    },
     "3383": {
       "name": "Elixir of Wisdom",
       "quality": "common",
@@ -362,6 +379,13 @@
       "level": 30,
       "needs": 0,
       "price": 2400
+    },
+    "3819": {
+      "name": "Wintersbite",
+      "quality": "common",
+      "level": 39,
+      "needs": 0,
+      "price": 400
     },
     "3827": {
       "name": "Mana Potion",
@@ -718,6 +742,27 @@
         ]
       ],
       "icon": "item-4324.jpg"
+    },
+    "4325": {
+      "name": "Boots of the Enchanter",
+      "quality": "uncommon",
+      "level": 35,
+      "needs": 30,
+      "slot": "FEET",
+      "price": 11362,
+      "stats": [
+        [
+          "SPELL_POWER",
+          5,
+          "+5 Spell Power"
+        ],
+        [
+          "SPIRIT",
+          8,
+          "+8 Spirit"
+        ]
+      ],
+      "icon": "item-4325.jpg"
     },
     "4326": {
       "name": "Long Silken Cloak",
@@ -1147,6 +1192,13 @@
       "price": 124,
       "bound": true
     },
+    "6370": {
+      "name": "Blackmouth Oil",
+      "quality": "common",
+      "level": 15,
+      "needs": 0,
+      "price": 40
+    },
     "6371": {
       "name": "Fire Oil",
       "quality": "common",
@@ -1284,6 +1336,32 @@
         ]
       ],
       "icon": "item-7048.jpg"
+    },
+    "7049": {
+      "name": "Truefaith Gloves",
+      "quality": "uncommon",
+      "level": 30,
+      "needs": 25,
+      "slot": "HAND",
+      "price": 4570,
+      "stats": [
+        [
+          "INTELLECT",
+          3,
+          "+3 Intellect"
+        ],
+        [
+          "SPELL_DAMAGE_DONE",
+          5,
+          "+5 Spell Damage"
+        ],
+        [
+          "SPELL_HEALING_DONE",
+          15,
+          "+15 Spell Healing"
+        ]
+      ],
+      "icon": "item-7049.jpg"
     },
     "7050": {
       "name": "Silk Headband",
@@ -1436,6 +1514,48 @@
       ],
       "icon": "item-7058.jpg"
     },
+    "7059": {
+      "name": "Crimson Silk Shoulders",
+      "quality": "uncommon",
+      "level": 38,
+      "needs": 33,
+      "slot": "SHOULDER",
+      "price": 13905,
+      "stats": [
+        [
+          "INTELLECT",
+          8,
+          "+8 Intellect"
+        ],
+        [
+          "SPIRIT",
+          7,
+          "+7 Spirit"
+        ]
+      ],
+      "icon": "item-7059.jpg"
+    },
+    "7060": {
+      "name": "Azure Shoulders",
+      "quality": "uncommon",
+      "level": 38,
+      "needs": 33,
+      "slot": "SHOULDER",
+      "price": 13958,
+      "stats": [
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          13,
+          "+13 Frost Damage"
+        ]
+      ],
+      "icon": "item-7060.jpg"
+    },
     "7062": {
       "name": "Crimson Silk Pantaloons",
       "quality": "uncommon",
@@ -1513,6 +1633,13 @@
       "needs": 0,
       "price": 400
     },
+    "7072": {
+      "name": "Naga Scale",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 600
+    },
     "7077": {
       "name": "Heart of Fire",
       "quality": "common",
@@ -1526,6 +1653,13 @@
       "level": 45,
       "needs": 0,
       "price": 1600
+    },
+    "7909": {
+      "name": "Aquamarine",
+      "quality": "uncommon",
+      "level": 45,
+      "needs": 0,
+      "price": 4000
     },
     "7971": {
       "name": "Black Pearl",
@@ -1784,6 +1918,35 @@
       ],
       "icon": "item-10027.jpg"
     },
+    "10034": {
+      "name": "Tuxedo Shirt",
+      "quality": "common",
+      "level": 1,
+      "needs": 0,
+      "slot": "BODY",
+      "price": 8000
+    },
+    "10035": {
+      "name": "Tuxedo Pants",
+      "quality": "common",
+      "level": 35,
+      "needs": 30,
+      "slot": "LEGS",
+      "price": 8676,
+      "icon": "item-10035.jpg"
+    },
+    "10036": {
+      "name": "Tuxedo Jacket",
+      "quality": "common",
+      "level": 35,
+      "needs": 30,
+      "slot": "CHEST",
+      "price": 8708,
+      "effects": [
+        "Equip: Impress others with your fashion sense."
+      ],
+      "icon": "item-10036.jpg"
+    },
     "10041": {
       "name": "Dreamweave Circlet",
       "quality": "rare",
@@ -2014,6 +2177,108 @@
         "Use: Turn a greater astral essence into three lesser ones. (0 Sec Cooldown)"
       ]
     },
+    "11083": {
+      "name": "Soul Dust",
+      "quality": "common",
+      "level": 25,
+      "needs": 0,
+      "price": 1
+    },
+    "11084": {
+      "name": "Large Glimmering Shard",
+      "quality": "rare",
+      "level": 25,
+      "needs": 0,
+      "price": 1
+    },
+    "11128": {
+      "name": "Golden Rod",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 2000
+    },
+    "11130": {
+      "name": "Runed Golden Rod",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 2000,
+      "bound": true
+    },
+    "11134": {
+      "name": "Lesser Mystic Essence",
+      "quality": "uncommon",
+      "level": 30,
+      "needs": 0,
+      "price": 1,
+      "effects": [
+        "Use: Turn three lesser mystic essences into a greater one. (0 Sec Cooldown)"
+      ]
+    },
+    "11135": {
+      "name": "Greater Mystic Essence",
+      "quality": "uncommon",
+      "level": 35,
+      "needs": 0,
+      "price": 1,
+      "effects": [
+        "Use: Turn a greater mystic essence into three lesser ones. (0 Sec Cooldown)"
+      ]
+    },
+    "11137": {
+      "name": "Vision Dust",
+      "quality": "common",
+      "level": 35,
+      "needs": 0,
+      "price": 1
+    },
+    "11138": {
+      "name": "Small Glowing Shard",
+      "quality": "rare",
+      "level": 30,
+      "needs": 0,
+      "price": 1
+    },
+    "11139": {
+      "name": "Large Glowing Shard",
+      "quality": "rare",
+      "level": 35,
+      "needs": 0,
+      "price": 1
+    },
+    "11144": {
+      "name": "Truesilver Rod",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 4000
+    },
+    "11145": {
+      "name": "Runed Truesilver Rod",
+      "quality": "common",
+      "level": 40,
+      "needs": 0,
+      "price": 5000,
+      "bound": true
+    },
+    "11174": {
+      "name": "Lesser Nether Essence",
+      "quality": "uncommon",
+      "level": 40,
+      "needs": 0,
+      "price": 1,
+      "effects": [
+        "Use: Turn three lesser nether essences into a greater one. (0 Sec Cooldown)"
+      ]
+    },
+    "11177": {
+      "name": "Small Radiant Shard",
+      "quality": "rare",
+      "level": 40,
+      "needs": 0,
+      "price": 1
+    },
     "11178": {
       "name": "Large Radiant Shard",
       "quality": "rare",
@@ -2050,6 +2315,29 @@
           "+2 Spell Power"
         ]
       ]
+    },
+    "11289": {
+      "name": "Lesser Mystic Wand",
+      "quality": "uncommon",
+      "level": 31,
+      "needs": 26,
+      "slot": "RANGEDRIGHT",
+      "price": 17905,
+      "stats": [
+        [
+          "INTELLECT",
+          4,
+          "+4 Intellect"
+        ]
+      ],
+      "icon": "item-11289.jpg"
+    },
+    "11291": {
+      "name": "Star Wood",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 4500
     },
     "13856": {
       "name": "Runecloth Belt",
@@ -2121,6 +2409,13 @@
       "needs": 0,
       "price": 200
     },
+    "17035": {
+      "name": "Stranglethorn Seed",
+      "quality": "common",
+      "level": 30,
+      "needs": 0,
+      "price": 400
+    },
     "17723": {
       "name": "Green Holiday Shirt",
       "quality": "common",
@@ -2139,6 +2434,50 @@
         "Use: While applied to target weapon it increases spell damage and healing by up to 8. Lasts for 30 minutes. (1 Sec Cooldown)"
       ]
     },
+    "20745": {
+      "name": "Minor Mana Oil",
+      "quality": "common",
+      "level": 30,
+      "needs": 20,
+      "price": 2500,
+      "effects": [
+        "Use: While applied to target weapon it restores 5 mana to the caster every 5 seconds and increases healing done by up to 10. Lasts for 30 minutes. (1 Sec Cooldown)"
+      ]
+    },
+    "20746": {
+      "name": "Lesser Wizard Oil",
+      "quality": "common",
+      "level": 40,
+      "needs": 30,
+      "price": 4000,
+      "effects": [
+        "Use: While applied to target weapon it increases spell damage and healing by up to 16. Lasts for 30 minutes. (1 Sec Cooldown)"
+      ]
+    },
+    "22246": {
+      "name": "Enchanted Mageweave Pouch",
+      "quality": "uncommon",
+      "level": 45,
+      "needs": 0,
+      "slot": "BAG",
+      "price": 10000
+    },
+    "217287": {
+      "name": "Greater Mystic Wand",
+      "quality": "uncommon",
+      "level": 35,
+      "needs": 30,
+      "slot": "RANGEDRIGHT",
+      "price": 26316,
+      "stats": [
+        [
+          "SPELL_POWER",
+          5,
+          "+5 Spell Power"
+        ]
+      ],
+      "icon": "item-217287.jpg"
+    },
     "247786": {
       "name": "Mote of Magic",
       "quality": "common",
@@ -2154,12 +2493,26 @@
       "slot": "RANGEDRIGHT",
       "price": 237
     },
+    "249391": {
+      "name": "Pyrite",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 0,
+      "price": 400
+    },
     "249409": {
       "name": "Cerulean Dye",
       "quality": "uncommon",
       "level": 25,
       "needs": 0,
       "price": 300
+    },
+    "249427": {
+      "name": "Pristine Leather",
+      "quality": "uncommon",
+      "level": 25,
+      "needs": 0,
+      "price": 500
     },
     "249430": {
       "name": "Magenta Dye",
@@ -2241,6 +2594,37 @@
         ]
       ]
     },
+    "253903": {
+      "name": "Filigreed Silky Gown",
+      "quality": "rare",
+      "level": 20,
+      "needs": 15,
+      "slot": "CHEST",
+      "price": 1711,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          5,
+          "+5 Intellect"
+        ],
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ],
+        [
+          "SPIRIT",
+          3,
+          "+3 Spirit"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          9,
+          "+9 Frost Damage"
+        ]
+      ]
+    },
     "253905": {
       "name": "Filigreed Flame Gown",
       "quality": "rare",
@@ -2302,6 +2686,75 @@
           "+9 Arcane Damage"
         ]
       ]
+    },
+    "253937": {
+      "name": "Filigreed Pristine Leggings",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "LEGS",
+      "price": 3291,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "SPELL_DAMAGE_DONE",
+          6,
+          "+6 Spell Damage"
+        ],
+        [
+          "SPELL_HEALING_DONE",
+          18,
+          "+18 Spell Healing"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ]
+      ],
+      "icon": "item-253937.jpg"
+    },
+    "253939": {
+      "name": "Filigreed Silky Leggings",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "LEGS",
+      "price": 3249,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_FROST_DAMAGE_DONE",
+          11,
+          "+11 Frost Damage"
+        ]
+      ],
+      "icon": "item-253939.jpg"
     },
     "253941": {
       "name": "Filigreed Flame Leggings",
@@ -2367,6 +2820,38 @@
       ],
       "icon": "item-253945.jpg"
     },
+    "253947": {
+      "name": "Filigreed Shining Leggings",
+      "quality": "rare",
+      "level": 25,
+      "needs": 20,
+      "slot": "LEGS",
+      "price": 3412,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          6,
+          "+6 Intellect"
+        ],
+        [
+          "STAMINA",
+          5,
+          "+5 Stamina"
+        ],
+        [
+          "SPIRIT",
+          4,
+          "+4 Spirit"
+        ],
+        [
+          "BONUS_STAT_HOLY_DAMAGE_DONE",
+          11,
+          "+11 Holy Damage"
+        ]
+      ],
+      "icon": "item-253947.jpg"
+    },
     "253953": {
       "name": "Flame Circlet",
       "quality": "rare",
@@ -2410,6 +2895,28 @@
         ]
       ],
       "icon": "item-253979.jpg"
+    },
+    "253983": {
+      "name": "Filigreed Pearly Circlet",
+      "quality": "rare",
+      "level": 30,
+      "needs": 25,
+      "slot": "HEAD",
+      "price": 4239,
+      "bound": true,
+      "stats": [
+        [
+          "STAMINA",
+          12,
+          "+12 Stamina"
+        ],
+        [
+          "BONUS_STAT_ARCANE_DAMAGE_DONE",
+          14,
+          "+14 Arcane Damage"
+        ]
+      ],
+      "icon": "item-253983.jpg"
     },
     "254001": {
       "name": "Gilded Slippers",

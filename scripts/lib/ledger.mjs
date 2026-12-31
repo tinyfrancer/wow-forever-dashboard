@@ -11,7 +11,7 @@ const PRIMARY = new Set([164, 165, 171, 182, 186, 197, 202, 333, 393, 755]);
 const SKILLS = { 129: "First Aid", 185: "Cooking", 197: "Tailoring", 333: "Enchanting", 356: "Fishing" };
 const CRAFTS = ["COOKING", "FISHING", "FIRST_AID", "TAILORING", "ENCHANTING", "BLACKSMITHING", "LEATHERWORKING", "ALCHEMY", "HERBALISM", "MINING", "ENGINEERING", "SKINNING"];
 const STANDINGS = [[42000, "Exalted"], [21000, "Revered"], [9000, "Honored"], [3000, "Friendly"], [0, "Neutral"]];
-const title = (key) => {
+export const title = (key) => {
   const flat = key.replace(/_/g, "");
   return SPELLED[flat] ?? key.toLowerCase().replace(/_/g, " ").replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/ (Of|The|And) /g, (w) => w.toLowerCase());
 };
@@ -175,7 +175,7 @@ export function ledger(g) {
     const [name, kind] = group(id, p);
     const tops = p.obj.map((o) => o.hi).filter(Boolean);
     const row = {
-      id, name: q.name, lvl: lvl(id), min: q.requiredLevel > 1 ? q.requiredLevel : undefined, ...wall(id),
+      id, name: q.name, lvl: lvl(id), xp: worth.get(id)?.xp, min: q.requiredLevel > 1 ? q.requiredLevel : undefined, ...wall(id),
       from: start.from, how: start.book ? "book" : start.drop ? "drop" : start.item ? "item" : start.object ? "object" : undefined, zone: place(start.z), x: start.x, y: start.y,
       elite: (kind !== "dungeon" && kind !== "raid" && p.elite) || undefined, top: p.elite && tops.length ? Math.max(...tops) : undefined,
       text: kind === "dungeon" || p.elite ? short(list(q.objectivesText).join(" ")) : undefined, hint: HINTS[id],

@@ -21,10 +21,10 @@ jobs:
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-        run: node scripts/arms.mjs
+        run: node scripts/fetch.mjs && node scripts/quests.mjs && node scripts/build.mjs
       - name: Keep what it found on this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f cache/arms.json
+          git add -f cache/prices.json cache/book.json site/data.json site/lore.json data site/media
           git commit -m "Update character data" && git push origin HEAD:next

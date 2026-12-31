@@ -121,6 +121,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/341?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Chapter III",
+      "id": 341
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/191?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Panther Mastery",
@@ -387,6 +394,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/342?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Chapter IV",
+      "id": 342
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/367?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "A New Plague",
@@ -499,6 +513,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/340?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Chapter II",
+      "id": 340
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/398?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "WANTED: Maggot Eye",
@@ -510,6 +531,13 @@
       },
       "name": "A Letter Undelivered",
       "id": 361
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/338?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Green Hills of Stranglethorn",
+      "id": 338
     },
     {
       "key": {
@@ -2144,6 +2172,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1251?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Black Shield",
+      "id": 1251
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/498?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Rescue",
@@ -2176,6 +2211,13 @@
       },
       "name": "Nara Wildmane",
       "id": 1490
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1269?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Lieutenant Paval Reethe",
+      "id": 1269
     },
     {
       "key": {
@@ -2218,6 +2260,13 @@
       },
       "name": "A Humble Task",
       "id": 753
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/339?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Chapter I",
+      "id": 339
     },
     {
       "key": {
@@ -2456,6 +2505,13 @@
       },
       "name": "Befouled by Satyr",
       "id": 1434
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1268?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Suspicious Hoofprints",
+      "id": 1268
     },
     {
       "key": {
@@ -2858,6 +2914,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1321?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Black Shield",
+      "id": 1321
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/93927?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "A Last Request",
@@ -3030,6 +3093,13 @@
       },
       "name": "Satyr Horns",
       "id": 6441
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6611?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "To Gadgetzan You Go!",
+      "id": 6611
     },
     {
       "key": {
@@ -3551,6 +3621,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/8746?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Metzen the Reindeer",
+      "id": 8746
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/96638?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "The Adventurer",
@@ -3964,6 +4041,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/95216?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The New Plague",
+      "id": 95216
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/8368?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Battle of Warsong Gulch",
@@ -4017,6 +4101,13 @@
       },
       "name": "Treats for Great-father Winter",
       "id": 6962
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6610?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Clamlette Surprise",
+      "id": 6610
     },
     {
       "key": {
@@ -4367,6 +4458,13 @@
       },
       "name": "The Grand Skyseer",
       "id": 92700
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/92401?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "A Frightened Request",
+      "id": 92401
     },
     {
       "key": {

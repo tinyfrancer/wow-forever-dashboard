@@ -87,6 +87,8 @@ main { padding-top: 1rem; }
 .stop :focus-visible { outline-color: var(--blood); }
 .stop li { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; column-gap: .5rem; border-top: 1px solid var(--page-line); min-height: 48px; padding: .22rem 0; }
 .stop h3 + ul li:first-child { border-top: 0; }
+.stop li.wide { display: block; padding: .5rem 0; } .stop li i { font-style: normal; color: var(--ink-soft); }
+.stop li.wide .good { color: #2b4a12; font-weight: 600; }
 .stop li p { color: var(--ink-soft); font-size: 1.0313rem; line-height: 1.22; }
 .stop li .skip { height: 44px; width: 44px; display: grid; place-items: center; color: var(--ink-soft); }
 .skip svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
@@ -115,7 +117,7 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .icon img, .icon .blank { width: 40px; height: 40px; display: block; background: var(--pit); border-radius: 3px; }
 .in { padding: 0 0 .8rem; }
 .in li { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; } .in li > :last-child:not(:first-child) { color: var(--ash); white-space: nowrap; text-align: right; }
-.in h3 { margin-top: .5rem; } .in .note + ul { margin-top: .3rem; }
+.in li.barred, .in li.row { padding-top: 0; } .in li.barred { display: block; } .in li.row { display: grid; } .in h3 { margin-top: .5rem; } .in .note + ul { margin-top: .3rem; }
 .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
 .tiles button { display: grid; justify-items: center; gap: 1px; font-size: 1rem; line-height: 1.1; color: var(--ash); }
 .tiles img, .tiles .blank { width: 48px; height: 48px; display: block; border-radius: 4px; background: var(--pit); }
@@ -124,7 +126,7 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .detail b { font-size: 1.1875rem; }
 .cloth { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
 .cloth li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; padding: .4rem 0; border-bottom: 1px solid var(--seam); } .cloth small { flex-basis: 100%; color: var(--ash); font-size: 1rem; line-height: 1.2; }
-.good { color: var(--plague); } .less { color: var(--ash); }
+.good, summary small.good { color: var(--plague); } .less { color: var(--ash); }
 .sub { margin: 1.3rem 0 .4rem; }
 .ding { background: linear-gradient(90deg, #6b3fb8, transparent); padding: .35rem .7rem; font-weight: 600; }
 .jump { color: var(--arcane); padding: .5rem 0; border-bottom: 1px solid var(--seam); }
@@ -142,12 +144,39 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .tome { margin-bottom: 1rem; } .tome .bar { height: 12px; margin: .55rem 0 .5rem; }
 .quests li { padding: .3rem 0; align-items: baseline; } .quests li > div { flex: 1; } .quests li > .num { flex: none; } .quests .note { font-size: 1.0313rem; line-height: 1.24; }
 
-/* ---------- the level 40 list ---------- */
+/* ---------- the way to 300 ---------- */
+.lead-in { margin-bottom: .5rem; font-size: 1.1875rem; } .lead-in b { font-size: 1.375rem; }
+.todo { color: var(--coin) !important; }
+.crafts { margin-top: .5rem; }
+.crafts .craft { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0 .5rem; align-items: start; justify-content: normal; padding: .55rem 0; border-top: 1px solid var(--seam); line-height: 1.24; }
+.crafts .at { color: var(--ash); } .crafts .at b { color: var(--plague); font-size: 1.1875rem; }
+.crafts small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.26; } .crafts small.good { color: var(--plague); }
+.crafts .craft > .r { color: var(--ash); text-align: right; } .crafts .craft > .r small { white-space: nowrap; font-size: 1rem; }
+.crafts .rank { display: block; background: linear-gradient(90deg, #6b3fb8, #6b3fb822); padding: .45rem .7rem; } .crafts .rank small { color: var(--bone); white-space: normal !important; text-align: left !important; }
+.plans .in .rows, .plans .in > details { border-top: 1px solid var(--seam); }
+
+/* ---------- lists to tick ---------- */
 .tick { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .2rem .6rem; align-items: center; min-height: 52px; padding: .45rem 0; cursor: pointer; }
 .tick input { appearance: none; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
 .tick input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
 .tick input:checked ~ div b { text-decoration: line-through; color: var(--ash); }
 .tick small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.25; }
+/* ---------- Legacy Points ---------- */
+.parts { margin-top: .3rem; }
+.parts .part { display: block; padding: .55rem 0; border-top: 1px solid var(--seam); }
+.parts .part > div { display: flex; justify-content: space-between; gap: .8rem; }
+.parts .part > div > :last-child { color: var(--ash); white-space: nowrap; text-align: right; } .parts .part > div > .good { color: var(--plague); }
+.parts .note { font-size: 1.0313rem; line-height: 1.26; }
+.others { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 52px); align-items: center; }
+.others > span { color: var(--ash); text-align: center; } .others > b { font-size: 1.1875rem; }
+.others label, .hand { display: grid; place-items: center; height: 46px; cursor: pointer; }
+.others input, .hand input { appearance: none; place-self: center; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
+.others input:checked, .hand input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
+.hand { width: 46px; }
+.in .pairs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; margin-top: 0; }
+.ticks .tick { border-top: 1px solid var(--seam); min-height: 46px; }
+.text.inline { min-height: 0; padding: 0 .3rem; }
+.apart { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: .35rem .6rem; } .apart > :not(:nth-child(4n+1)) { text-align: right; } .apart b { color: var(--ash); font-weight: 400; }
 .purse { background: var(--vault); padding: .7rem .9rem; border-radius: 3px; display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; margin-bottom: .4rem; }
 .purse input { width: 5.2rem; height: 44px; background: var(--pit); border: 1px solid var(--seam); border-radius: 3px; padding: 0 .5rem; font-size: 1.125rem; }
 .purse p { flex-basis: 100%; }
@@ -157,6 +186,12 @@ dt { color: var(--ash); } dd { text-align: right; font-weight: 600; } dd:nth-of-
 .talents { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
 .talents li { position: relative; } .talents img { width: 40px; height: 40px; display: block; border-radius: 3px; }
 .talents b { position: absolute; right: 0; bottom: 0; background: var(--pit); padding: 0 .25rem; line-height: 1.1; font-size: .9375rem; }
+.learn { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: .5rem; }
+.learn li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-height: 42px; padding: .2rem 0; line-height: 1.12; }
+.learn img, .learn .blank { width: 30px; height: 30px; display: block; border-radius: 3px; background: var(--pit); } .learn b { white-space: nowrap; } .learn a { font-size: 1.0313rem; } @media (max-width: 619px) { .learn { column-gap: .7rem; } }
+.stop .learn li { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: .5rem; } .stop .learn li:nth-child(2) { border-top: 0; } .stop .learn li:first-child { border-top: 0; }
+.crafts.points li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0 .5rem; padding: .5rem 0; border-top: 1px solid var(--seam); line-height: 1.24; } .points a { text-decoration: none; } .points .r { color: var(--ash); }
+.fight { padding-left: 1.3rem; } .fight li { display: list-item; padding: .15rem 0; }
 .tally b { color: var(--coin); }
 footer { color: var(--ash); font-size: 1rem; line-height: 1.3; padding-top: 1.4rem; }
 footer p + p { margin-top: .4rem; }
@@ -235,7 +270,8 @@ const memory = {
   read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
   write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* private browsing: works until the page closes */ } },
 };
-const WINTER_VEIL_ENDS = Date.parse("2027-01-02T06:00:00-05:00");
+// Crafts he isn't leveling for now, so nothing pushes them. Enchanting waits for the trip to Uldaman.
+const held = () => memory.read("hold", { Enchanting: true });
 
 const ICONS = {
   Route: ["M5 20c0-6 14-4 14-10", "M19 10a3.5 3.5 0 1 0-3.5-3.6C15.500 8.600 19 12 19 12", "M5 20m-1.600 0a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0"],
@@ -303,13 +339,12 @@ function routeTab(d) {
     const at = mine.at[mine.zone] ?? -1; // the last stop that was ticked off
     const done = plan.steps.filter((x) => x.i <= at), left = plan.steps.filter((x) => x.i > at), now = left[0];
     const minutes = plan.minutes - (done.at(-1)?.minutesSoFar ?? 0);
-    const winter = r.goal === 40 && Date.now() < WINTER_VEIL_ENDS;
     const back = done.length ? h("button", { onclick: () => change(() => { mine.at[mine.zone] = done.at(-2)?.i ?? -1; }) }, "Back") : null;
 
     const stop = !now ? h("div.stop",
       h("h2", plan.short ? "That's the end of this route" : `That should be level ${r.goal}`),
       h("p.note", plan.short ? `It comes up about ${n(plan.short)} XP short with those quests skipped. Bring one back, or start in another zone.`
-        : `${winter ? "Head back to Orgrimmar for the present. " : ""}Once you log out, the next route is here after the next check.`), h("div.go", back))
+        : `Once you log out, the next route is here after the next check.`), h("div.go", back))
       : h("div.stop",
         h("h2", now.no ? `${now.no}. ${now.name}` : now.name),
         h("p.note", now.type === "travel" ? now.note : where(now)),
@@ -342,7 +377,6 @@ function routeTab(d) {
         later > 0 ? fold("later", `The ${later === 1 ? "last stop" : `${n(later)} stops after this`}`, "", h("div.stops", rows), soon && `Next is ${soon.name}`) : null,
         r.options.length > 1 ? fold("zones", "Start somewhere else", "", r.options.map((o) => { const p = walk(o); return h("button.pick", { "aria-pressed": String(o === option), onclick: () => change(() => { mine.zone = o.zone; }) }, r.zones[o.zone].name, h("span.num", p.short ? "ends short" : hours(p.minutes))); }), `You're set to ${r.zones[option.zone].name}`) : null,
         fold("about", "How this is worked out", "", h("p.note", "It plans again each time you log out, from the quests you've finished and the ones in your log. It can't see quests you've half done, where you're standing or your flight points. Hours follow the average player, and kill counts are estimates."))),
-      winter ? h("p.note", { style: "margin-top:.8rem" }, "Winter Veil ends Saturday, January 2, around 6 AM. The last present under the Orgrimmar tree needs level 40.") : null,
     ].filter(Boolean));
     for (const e of root.querySelectorAll(".mapfold > details")) e.style.borderBottom = "1px solid var(--seam)";
   }
@@ -459,7 +493,6 @@ function longList(items, line, step = 8) {
   label();
   return items.length > step ? [ul, more] : ul;
 }
-const levelNow = (d) => (d.character.level === 39 ? 40 : d.character.level); // at 39, plan for 40
 
 function byZone(b, d) {
   const total = b.done + b.left, share = (g) => g.done / (g.done + g.quests.length);
@@ -501,12 +534,13 @@ function byZone(b, d) {
 }
 
 function goBack(b, d) {
-  const at = levelNow(d), dungeons = b.groups.filter((g) => g.kind === "dungeon" && g.quests.length && g.boss && g.low <= at)
-    .sort((x, y) => Boolean(x.note) - Boolean(y.note) || y.quests.some((q) => q.s === "log") - x.quests.some((q) => q.s === "log") || x.boss - y.boss);
+  const at = d.character.level, novice = (g) => Boolean(g.counts?.includes("Novice Spelunker"));
+  const dungeons = b.groups.filter((g) => g.kind === "dungeon" && (g.quests.length || g.counts) && g.boss && g.low <= at)
+    .sort((x, y) => Boolean(x.note) - Boolean(y.note) || y.quests.some((q) => q.s === "log") - x.quests.some((q) => q.s === "log") || novice(y) - novice(x) || x.boss - y.boss);
   const word = (g) => (g.note ? "Hard to reach" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : h("span", "Alone at", h("br"), `${g.tryAt} to ${Math.min(60, g.easyAt)}`));
   const line = (open) => (g) => h("details", { open }, h("summary",
-    h("div", h("b", g.name), h("small", `${plural(g.quests.length, "quest")}, last boss level ${g.boss}`)), h("span.r.num", word(g))),
-    h("div.in", h("p.note", sentence(g.where, g.note)), h("ul.quests", g.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(status(q, g.name), q.hint ?? q.text))))))));
+    h("div", h("b", g.name), h("small", `${g.quests.length ? plural(g.quests.length, "quest") : "No quests for you"}, last boss level ${g.boss}`), g.counts ? h("small.good", `Counts for ${g.counts[0]}`) : null), h("span.r.num", word(g))),
+    h("div.in", h("p.note", trip(g)), g.counts ? h("p.note", `${g.quests.length ? "Its last boss also counts" : "There's nothing to hand in here, but its last boss counts"} for ${g.counts[0]}, a Legacy Point.`) : null, h("ul.quests", g.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(status(q, g.name), q.hint ?? q.text))))))));
   const alone = dungeons.filter((g) => at >= g.tryAt), group = dungeons.filter((g) => at < g.tryAt);
   const all = b.groups.filter((g) => g.kind === "zone" || g.kind === "class").flatMap((g) => g.quests.map((q) => ({ ...q, here: g.name }))).filter((q) => q.s === "log" || q.s === "open");
   const elites = all.filter((q) => q.elite && q.top && q.top <= at + 1).sort((x, y) => x.top - y.top);
@@ -514,7 +548,7 @@ function goBack(b, d) {
   const quick = all.filter((q) => !q.elite && q.how !== "book" && q.here !== "Library books" && q.lvl <= at - 5).sort((x, y) => x.lvl - y.lvl);
   const place = (q) => (q.s === "log" && q.here ? `In your log, for ${q.here}` : giver(q));
   return [
-    h("p.note", { style: "margin-bottom:.7rem" }, `Old quests worth returning for at level ${at}.`),
+    h("p.note", { style: "margin-bottom:.7rem" }, `Old quests and Legacy Points worth returning for at level ${at}.`),
     alone.length ? [h("h3", "Dungeons on your own"), h("div.rows", { style: "margin-top:.4rem" }, alone.map((g, i) => line(i === 0)(g)))] : null,
     h("div.rows",
       group.length ? row("Dungeons with a group", "Or alone in a few levels", plural(group.length, "dungeon"), h("div.rows", group.sort((x, y) => x.boss - y.boss).map(line(false)))) : null,
@@ -525,12 +559,12 @@ function goBack(b, d) {
       books.length ? row("Library books", `${b.books} handed in so far`, `${books.length} in reach`, [
         h("p.note", "Pick them up as you pass, then take them to Owen Thadd in the Undercity. Ten make you a Friend of the Library."),
         longList(books, (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", giver(q)))))]) : null),
-    b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${b.none.join(" and ").replace(" and The ", " and the ")} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde, so there's nothing to go back for.`) : null,
+    b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${listed(b.none)} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde and no Legacy Point, so there's nothing to go back for.`) : null,
     h("p.note", { style: "margin-top:.6rem" }, "“Alone” is an estimate: players who went in by themselves were mostly 10 to 15 levels above the last boss, and cloth wearers near the top of that. The list it comes from has no mage's solo run yet, so go carefully the first time.")];
 }
 
 function inOrder(b, d) {
-  const at = levelNow(d), soon = b.first.filter((q) => q.lvl <= at + 6), later = b.first.filter((q) => q.lvl > at + 6);
+  const at = d.character.level, soon = b.first.filter((q) => q.lvl <= at + 6), later = b.first.filter((q) => q.lvl > at + 6);
   const line = (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(`Before you take ${q.next.name}`, q.s === "skill" && `Needs ${q.why}`, giver(q)))), h("span.num", `Level ${q.lvl}`));
   const { Magram, Gelkis } = b.clans, honored = Magram.standing >= 9000 && Gelkis.standing < 0;
   const names = (l) => l.map((q) => q.name).filter((x, i, a) => a.indexOf(x) === i).join(", ");
@@ -547,6 +581,7 @@ function inOrder(b, d) {
 
 // ---------- making and selling ----------
 const priced = (d) => d.craft.at ? `Horde auction house for Normal realms, ${when(Date.parse(d.craft.at))}.` : "";
+const skillsFrom = (d) => `Your skills are from after the session you began ${when(d.character.lastPlayed)}.`;
 function forYou(d) {
   if (!d.craft.upgrades.length) return h("p.note", "Nothing you know how to make beats what you're wearing.");
   const one = (u) => h("details", h("summary.icon",
@@ -560,59 +595,309 @@ function forYou(d) {
   return [
     now.length ? [h("h3.sub", { style: "margin-top:0" }, "Wear it now"), h("div.rows.two", now.map(one))] : null,
     later.length ? [h("h3.sub", `Ready for level ${Math.min(...later.map((u) => u.needs))}`), h("div.rows.two", later.map(one))] : null,
-    h("p.note", { style: "margin-top:.8rem" }, `Tailoring you already know, against what you wear, for a ${d.character.tree?.toLowerCase() ?? ""} mage: spell power first, then Intellect. ${d.craft.at ? `The gold is what the materials cost. ${priced(d)}` : ""}`)];
+    h("p.note", { style: "margin-top:.8rem" }, `Tailoring you already know, against what you wear, for an ${d.character.aim} mage: spell power first, then Intellect. ${d.craft.at ? `The gold is what the materials cost. ${priced(d)}` : ""}`)];
 }
 function selling(d) {
   if (!d.craft.at) return h("p.note", "No auction prices from the last twelve hours, so nothing is shown rather than old ones.");
   const moon = d.craft.sell.find((x) => x.name === "Mooncloth");
   const trend = (c) => { const move = c.each / c.was - 1; return Math.abs(move) < 0.05 ? `steady since ${day(c.since)}` : `${move > 0 ? "up" : "down"} ${Math.round(Math.abs(move) * 100)}% since ${day(c.since)}`; };
-  const line = (x) => h("li.row", h("div", h("b", link("item", x.id, x.name)), h("small", `Listed at ${money(x.ask)}, costs ${money(x.make)}`)), h("span.r", h("span.coin.num", `+${money(x.keep)}`), h("small.num", `${n(x.listings)} up now`)));
+  const line = (x) => h("li.row", h("div", h("b", link("item", x.id, x.name)), h("small", `Listed at ${money(x.ask)}, costs ${money(x.make)}`), x.skill ? h("small.good", x.skill.chance >= 1 ? `Gives a point in ${x.skill.name}` : `Gives ${x.skill.name} ${Math.round(x.skill.chance * 100)}% of the time`) : null), h("span.r", h("span.coin.num", `+${money(x.keep)}`), h("small.num", `${n(x.listings)} up now`)));
   const day = (x) => new Date(x + "T12:00").toLocaleDateString([], { month: "short", day: "numeric" });
   return [
     h("h3.sub", { style: "margin-top:0" }, "Worth making"),
     h("ul.rows.two", d.craft.sell.slice(0, 4).map(line)),
     d.craft.sell.length > 4 ? h("div.rows", row(`${d.craft.sell.length - 4} more`, "Smaller gains", "", h("ul.rows.two", d.craft.sell.slice(4).map(line)))) : null,
-    moon ? h("p.note", { style: "margin-top:.6rem" }, "Mooncloth is one every four days or so, made at a moonwell. Players report needing 230 to 250 Tailoring.") : null,
+    moon ? h("p.note", { style: "margin-top:.6rem" }, "Mooncloth is one every four days, made at a moonwell. ", h("button.text", { onclick: () => visit("Goals", "Gold") }, "What it adds up to by 60")) : null,
     h("h3.sub", "Cloth"),
     h("ul.cloth", d.craft.cloth.map((c) => h("li", link("item", c.id, c.name.replace(/ Cloth$/, "")), h("span.coin.num", money(c.each)), c.was ? h("small", trend(c)) : null))),
     h("p.note", { style: "margin-top:.8rem" }, `What sellers ask, less the 5% the house keeps, so a real sale may bring less. Cloth is priced each. ${priced(d)}`)];
 }
+// Every profession to 300: what to make next, what it costs, and where to learn the rest.
+const HALF_DAY = 12 * 36e5;
+const tidy = (copper) => copper >= 1000000 ? `${n(copper / 10000)}g` : copper >= 100000 ? `${(copper / 10000).toFixed(1).replace(/\.0$/, "")}g` : money(copper);
+const rough = (copper) => copper >= 1000 && copper < 100000 ? money(Math.round(copper / 100) * 100) : tidy(copper);
+const spent = (p) => p.mats - p.back + p.fees + p.ranks.reduce((v, k) => v + k.fee, 0);
+const PLACE = { auction: "at auction", vendor: "from", trainer: "from" };
+const person = (w) => w.who ? `${w.who.name} in ${/^(Undercity|Barrens|Hinterlands)$/.test(w.who.zone) ? "the " : ""}${w.who.zone}` : w.how === "trainer" ? "a trainer" : "a vendor";
 function skills(d) {
-  return list("rows.two", d.skills.map((x) => barred(x.name, `${plural(x.recipes, "recipe")}${x.points >= x.cap && x.cap < 300 ? ". At your cap: visit a trainer" : x.cap < 300 ? `, trained up to ${x.cap}` : ""}`, `${x.points} of 300`, x.points / 300)));
+  const at = Date.parse(d.craft.at), hold = held(), planned = d.skills.filter((x) => x.plan?.steps.length), going = planned.filter((x) => !hold[x.name]), waiting = planned.filter((x) => hold[x.name]);
+  const wait = (x) => h("button.text", { onclick: () => { memory.write("hold", { ...hold, [x.name]: !hold[x.name] }); redraw("Craft", "Skills"); } }, hold[x.name] ? "Take it off hold" : `Put ${x.name} on hold`);
+  const learn = (x) => {
+    const w = x.learn, thing = x.name.startsWith("Enchant ") || /Oil$/.test(x.name) ? "formula" : "recipe";
+    if (w.how === "trainer") return `Learn it from ${person(w)}${w.fee ? `, ${money(w.fee)}` : ""}.`;
+    if (w.how === "vendor") return `Buy the ${thing} from ${person(w)}, ${money(w.fee)}${w.or?.how === "auction" ? `, or at auction for ${money(w.or.fee)}` : ""}.`;
+    return `Buy the ${thing} at auction, ${money(w.fee)} (${n(w.listings)} listed)${w.or?.how === "vendor" ? `, or from ${person(w.or)} for ${money(w.or.fee)}` : ""}.`;
+  };
+  const step = (x) => h("li.craft",
+    h("span.at.num", h("b", x.from), h("br"), `to ${x.to}`),
+    h("div",
+      h("b", `${n(x.crafts)} × `, link(x.item ? "item" : "spell", x.item ?? x.id, x.name)),
+      x.learn ? h("small.todo", learn(x)) : null,
+      h("small", x.buy.map((b, i) => [i ? ", " : "", `${n(b.amount)} `, link("item", b.id, b.name ?? "material"), b.vendor ? " (vendor)" : ""]), "."),
+      x.rod ? h("small", "Enchants past here need this rod. It does the lower ones too, so it's the only one to carry.") : null,
+      x.sale ? h("small.good", `May turn a profit too: listed ${money(x.sale.gain)} above the materials, ${n(x.sale.listings)} up now.`) : null,
+      x.short.length ? h("small", `There aren't enough ${x.short.join(" or ")} listed for all of these, so the rest is a guess.`) : null,
+      x.instead ? h("small", `If the ${x.learn.listings === 1 ? "one copy is" : "last copies are"} gone, make ${x.instead.name} instead, about ${tidy(x.instead.more)} more.`) : null),
+    h("span.r.num", x.mats - x.back >= 1 ? h("span.coin", rough(x.mats - x.back)) : h("span.good", "free"), h("small", x.each >= 1 ? `${rough(x.each)} a point` : "vendors pay it back")));
+  const rank = (k, points) => h("li.rank", h("b", `${k.last <= points ? "Now" : k.skill >= k.last ? `At ${k.last}` : `Before ${k.last}`}: ${k.what}`), h("small", `${k.how === "quest" ? "" : "From "}${k.where}${k.fee ? `, ${money(k.fee)}` : ""}. Opens at ${k.skill}${k.level > d.character.level ? ` and level ${k.level}` : ""}.`));
+  function steps(x) { // the ranks go in where the skill would stop without them
+    const out = [], ranks = [...x.plan.ranks];
+    for (const st of x.plan.steps) {
+      while (ranks.length && ranks[0].last <= st.to) out.push(rank(ranks.shift(), x.points));
+      out.push(step(st));
+    }
+    return out;
+  }
+  const places = (x) => {
+    const out = [];
+    for (const p of x.places) {
+      if (p.from >= 225 && x.cap < 300) out.push(h("li.rank", h("b", "At 225: Artisan Fishing"), h("small", "Nat Pagle's quest, on the island southwest of Theramore in Dustwallow Marsh. He wants one fish each from Desolace, Feralas, Stranglethorn and the Swamp of Sorrows, and they only bite while you're on the quest.")));
+      out.push(h("li.craft", h("span.at.num", h("b", p.from), h("br"), `to ${p.to}`), h("div", h("b", p.name), p.text ? h("small", p.text) : null), h("span")));
+    }
+    return [h("ul.crafts", out), h("p.note", "Fishing only costs time and lures. The guides don't say how many casts a point takes.")];
+  };
+  const one = (x) => {
+    const p = x.plan, next = p?.steps[0], all = p?.steps.length ? steps(x) : null;
+    const small = x.points >= 300 ? "Maxed" : hold[x.name] ? (x.name === "Enchanting" && d.uldaman ? "On hold until Uldaman" : "On hold") : next ? `Next: ${n(next.crafts)} × ${next.name}` : x.places ? `Next: ${x.places[0].name}` : x.points >= x.cap ? "At your cap: visit a trainer" : `Trained up to ${x.cap}`;
+    const right = [h("b.num", `${x.points}`), h("small.num", p?.steps.length ? h(hold[x.name] ? "span" : "span.coin", `${tidy(spent(p))} to 300`) : x.places ? "free" : "of 300")];
+    if (!all && !x.places) return h("li.barred", h("div.row", h("div", h("b", x.name), h("small", small)), h("span.r", right)), bar(x.points / 300));
+    return h("details.zone", h("summary", h("div", h("b", x.name), h("small", small), bar(x.points / 300)), h("span.r", right)),
+      h("div.in", x.places ? places(x) : [
+        hold[x.name] && x.name === "Enchanting" && d.uldaman ? h("p.note", "What you need for the trip has its own list. ", h("button.text", { onclick: () => visit("Goals", "Uldaman") }, "Open the Uldaman list")) : null,
+        x.name === "Tailoring" && x.points < 270 && d.gold?.tailoring ? h("p.note", "Mooncloth always gives a point until 270 and pays for itself, so there's no hurry to buy points. ", h("button.text", { onclick: () => visit("Goals", "Gold") }, "Weigh it against the mount")) : null,
+        h("p.note", `Materials ${tidy(p.mats)}, and vendors pay back ${tidy(p.back)}. Recipes and training ${tidy(spent(p) - p.mats + p.back)}.${p.reached < 300 ? ` Nothing with a known price goes past ${p.reached}.` : ""}`),
+        h("ul.crafts", all.slice(0, 4)), all.length > 4 ? row(`${all.length - 4} more, to ${p.reached}`, null, "", h("ul.crafts", all.slice(4))) : null, wait(x)]));
+  };
+  const both = d.craft.both ?? [];
+  return [
+    planned.length ? h("p.lead-in", going.length ? [waiting.length ? `Everything but ${listed(waiting.map((x) => x.name))} to 300: about ` : "Taking all your crafts to 300: about ", h("b.coin.num", tidy(going.reduce((v, x) => v + Math.max(0, spent(x.plan)), 0)))] : "All your crafts are on hold.") : h("p.note", { style: "margin-bottom:.7rem" }, d.craft.at ? "The recipe list couldn't be read at the last update, so there's no plan to 300 right now. It comes back with the next good update." : "The plan to 300 needs auction prices from the last twelve hours, and there are none right now. It comes back with the next good update."),
+    planned.length && Date.now() - at > HALF_DAY ? h("p.note.todo", `These prices are ${n((Date.now() - at) / 36e5)} hours old, so check before you buy.`) : null,
+    h("div.rows.plans", d.skills.map(one)),
+    both.length ? [h("h3.sub", "Skill and gold together"), h("ul.rows.two", both.slice(0, 4).map((x) => h("li.row", h("div", h("b", link("item", x.item, x.name)), h("small", `${x.chance >= 1 ? "Always a point" : `A point ${Math.round(x.chance * 100)}% of the time`} in ${x.skill}${x.cooldown > 86400 ? `, one every ${Math.round(x.cooldown / 86400)} days` : ""}`)), h("span.r", h("span.coin.num", `+${money(x.gain)}`), h("small.num", `${n(x.listings)} up now`)))))] : null,
+    h("p.note", { style: "margin-top:.8rem" }, planned.length ? `Yellow and green crafts don't always give a point, so the counts are averages: bring a few extra. Costs assume you sell what you make to a vendor. ${skillsFrom(d)} ${priced(d)} Sellers' asking prices.` : ""),
+    row("How this is worked out", null, "", h("p.note", "Orange always gives a point. From yellow on the chance falls evenly to nothing at grey, as players worked out for Classic. Buying a lot gets dearer, so the prices follow the listings up. A recipe whose materials nobody is selling is left out. The gold marked above the materials is what sellers ask, less the house's 5%, and only for things with eight or more listings. Your best rod does every lower enchant, so no plan asks for the ones before it to be kept. It leaves out the Legacy talent Working Overtime, which makes points a little likelier. Trainers' fees and skill needs are partly from Classic, so a trainer may ask a little more or less."))];
 }
 
-// ---------- goals ----------
-function fortyList(d) {
-  const c = d.character, mark = memory.read("forty", { done: {}, gold: "" });
-  const riding = c.honored.length ? 90 : 100, portals = 3, need = riding + portals;
-  const wear = d.craft.upgrades.filter((u) => u.from === 40).map((u) => u.name);
-  const moon = d.craft.sell.find((x) => x.name === "Mooncloth");
-  const items = [
-    ["ride", "Learn to ride in Brill", `Velma Warnam teaches it${c.honored.length ? `, with 10% off for your standing with ${c.honored.join(" and ")}` : ""}. Your first horse is included.`, `${riding}g`],
-    ["train", "Visit your mage trainer", "New ranks of Scorch, Flamestrike, Frost Nova and Polymorph, and your first Frostfire Bolt."],
-    ["portal", "Learn your first two portals", "Orgrimmar and Undercity, 1g 50s each. Each cast uses up a Rune of Portals.", `${portals}g`],
-    ["talent", "Spend your talent points", c.level < 39 ? "You'll have two new ones by then." : "One a level."],
-    wear.length && ["wear", "Put on what you've made", `${wear.join(" and ")}. The materials are under Craft.`],
-    Date.now() < WINTER_VEIL_ENDS && ["present", "Open the last Winter Veil present", "Under the tree in Orgrimmar's Valley of Strength, until about 6 AM on Saturday, January 2."],
-  ].filter(Boolean);
-  const say = h("p.note", { role: "status" });
+// ---------- the road to 60 ----------
+const gp = (gold) => `${n(gold)}g`;
+const gold = {
+  // The gold typed in, kept under the same name as when the page only planned for 40.
+  read() { const m = memory.read("forty", { done: {}, gold: "" }), v = parseFloat(m.gold); return { mark: m, have: v >= 0 ? v : null }; },
+  // Where the saving began, so the page can tell whether he's ahead.
+  begin(mark, at) { const v = parseFloat(mark.gold); if (!mark.from && v >= 0) mark.from = { at, gold: v }; },
+};
+// How far along the saving should be at a point of the road: quests and Mooncloth come in level by level, spells go out.
+function pace(g, from) {
+  const bits = g.levels.map((l) => ({ ...l, from: l.at })), hours = bits.reduce((t, l) => t + l.hours, 0) || 1;
+  const rest = Math.max(0, g.goal - from.gold - g.quests - g.items + g.spells);
+  let sum = 0;
+  const steps = bits.map((l) => { const s = [l.at, sum]; sum += Math.max(0, l.quests + l.items - l.spells + (rest * l.hours) / hours); return s; });
+  steps.push([g.end, sum]);
+  return (at) => {
+    const i = steps.findIndex(([x]) => x > at);
+    if (i < 1) return i ? g.goal : from.gold;
+    const [[a, x], [b, y]] = [steps[i - 1], steps[i]];
+    return from.gold + ((x + ((y - x) * (at - a)) / (b - a)) / (sum || 1)) * (g.goal - from.gold);
+  };
+}
+const five = (v) => Math.round(v / 5) * 5;
+const startOf = (g, level) => g.levels.find((l) => l.level === level)?.at ?? g.end;
+const mooncloths = (g, have, items = g.items) => (g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - items - have) / (g.moon.keep / 10000)) : null);
+const spell = (days) => (days < 12 ? plural(Math.round(days), "day") : days < 75 ? plural(Math.round(days / 7), "week") : plural(Math.round(days / 30.4), "month"));
+
+function toSixty(d) {
+  const { stages, after, lessons } = d.sixty, g = d.gold, { mark, have } = gold.read(), at = pace(g, { gold: have ?? 0 });
+  const quests = [...stages.flatMap((s) => s.zones), ...after].reduce((t, z) => t + z.left, 0), last = after.reduce((t, z) => t + z.left, 0);
+  const tick = (id, title, text, right) => h("label.tick", h("input", { type: "checkbox", id: `forty-${id}`, checked: mark.done[id], onchange: (e) => { const m = gold.read().mark; m.done[id] = e.target.checked; memory.write("forty", m); } }), h("div", h("b", title), h("small", text)), h("span.coin.num", right));
+  const lesson = (q) => h("li", h("span", `${q.at}: `, link("quest", q.id, q.name)), h("span", q.zone ?? q.from ?? ""));
+  const extras = {
+    40: [tick("portal", "Learn your first two portals", "Orgrimmar and the Undercity, from your mage trainer.", "3g")],
+    45: [h("p.note", h("b", "At 45: "), "Experienced Mage, a Legacy Point."), h("p.note", h("b", "From 48: "), "more than half the quests pay coin, about 1g 50s each. Before that it's three in ten, and about 50s.")],
+    50: [tick("bluff", "Learn the Thunder Bluff portal", "At 50, from your mage trainer.", "3g 20s")],
+  };
+  const stage = (s, i) => {
+    const names = s.zones.map((z) => z.name), cost = s.spells.reduce((t, [, c]) => t + c, 0);
+    const start = Math.floor(s.from / 5) * 5;
+    return h("details", { open: i === 0 }, h("summary", h("div", h("b", `${s.from} to ${s.to}`), h("small", names.length > 3 ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more` : listed(names) || "Finish what's left of the zones before")), h("span.r", have == null ? "" : h("span.coin.num", gp(five(at(startOf(g, s.to))))), have == null ? "" : h("small.num", `by ${s.to}`))),
+      h("div.in",
+        s.zones.length ? [h("h3", "Quests left by zone"), h("ul.pairs", s.zones.map((z) => h("li", h("span", z.name), h("span.num", n(z.left)))))] : null,
+        s.dungeons.length ? [h("h3", "Dungeons that open up"), h("ul", s.dungeons.map((x) => h("li", h("span", x.name, x.name === "Uldaman" && d.uldaman ? [" ", h("button.text.inline", { onclick: () => visit("Goals", "Uldaman") }, "Annora")] : null), h("span.num", [`from ${x.low}`, x.quests && plural(x.quests, "quest")].filter(Boolean).join(", ")))))] : null,
+        s.lessons.length ? [h("h3", "Mage quests"), h("ul", s.lessons.map(lesson))] : null,
+        s.spells.length ? h("p.note", { style: "margin-top:.5rem" }, h("b", "Trainer: "), `new spells at ${listed(s.spells.map(([l]) => String(l)))}, about ${gp(cost)} for all of them.`) : null,
+        extras[start] ?? null));
+  };
+  const span = g.end - startXp;
+  return [
+    h("div.tome", h("h2.num", "The road to 60"), bar((g.at - startXp) / span),
+      h("p.note", `${n(quests)} quests in ${stages.reduce((t, s) => t + s.zones.length, 0) + after.length} zones, and you'd be 60 with about ${n(five(last))} still ahead. That's some ${n(g.hours)} hours for an average player.`)),
+    h("div.rows", stages.map(stage),
+      h("details", h("summary", h("div", h("b", "At 60"), h("small", "The fast mount, then the last zones")), h("span.r", h("span.coin.num", gp(g.goal)), h("small", "riding"))), h("div.in",
+        h("p.note", h("b", "First: "), `Journeyman Riding from Velma Warnam in Brill, and the swift mount that comes with it. The last spells are about ${gp(g.at60)} and can wait a day.`),
+        h("h3", { style: "margin-top:.5rem" }, "Quests left by zone"), h("ul.pairs", after.map((z) => h("li", h("span", z.name), h("span.num", n(z.left))))),
+        lessons.length ? [h("h3", "Mage quests"), h("ul", lessons.map(lesson))] : null)),
+      d.close.length ? row("Almost there", "Reputations, zones and feats nearly done", plural(d.close.length, "thing"), almost(d)) : null),
+    have == null ? h("button.text", { onclick: () => visit("Goals", "Gold") }, "Type in your gold to see what to have by each level") : null,
+    h("p.note", { style: "margin-top:.8rem" }, "Any order of zones comes within about 2%, so go where you like. Route still picks the fastest next stop.")];
+}
+const startXp = 1154400; // where level 40 begins
+
+function goldPlan(d) {
+  const g = d.gold, { mark, have: typed } = gold.read(), per = g.moon && g.moon.keep / 10000;
+  const root = h("div"), field = h("input", { id: "gold", type: "number", inputmode: "decimal", min: 0, value: mark.gold });
+  field.addEventListener("input", () => { mark.gold = field.value; if (field.value === "") delete mark.from; gold.begin(mark, g.at); memory.write("forty", mark); redraw(); draw(); });
+  gold.begin(mark, g.at);
+  if (typed != null) memory.write("forty", mark);
+  const head = h("div"), rest = h("div");
+  const deal = (a, b, cls) => h("li", h("span", a), h("span.num" + (cls ?? ""), b));
+
+  function draw() {
+    const { have } = gold.read(), now = have ?? 0, left = Math.max(0, g.goal - now), moons = mooncloths(g, now), plain = mooncloths(g, now, 0), fits = g.days && g.moon ? Math.floor(g.days / g.moon.every) : null;
+    const aim = mark.from ? pace(g, mark.from) : pace(g, { gold: now }), due = mark.from && aim(g.at), ahead = have != null && due != null ? now - due : 0;
+    const marks = [45, 50, 55, 60].filter((l) => l > d.character.level);
+    head.replaceChildren(h("h2.num", have == null ? `${gp(g.goal)} by 60` : `${n(now)} of ${gp(g.goal)}`), bar(now / g.goal));
+    const t = g.tailoring, cost = t && t.ways[t.points] / 10000, reach = t && moons != null ? Math.min(270, t.points + moons) : null, later = t && reach > t.points ? t.ways[Math.min(270, Math.floor(reach / 5) * 5)] ?? t.ways[270] : null;
+    const half = g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - g.items - now) / (g.moon.ask * 0.475 / 10000 - g.moon.make / 10000)) : null;
+    rest.replaceChildren(...[
+      left === 0 ? h("section.stop", h("h2", "You have it"), h("p.note", d.character.level >= 60 ? "See Velma Warnam in Brill." : `Keep ${gp(g.goal)} aside, and the rest is yours to spend.`))
+        : moons != null ? h("section.stop", h("p.note", "The plan"), h("h2", moons ? "Mooncloth, whenever it's ready" : "Quests will cover it"),
+          moons ? h("p", `${moons} more would do it at today's price, about ${gp(per)} each after costs${g.items ? `, if you sell the rewards from your quests. ${plain > moons ? `On quest coin alone it's ${plain}.` : ""}` : "."}`) : null,
+          moons ? h("p.note", `The cooldown is 95 hours, so ${moons === 1 ? "that's 4 days" : `${moons} of them take about ${Math.round(moons * g.moon.every)} days`} if you make each one as soon as it's ready.${g.days ? ` At the pace of your last ${g.span} days, 60 is about ${spell(g.days)} away, which is time for ${fits}.` : ""}`) : null)
+          : h("p.note", { style: "margin-bottom:.8rem" }, "Without fresh auction prices there's no Mooncloth plan right now. It comes back with the next good update."),
+      marks.length && left && have != null ? [h("h3.sub", "What to have by"), h("ul.cloth.num", marks.map((l) => h("li", `Level ${l}`, h("span.coin", gp(l === 60 ? g.goal : five(aim(startOf(g, l))))))))] : null,
+      marks.length && left && Math.abs(ahead) >= 10 ? h("p.note" + (ahead > 0 ? ".good" : ""), { style: "margin-top:.5rem" }, ahead > 0 ? `You're ${gp(ahead)} ahead of that.` : `That's ${gp(-ahead)} more than you have now, so sell something before you buy.`) : null,
+      h("div.rows", { style: "margin-top:.9rem" },
+        moons != null && left ? row("Where it comes from", g.levels.length ? "And what the trainer takes" : null, "", [
+          h("ul", deal("You have", gp(now)), moons ? deal(`${n(moons)} Mooncloth`, `+ ${gp(moons * per)}`) : null, g.levels.length ? [deal("Quest coin on the way to 60", `+ about ${gp(five(g.quests))}`), g.items ? deal("Quest rewards, sold to a vendor", `+ about ${gp(five(g.items))}`) : null, deal("New spells before 60", `− about ${gp(five(g.spells))}`)] : null),
+          h("p.note", { style: "margin-top:.4rem" }, "Greys, coins and cloth from kills come on top and aren't counted, because nobody has measured them. A reward you wear instead of selling brings less.")]) : null,
+        g.all?.coin ? row("Every quest you have left", g.levels.length ? `${plural(g.all.quests, "quest")}, before and after 60` : plural(g.all.quests, "quest"), h("span.coin", gp(five(g.all.coin + g.all.items))), [
+          h("ul", g.levels.length ? [deal("Before 60, coin", gp(five(g.quests))), deal("Before 60, rewards sold", gp(five(g.items))), deal("At 60, coin", gp(five(g.all.coin - g.quests))), deal("At 60, rewards sold", gp(five(g.all.items - g.items)))] : [deal("Coin", gp(five(g.all.coin))), deal("Rewards sold", gp(five(g.all.items)))]),
+          g.all.group ? h("p.note", { style: "margin-top:.4rem" }, `About ${gp(five(g.all.group))} of it is from dungeons, raids and elites. ${g.all.takes ? `${g.all.takes.quests === 1 ? "One quest charges" : `${g.all.takes.quests} of the quests charge`} ${gp(g.all.takes.gold)}${g.all.takes.quests === 1 ? "" : " between them"}, which isn't taken off here.` : ""}`) : null,
+          h("p.note", { style: "margin-top:.4rem" }, "XP doesn't turn into gold at 60, so there's nothing to gain by saving quests for later."),
+          g.all.box ? h("p.note", { style: "margin-top:.4rem" }, h("b", "Before you hand it on: "), link("quest", g.all.box.quest, "More Valuable Than Gold"), ` in Alcaz Prison gives a box that sells for ${gp(g.all.box.sells)}. `, link("quest", g.all.box.next, "State Secrets"), " takes that box for 1g 60s and an insignia you can sell.") : null]) : null,
+        t && t.points < 300 ? row("Tailoring to 300 now?", `You're at ${t.points}`, h("span.coin", tidy(t.ways[t.points])), [
+          h("p.note", `That's about ${plural(Math.max(1, Math.round(cost / per)), "Mooncloth")}, or ${spell((cost / per) * g.moon.every)} of saving.`),
+          later != null && t.points < 270 ? h("p.note", { style: "margin-top:.4rem" }, `If you wait, Mooncloth raises Tailoring for you: it always gives a point until 270. ${plural(reach - t.points, "of them takes", "of them take")} you to ${reach}, and the rest then costs about ${tidy(later)} at today's prices.`) : null]) : null,
+        d.uldaman ? h("details", h("summary", h("div", h("b", "The Uldaman trip"), h("small", "Enchanting, recipes and all")), h("span.r.num", h("span.coin", tripCost(d.uldaman) == null ? "" : tidy(tripCost(d.uldaman))))), h("div.in", h("p.note", per && tripCost(d.uldaman) < g.moon.keep ? "Less than one Mooncloth, so it won't hold up the mount. " : "", h("button.text", { onclick: () => visit("Goals", "Uldaman") }, "See the list")))) : null,
+        d.craft.apart?.length ? row("Greens and blues you find", "What they bring taken apart", "", apart(d)) : null,
+        g.moon && left ? row("If Mooncloth gets cheaper", `Listed at ${money(g.moon.ask)} now`, "", h("p.note", `One guide saw it fall from about 65g on December 6 to about 37g, and stay mostly flat from December 16. At half of today's price you'd need ${half} instead of ${moons}, so sell each one when it's made.`)) : null,
+        row("Why 900", null, "", h("p.note", `Journeyman Riding costs 1,000g at 60, and ${g.honored ? "your standing with the Undercity takes" : "being Honored with the Undercity would take"} a tenth off. A swift mount comes with it. Guides differ on a bigger discount at Revered; players who tried found none, so look at Velma Warnam's price in Brill when you're there.`))),
+      h("p.note", { style: "margin-top:.8rem" }, `Your gold isn't in Blizzard's data, so type it in. It stays on this device. Riding and spells are players' figures for Forever. ${g.all ? `Quest coin and sell prices are Blizzard's${g.all.known < g.all.quests ? `, with an average for the ${n(g.all.quests - g.all.known)} not looked up yet` : ""}. ` : ""}Which quests come before 60 follows the zones on To 60. Mooncloth is what sellers ask, less the house's 5%. ${priced(d)}`),
+    ].flat(4).filter(Boolean));
+  }
+  root.append(h("div.tome", head), h("div.purse", h("label", { for: "gold" }, "Gold you have"), field), rest);
+  draw();
+  return root;
+}
+// Dust, essence or shard: what comes out of a green, against what a vendor or the auction house would give for it whole.
+const apart = (d) => [
+  h("div.apart.num", h("b", "Worn from"), h("b", "Armor"), h("b", "Weapon"), h("b", "Blue"), d.craft.apart.map((x) => [h("span", `${x.low} to ${x.high}`), [x.armor, x.weapon, x.rare].map((v) => h("span.coin", v >= 10000 ? money(Math.round(v / 100) * 100) : money(Math.round(v / 100) * 100)))])),
+  h("p.note", { style: "margin-top:.5rem" }, `The average for one, at auction and less the 5%. If a vendor or the auction house gives more for it whole, sell it whole. Green weapons do best, because they mostly turn into essences. You can take anything apart at any skill, so this works while Enchanting is on hold.`)];
+
+// ---------- Uldaman: arrive with everything ----------
+const tripCost = (u) => u.before && u.there ? u.before.mats - u.before.back + u.before.fees + u.there.mats + hers(u) : null;
+const hers = (u) => (u.cap < 300 ? u.artisan.fee : 0) + u.recipes.filter((r) => !r.known).reduce((t, r) => t + r.fee, 0);
+function uldaman(d) {
+  const u = d.uldaman, level = d.character.level, mark = memory.read("uldaman", {}), total = tripCost(u);
+  const tick = (id, title, text, right, done) => h("label.tick", h("input", { type: "checkbox", id: `uldaman-${id}`, checked: done || mark[id], disabled: done, onchange: (e) => { if (e.target.checked) mark[id] = true; else delete mark[id]; memory.write("uldaman", mark); } }), h("div", h("b", title), text ? h("small", text) : null), h("span.coin.num", right ?? ""));
+  const left = u.recipes.filter((r) => !r.known), b = u.before, t = u.there, rods = b?.steps.filter((s) => s.rod) ?? [], rod = rods.at(-1)?.name ?? "Runed Truesilver Rod";
+  const buy = (x) => tick(`b${x.id}`, `${n(x.amount)} ${x.name}`, x.vendor ? "From a vendor" : null, rough(x.amount * x.each));
+  const extra = t?.steps.find((s) => !s.rod), solo = level >= 50 ? "You could try it alone now." : `Alone, I'd wait until about 50.`;
+  const lessons = b ? [...b.ranks.map((k) => ({ id: `k${k.cap}`, at: k.skill, name: k.what, text: `From ${k.where}. You need it to pass ${k.last}.`, fee: k.fee })), ...b.learn.map((l) => ({ id: `l${l.id}`, at: l.from, name: l.name, text: `${l.how === "auction" ? "At auction" : `From ${person(l)}`}.`, fee: l.fee }))].sort((x, y) => x.at - y.at) : [];
+  return [
+    h("section.stop", h("p.note", "Annora, inside Uldaman"), h("h2", b?.steps.length ? `Get Enchanting to ${u.stop} first` : u.points >= u.stop ? (level >= 50 ? "You're ready to go" : "Your Enchanting is ready") : "The trip to Annora"),
+      h("p", `She's the only one who trains past 225. ${total == null ? `Her training and ${left.length} recipes cost ${tidy(hers(u))}.` : `Everything comes to about ${tidy(total)}: ${tidy(total - hers(u))} to get your skill there, and ${tidy(hers(u))} for her training and ${left.length} recipes.`}`),
+      h("p.note", `${level >= u.artisan.level ? `You're past level ${u.artisan.level}, so she'll train you.` : `She trains from level ${u.artisan.level}.`} Groups go from about 41. ${solo}`)),
+    b ? h("div.rows", { style: "margin-top:1rem" },
+      b.steps.length ? row(`1. At home: ${u.points} to ${u.stop}`, b.steps.length > 1 ? `Starting with ${n(b.steps[0].crafts)} × ${b.steps[0].name}` : null, h("span.coin", tidy(b.mats - b.back + b.fees)), [
+        h("h3", "Buy"), h("div.ticks", b.buy.map(buy)),
+        h("h3", { style: "margin-top:.8rem" }, "Learn"), h("div.ticks", lessons.map((l) => tick(l.id, `At ${l.at}: ${l.name}`, l.text, money(l.fee)))),
+        h("h3", { style: "margin-top:.8rem" }, "Make, in this order"), h("ul", b.steps.map((s) => h("li", h("span", `${n(s.crafts)} × `, link(s.item ? "item" : "spell", s.item ?? s.id, s.name)), h("span.num", `${s.from} to ${s.to}`)))),
+        h("p.note", { style: "margin-top:.4rem" }, `${u.points <= 150 && b.ranks.length ? "One trip will do: get to 150 in the Undercity, buy the rest there, and do everything after 150 beside Hgarth. He teaches each step as you reach it. " : ""}The counts are averages, so bring a few extra.`)]) : null,
+      h("details", { open: true }, h("summary", h("div", h("b", b.steps.length ? "2. In your bags" : "1. In your bags"), h("small", "There's no bank or auction house near her")), h("span")), h("div.in", h("div.ticks",
+        tick("rod", rod, "Your best rod is enough. It does every lower enchant, as you found."),
+        t.buy.map((x) => tick(`t${x.id}`, `${n(x.amount)} ${x.name}`, extra && t.buy.length === 1 ? `For ${extra.name}: about ${n(extra.crafts)} on average, and ${n(extra.sure)} to be all but sure.` : null, rough(x.amount * x.each))),
+        tick("gold", `${tidy(Math.ceil(hers(u) / 10000) * 10000)} in your purse`, `${u.cap < 300 ? `${money(u.artisan.fee)} for Artisan Enchanting, and ` : ""}${money(left.reduce((v, r) => v + r.fee, 0))} for ${plural(left.length, "recipe")}.`)))),
+      row(`${b.steps.length ? 3 : 2}. In her room: 225 to 250`, `${plural(left.length, "recipe")} nobody else teaches`, h("span.coin", tidy(hers(u))), [
+        h("p.note", `Learn Artisan first, then make ${extra?.name ?? "your enchants"} on your own gear and stop at each step to learn what opened up. The last ones need 250.`),
+        h("div.ticks", tick("artisan", "Artisan Enchanting", `Needs ${u.artisan.skill} and level ${u.artisan.level}. Takes your limit to 300.`, money(u.artisan.fee), u.cap >= 300), u.recipes.map((r) => tick(`r${r.id}`, `At ${r.skill}: ${r.name.replace(/^Enchant /, "")}`, null, money(r.fee), r.known)))])) :
+      h("p.note", { style: "margin:1rem 0" }, "The shopping list needs fresh auction prices and the recipe list. It comes back with the next good update."),
+    h("div.rows",
+      row("Getting to her", "The back door, from Kargath", "", [
+        h("p.note", `The back door is a small cave in the east of the Badlands, around 65, 43. Everything on the way is elite, level ${u.way.elites[0]} to ${u.way.elites[1]}. Keep away from the Obsidian Sentinel by the door, level ${u.way.sentinel}, and take the tunnel north.`),
+        h("p.note", { style: "margin-top:.4rem" }, "Then it's east through the scorpids' caves. Pull them back into the tunnel one at a time, and kill the Shrike Bat first, because it silences you. Her room is to the south, with a tent in it."),
+        h("p.note", { style: "margin-top:.4rem" }, `She only appears once every scorpid in her room is dead. They're level ${u.way.scorpids[0]} to ${u.way.scorpids[1]} and not elite. If you came with a group, train before you leave it.`),
+        h("p.note", { style: "margin-top:.4rem" }, "One guide tells of players who did it alone at 49 and at 52. No mage's run turned up.")]),
+      u.quests.length ? row("Quests for the same trip", "With a group for the whole dungeon", plural(u.quests.length, "quest"), h("ul.quests", u.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", q.s === "open" ? `${q.from ? `From ${q.from}` : ""}${q.zone ? `, ${q.zone}` : ""}` : status(q, "Uldaman"))), h("span.num", `Level ${q.lvl}`))))) : null),
+    h("p.note", { style: "margin-top:.8rem" }, `Her recipes and what they need are the same in SkillUp Forever's data and three guides to Forever, and two of those give the same fees. Levels in the dungeon come from QuestieDB, and the way from Destructoid's guide. ${skillsFrom(d)} ${priced(d)} Your ticks stay on this device.`)];
+}
+
+// How a dungeon looks to someone going in alone, and what to know before the trip. Used here and under Lore.
+const alone = (g, at) => (g.note ? "Hard to reach" : !g.last ? "" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : g.tryAt >= 60 ? "With a group" : `Alone from ${g.tryAt}`);
+const trip = (g) => [g.way ?? sentence(g.where, g.note), g.tip].filter(Boolean).join(" ");
+const listed = (names) => names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] ?? "";
+
+// All 65 points. Blizzard says which ones this character has. The rest of the account is ticked by hand, and kept on this device.
+function legacyPoints(d) {
+  const L = d.legacy, at = d.character.level, mark = memory.read("legacy", {}), sure = new Set(L.earned.map((e) => e.name));
+  const has = (name) => sure.has(name) || Boolean(mark[name]);
+  const head = h("h2.num"), fill = h("div"), say = h("p.note", { role: "status" }), otherSum = h("span.num");
+  const hand = [...L.others.classes, ...L.others.crafts].flatMap((o) => o.steps);
   const count = () => {
-    const have = parseFloat(mark.gold);
-    say.textContent = !(have >= 0) ? `Riding and both portals come to ${need} gold.` : have >= need ? `You're covered: ${need} gold for riding and both portals, with ${n(have - need)} to spare.`
-      : `${n(Math.ceil(need - have))} to go for riding and both portals.${moon ? ` One Mooncloth would bring about ${money(moon.keep)}.` : ""}`;
+    const ticked = Object.keys(mark).filter((k) => mark[k] && !sure.has(k)).length, have = sure.size + ticked, goal = L.rewards.find(([n]) => n > have);
+    head.textContent = `${n(have)} of ${n(L.total)} Legacy Points`;
+    fill.replaceChildren(bar(have / L.total));
+    say.textContent = [ticked ? `${n(sure.size)} from this mage and ${n(ticked)} you ticked.` : "", goal ? `${n(goal[0] - have)} more ${goal[0] - have === 1 ? "brings" : "bring"} ${goal[1]}, at ${goal[0]}.` : "You have every reward on the track.",
+      have < L.spend ? `One character can spend up to ${L.spend}.` : `That's enough to spend all ${L.spend} on one character.`].filter(Boolean).join(" ");
+    otherSum.textContent = `${n(hand.filter(has).length)} of ${n(hand.length)}`;
+  };
+  const save = () => { memory.write("legacy", mark); count(); };
+  const set = (name, on) => { if (on) mark[name] = true; else delete mark[name]; };
+
+  const part = (p) => h("div.part", h("div", h("b", p.name), h("span", alone(p, at))), h("p.note", `Kill ${p.boss}${p.last ? `, level ${p.last}` : ""}. ${trip(p)}${p.proof ? ` ${p.proof}` : ""}`));
+  const parts = (a) => {
+    const left = a.parts.filter((p) => !p.done), done = a.parts.filter((p) => p.done).map((p) => p.name);
+    return [
+      done.length ? h("p.note", h("b.good", "Done: "), `${listed(done)}.`) : h("p.note", `The last boss of each one counts, alone or in a group.`),
+      h("div.parts", left.map(part))];
+  };
+  const crafts = (a) => a.crafts ? `${listed(a.crafts.slice(0, 3).map((c) => `${n(c.times)} × ${c.name}`))}${a.crafts.length > 3 ? ` and ${a.crafts.length - 3} more crafts` : ""}` : "";
+  const craftText = (a) => sentence(a.train && `You're trained to ${a.train}, so visit a trainer first`, crafts(a) && `The cheapest way is ${crafts(a)}`, a.cost != null ? `About ${rough(a.cost)} in all, from the auction prices ${when(Date.parse(d.craft.at))}` : "Craft, then Skills, has what to make");
+  const body = (a) => a.kind === "dungeons" ? parts(a) : idle(a) ? [h("p.note", a.craft === "Enchanting" && d.uldaman ? "On hold. It comes along by itself when you get ready for Uldaman." : "On hold, so it isn't suggested here."), h("button.text", { onclick: () => visit(...(d.uldaman ? ["Goals", "Uldaman"] : ["Craft", "Skills"])) }, "Open the plan")] : a.kind === "craft" ? [h("p.note", craftText(a)), h("button.text", { onclick: () => visit("Craft", "Skills") }, "Open the plan")] : h("p.note", a.text);
+  const line = (openIt) => (a) => h("details.zone", { open: openIt?.(a) }, h("summary", h("div", h("b", a.name), h("small", idle(a) ? `${a.left}, on hold` : a.left), bar(a.share)), h("span.r.num", a.kind === "craft" && !idle(a) && a.cost != null ? h("span.coin", rough(a.cost)) : a.so ?? `${Math.floor(a.share * 100)}%`)), h("div.in", body(a)));
+  const small = (a) => {
+    const text = [a.left && `${a.left}.`, a.kind === "craft" ? (a.cost != null ? `About ${rough(a.cost)}.` : "") : a.text].filter(Boolean).join(" ");
+    if (a.parts) return h("details", h("summary", h("div", h("b", a.name), h("small", text)), h("span")), h("div.in", parts(a)));
+    return h("div.row", { style: "border-bottom:1px solid var(--seam)" }, h("div", h("b", a.title ? `${a.name}, ${a.title}` : a.name), h("small", text)),
+      a.byHand ? h("label.hand", h("input", { type: "checkbox", "aria-label": `${a.name} is done`, checked: has(a.name), onchange: (e) => { set(a.name, e.target.checked); save(); } })) : h("span"));
+  };
+
+  const hold = held(), idle = (a) => a?.kind === "craft" && hold[a.craft], first = L.picks.map((x) => L.next.find((a) => a.name === x));
+  const pick = first.find((a) => !idle(a)) ?? first[0], rest = L.next.filter((a) => a !== pick);
+  // A higher step means the ones under it are done too, and the other way round.
+  const steps = (o) => {
+    const boxes = o.steps.map((name, i) => h("input", { type: "checkbox", "aria-label": name, checked: has(name), disabled: sure.has(name), onchange: (e) => {
+      boxes.forEach((b, j) => { if (b.disabled || (e.target.checked ? j > i : j < i)) return; b.checked = e.target.checked; set(o.steps[j], b.checked); });
+      save();
+    } }));
+    return [h("b", o.name), boxes.map((b) => h("label", b))];
   };
   count();
   return [
-    h("div.purse", h("label", { for: "gold" }, "Gold you have"), h("input", { id: "gold", type: "number", inputmode: "decimal", min: 0, value: mark.gold, oninput: (e) => { mark.gold = e.target.value; memory.write("forty", mark); count(); } }), say),
-    h("div.rows", items.map(([id, title, text, cost]) => h("label.tick", { style: "border-bottom:1px solid var(--seam)" },
-      h("input", { type: "checkbox", id: `forty-${id}`, checked: mark.done[id], onchange: (e) => { mark.done[id] = e.target.checked; memory.write("forty", mark); } }),
-      h("div", h("b", title), h("small", text)), h("span.coin.num", cost)))),
-    h("p.note", { style: "margin-top:.7rem" }, "Your gold isn't in Blizzard's data, so type it in. It stays on this device. Costs are from players' guides.")];
-}
-function legacyPoints(d) {
-  return [
-    h("p.note", { style: "margin-bottom:.7rem" }, `${plural(d.legacy.earned.length, "point")} from this character so far: ${d.legacy.earned.join(", ")}. A character can spend up to 16.`),
-    list("rows.two", d.legacy.next.map((a) => barred(a.name, a.left, `${Math.floor(a.share * 100)}%`, a.share)))];
+    h("div.tome", head, fill, say, d.plan ? h("button.text", { onclick: () => visit("Hero", "Talents") }, "Where to spend them") : null),
+    pick ? h("section.stop", h("p.note", "Your next point"), h("h2", pick.name),
+      h("p", pick.kind === "craft" ? `${pick.left}${pick.cost != null ? `, for about ${rough(pick.cost)}` : ""}.` : `${pick.left}.`),
+      pick.kind === "craft" ? [h("p.note", sentence(pick.train && `You're trained to ${pick.train}, so visit a trainer first`, crafts(pick) && `Make ${crafts(pick)}`)), h("div.go", h("button.main", { onclick: () => visit("Craft", "Skills") }, "See what to buy"))]
+        : pick.kind === "dungeons" ? h("ul", pick.parts.filter((p) => !p.done).sort((x, y) => (y.easyAt <= at) - (x.easyAt <= at)).slice(0, 2).map((p) => h("li.wide", h("div", h("b", p.name), " ", h("i", alone(p, at)), h("p", `Kill ${p.boss}. ${trip(p)}`))))) : h("p.note", pick.text)) : null,
+    rest.length ? [h("h3.sub", "Closest first"), h("div.rows", rest.map(line((a) => a.name === "Novice Spelunker")))] : null,
+    h("div.rows", { style: "margin-top:1.1rem" },
+      L.further.length ? row("Further along", "The next ranks, and raids at 60", plural(L.further.length, "point"), h("div", L.further.map(small))) : null,
+      L.fields.length ? row("Battlegrounds", "Ranks, reputations and weekly quests", plural(L.fields.length, "point"), [h("p.note", "A win gives 100 rank points and a loss 25, by players' count. How high you can climb opens up week by week, and a new season starts you over."), h("div", L.fields.map(small))]) : null,
+      h("details", h("summary", h("div", h("b", "Your other characters"), h("small", "Tick what they've reached")), otherSum), h("div.in",
+        h("p.note", "Points count for the whole account, once each. Blizzard's data here only covers this mage."),
+        h("div.others", { style: "margin-top:.5rem" }, h("b", "Level"), [25, 45, 60].map((x) => h("span.num", x)), L.others.classes.map(steps)),
+        h("div.others", { style: "margin-top:.8rem" }, h("b", "Skill"), [150, 225, 300].map((x) => h("span.num", x)), L.others.crafts.map(steps)))),
+      L.earned.length ? row("Already yours", listed(L.earned.map((e) => e.name)), plural(L.earned.length, "point"), h("ul", L.earned.map((e) => h("li", h("span", e.name), h("span.num", new Date(e.at).toLocaleDateString([], { month: "short", day: "numeric" })))))) : null),
+    h("p.note", { style: "margin-top:.8rem" }, "Every challenge is worth one point. Boxes are for what Blizzard's data doesn't show, and your ticks stay on this device. “Alone” is a guess from other players' runs: 10 to 15 levels above the last boss, and cloth wearers near the top of that.")];
 }
 function almost(d) {
   const line = (c) => barred(c.title, c.left, `${Math.floor(c.share * 100)}%`, c.share);
@@ -633,10 +918,76 @@ function gear(d) {
   return [
     h("p.note", { style: "margin-bottom:.7rem" }, `Due an upgrade first: ${worn.filter((g) => g.level === low).map((g) => g.name).join(" and ")}, item level ${low}.`),
     tiles, detail,
+    d.arms ? weapons(d) : null,
     h("h3.sub", "Stats"),
-    h("dl.num", Object.entries(d.stats).filter(([, v]) => v != null).map(([k, v]) => [h("dt", k), h("dd", typeof v === "number" ? n(v) : v)])),
-    d.talents.map((t) => [h("h3.sub", `${t.tree}, ${plural(t.points, "point")}`), h("ul.talents", t.talents.map((x) => h("li",
-      h("a", { href: `${lookup}spell=${x.spell}`, title: `${x.name}: ${x.description}`, "aria-label": `${x.name}, rank ${x.rank}` }, h("img", { src: `media/${x.icon}`, alt: "", loading: "lazy" })), h("b.num", x.rank))))])];
+    h("dl.num", Object.entries(d.stats).filter(([, v]) => v != null).map(([k, v]) => [h("dt", k), h("dd", typeof v === "number" ? n(v) : v)]))];
+}
+const picture = (icon) => icon ? h("img", { src: `media/${icon}`, alt: "", loading: "lazy" }) : h("div.blank");
+
+// What to hold next, and how to get it. The first rows are the way up, each with what both hands then give together.
+function weapons(d) {
+  const a = d.arms, level = d.character.level;
+  const at = (x) => (x.needs > level ? `Level ${x.needs}` : "Now");
+  const quests = (x) => !x.total ? null : !x.left ? h("p.note", "You've done the quests, so it should be in your bags or the bank.") : h("p.note", { style: "margin-top:.4rem" }, h("b.good", `${plural(x.left, "quest")} to go. `), x.next ? ["Next is ", link("quest", x.next.id, x.next.name), x.next.log ? ", which is in your log." : `, from ${x.next.from} in ${/^(Undercity|Badlands|Barrens|Hinterlands)$/.test(x.next.zone) ? "the " : ""}${x.next.zone}.`] : "");
+  const step = (x) => h("details", h("summary.icon", picture(x.icons[0]),
+    h("div", h("b.rare", listed(x.names)), h("small", `${at(x)}, ${x.total > 1 ? "quests" : "quest"}`)),
+    h("span.r", h("b.num.good", x.power), h("small", "spell power"))),
+    h("div.in", h("p.note", `${x.stats}.`), quests(x), x.text.map((t) => h("p.note", { style: "margin-top:.4rem" }, t)),
+      h("p.note", { style: "margin-top:.4rem" }, "Look it up: ", x.ids.map((id, i) => [i ? ", " : "", link("item", id, x.names[i])]), ".")));
+  const other = (x) => h("details", h("summary.icon", picture(x.icon),
+    h("div", h("b.rare", x.name), h("small", x.stats)),
+    h("span.r", x.price ? h("span.coin.num", money(x.price)) : "", h("small", at(x)))),
+    h("div.in", h("p.note", `${x.how ?? "Auction house"}. ${x.text}`),
+      x.craft ? h("p.note", { style: "margin-top:.4rem" }, x.short ? h("span", h("b.good", `${n(x.short)} reputation to go. `)) : null, x.make ? `The materials are about ${rough(x.make)} at auction.` : "") : null, quests(x),
+      h("p.note", { style: "margin-top:.4rem" }, link("item", x.id, "Look it up"))));
+  const first = a.others.find((x) => x.price);
+  return [
+    h("h3.sub", "Weapons to go for"),
+    h("p.note", { style: "margin-bottom:.5rem" }, `You hold ${listed(a.holding) || "nothing"}: ${a.holds} spell power.${a.steps.length ? " All of these come from quests, so they cost no gold." : " None of the picks before 60 beats that."}`),
+    h("div.rows", a.steps.map(step),
+      a.others.length ? h("details", h("summary", h("div", h("b", "Other ways"), h("small", first ? `${first.name} is ${money(first.price)} right now` : "Dungeons, crafting and the auction house")), h("span.r.num", plural(a.others.length, "weapon"))), h("div.in", h("div.rows", a.others.map(other)))) : null,
+      a.wands.length ? h("details", h("summary", h("div", h("b", "Wands"), h("small", `Yours does ${Math.round(a.wand?.dps ?? 0)} damage a second`)), h("span.r.num", plural(a.wands.length, "upgrade"))), h("div.in", h("div.rows", a.wands.map((w) => other({ ...w, stats: `${Math.round(w.dps)} a second, ${w.stats}` }))))) : null),
+    h("p.note", { style: "margin-top:.6rem" }, `Blizzard's data leaves out the spell power on caster weapons, so those numbers are from item databases for Forever. ${first ? priced(d) : ""}`)];
+}
+
+// ---------- the Arcane plan ----------
+const gs = (gold) => money(Math.round(gold * 10000));
+function talentsTab(d) {
+  const p = d.plan, level = d.character.level;
+  const now = d.talents.map((t) => [h("h3", { style: "margin-top:.6rem" }, `${t.tree}, ${plural(t.points, "point")}`), h("ul.talents", t.talents.map((x) => h("li",
+    h("a", { href: `${lookup}spell=${x.spell}`, title: `${x.name}: ${x.description}`, "aria-label": `${x.name}, rank ${x.rank}` }, picture(x.icon)), h("b.num", x.rank))))]);
+  if (!p) return now;
+  const missing = p.now.filter((t) => t.have < t.rank), next = p.steps[0];
+  const learn = (t, rank) => h("li", picture(t.icon), link("spell", t.spell, t.name), h("b.num", `${rank}/${t.max}`));
+  const step = (s) => h("li", h("span.at.num", h("b", s.from), s.to > s.from ? [h("br"), `to ${s.to}`] : null), h("div", h("b", link("spell", s.spell, s.name)), h("small", s.why)), h("span.r.num", `${s.rank}/${s.max}`));
+  const trees = (list) => listed(["Arcane", "Fire", "Frost"].map((t) => [t, list.filter((x) => x.tree === t).reduce((v, x) => v + x.rank, 0)]).filter(([, v]) => v).map(([t, v]) => `${v} ${t}`));
+  const picks = (list) => h("ul.learn", list.map((t) => learn(t, t.rank)));
+  const later = p.steps.length > 4 ? p.steps.slice(3) : [];
+  return [
+    h("section.stop",
+      p.switched && !missing.length ? [h("p.note", "The Arcane plan"), h("h2", next ? `At ${next.from}: ${next.name}` : "You're there"), h("p", next ? next.why : "All 51 points are where the plan wants them.")]
+        : p.switched ? [h("p.note", "Arcane, with points to place"), h("h2", listed(missing.slice(0, 2).map((t) => t.name))), h("p", `The plan has ${listed(missing.map((t) => `${t.name} at ${t.rank}`))} by now.`)]
+          : [h("p.note", "At your mage trainer"), h("h2", "Go Arcane"),
+            h("p", `Reset your talents and place all ${p.points} points like this: ${trees(p.now)}. Click them in this order, and each row is open when you reach it.`), picks(p.now),
+            h("p.note", { style: "margin-top:.6rem" }, `About ${gs(p.resets[0] + p.train)} in all: ${p.resets[0]}g if it's your first reset (then ${p.resets[1]}g and ${p.resets[2]}g), and ${gs(p.train)} for the higher ranks of Arcane Blast and Arcane Wrath. The talents only teach the first.`)]),
+    p.steps.length ? [h("h3.sub", "Then, point by point"), h("ul.crafts.points", (later.length ? p.steps.slice(0, 3) : p.steps).map(step)), later.length ? h("div.rows", row(`${later.length} more, to 60`, `${[...new Set(later.map((s) => s.name))].slice(0, 2).join(", ")} and more`, "", [h("ul.crafts.points", later.map(step)), p.ranks.length ? h("p.note", { style: "margin-top:.5rem" }, h("b", "At the trainer: "), `the next rank of ${listed(p.ranks.map((r) => `${r.name} at ${r.at}`))}, about ${gs(Math.max(...p.ranks.map((r) => r.gold)))}${p.ranks.length > 1 ? " each" : ""}.`) : null])) : null] : null,
+    h("div.rows", { style: "margin-top:1rem" },
+      row("How to fight", "One enemy at a time, and when a second joins", "", [
+        h("ol.fight", ["Open with Arcane Wrath from as far as you can. If it hits hard, send a Frostbolt first to slow it.", "Arcane Blast once or twice. Each one makes the next cost more, so never a third.", "Arcane Missiles the moment Missile Barrage lights up: they're free and twice as fast.", "Arcane Wrath again whenever it's ready, every 6 seconds.", "Finish with your wand, or Fire Blast if it runs."].map((t) => h("li", t))),
+        h("h3", "When a second one joins"), h("p.note", "Frost Nova, step back and finish the first. If you see the second before you pull, Polymorph it."),
+        h("h3", "Mana and big ones"), h("p.note", `Wear Mage Armor, not Ice Armor. Presence of Mind makes one Arcane Wrath instant every 3 minutes, and Arcane Power${level < 42 ? ", from 42," : ""} is for elites. Use Evocation before you sit down to drink.`)]),
+      row("Why Arcane, and when not", "It fits single pulls", "", [
+        h("p.note", "It does the most to one enemy, and Blizzard raised Arcane Missiles, Arcane Blast and Arcane Wrath by 13% to 19% on December 22. Players who compared them say you drink more and take more hits than with Frost."),
+        h("p.note", { style: "margin-top:.4rem" }, "If that gets tiring, Frost is the safer one, and going there is your next reset. Nobody has measured which levels faster."),
+        h("p.note", { style: "margin-top:.4rem" }, "Look again at 60: raid builds move the Fire points around, and Blizzard plans more class changes in January.")]),
+      row("Legacy Points", "Where to spend them", d.legacy?.earned.length ? `${d.legacy.earned.length} earned here` : "", [
+        h("p.note", h("b", "Well Rested: "), "full at 5. It only helps with kills, not with quest XP."),
+        h("p.note", { style: "margin-top:.4rem" }, h("b.good", "Next 5, Thrill of Adventure: "), "every kill out in the world gives back 5% of your health and mana, so you drink less. It still works at 60."),
+        h("p.note", { style: "margin-top:.4rem" }, h("b", "Skip Talented: "), "it gives talent points early, but nothing from 55 on, and one player paid 40g to get out of it at 60. A Legacy reset costs 10g, so leave what you've spent."),
+        h("button.text", { onclick: () => visit("Goals", "Legacy Points") }, "How to earn the next ones")]),
+      p.switched ? row("The plan so far", `${p.points} points at ${level}`, "", picks(p.now)) : null,
+      row("What you have now", listed(d.talents.map((t) => `${t.points} ${t.tree}`)), "", now)),
+    h("p.note", { style: "margin-top:.8rem" }, `Rows and ranks are from Blizzard's talent tree. It ends at 36 Arcane, 12 Fire and 3 Frost, like two leveling guides for Forever, in an order of its own because you start from a reset. Your talents are from after the session you began ${when(d.character.lastPlayed)}.`)];
 }
 function standing(d) {
   const good = d.reputations.filter((r) => r.raw >= 0), bad = d.reputations.filter((r) => r.raw < 0);
@@ -664,7 +1015,7 @@ function story(d) {
     h("p.note", { style: "margin-top:.3rem" }, `${(d.road.share * 100).toFixed(1)}% of all the experience between 1 and 60.`),
     h("footer", h("p", `Checked ${when(Date.parse(d.updated))}. It checks every few hours, and Blizzard only updates a character after a logout.`),
       h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead."),
-      h("p", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. They have no part in this page."))];
+      h("p", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. The plan to 300 uses the skill ranges and recipes in ", h("a", { href: "https://github.com/cjber/skillup-forever" }, "SkillUp Forever"), " by cjber, with fees from CMaNGOS. They have no part in this page."))];
 }
 
 // ---------- the page ----------
@@ -680,14 +1031,15 @@ const TABS = {
   Quests: () => ({ "Your log": questLog, "Dungeon nights": dungeonNights }),
   Lore: () => ({ "By zone": lore(byZone), "Go back": lore(goBack), "In order": lore(inOrder) }),
   Craft: () => ({ "For you": forYou, "To sell": selling, Skills: skills }),
-  Goals: (d) => ({ ...(d.character.level <= 40 ? { "Level 40": fortyList } : {}), "Legacy Points": legacyPoints, "Almost there": almost }),
-  Hero: () => ({ Gear: gear, Standing: standing, Explored: explored, Story: story }),
+  Goals: (d) => ({ ...(d.sixty ? { "To 60": toSixty } : {}), ...(d.gold ? { Gold: goldPlan } : {}), ...(d.uldaman ? { Uldaman: uldaman } : {}), "Legacy Points": legacyPoints, ...(d.sixty ? {} : { "Almost there": almost }) }),
+  Hero: (d) => ({ Gear: gear, Talents: talentsTab, Standing: standing, Explored: explored, Story: story }),
 };
 
+let visit = () => {}, redraw = () => {}; // set by the page: opens a tab from inside another, and the same after something changed
 function page(d) {
   const c = d.character, main = h("main.wrap"), nav = h("nav", { role: "tablist", "aria-label": "Sections" });
   const slug = (t) => t.toLowerCase().replace(/ /g, "-");
-  const built = {};
+  let built = {};
   function show(tab, part, push) {
     const parts = TABS[tab](d), names = Object.keys(parts);
     part = names.includes(part) ? part : names[0];
@@ -697,6 +1049,8 @@ function page(d) {
     if (push) { try { history.replaceState(null, "", `#${slug(tab)}${part ? `-${slug(part)}` : ""}`); } catch { /* a sandboxed frame may refuse */ } }
   }
   nav.append(...Object.keys(TABS).map((t) => h("button", { role: "tab", "data-tab": t, onclick: () => { show(t, null, true); scrollTo(0, 0); } }, s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...ICONS[t].map((p) => s("path", { d: p }))), t)));
+  visit = (tab, part) => { show(tab, part, true); scrollTo(0, 0); };
+  redraw = (tab, part) => { built = {}; if (tab) show(tab, part, true); };
   const share = c.xpNeeded ? c.xp / c.xpNeeded : 1;
   document.getElementById("app").replaceChildren(
     h("header", sky(), moonrise(), h("div.wrap",

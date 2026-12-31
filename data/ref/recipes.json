@@ -564,6 +564,25 @@
         ]
       ]
     },
+    "2396": {
+      "name": "Boots of the Enchanter",
+      "item": 4325,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          4
+        ],
+        [
+          4291,
+          1
+        ],
+        [
+          4337,
+          2
+        ]
+      ]
+    },
     "2397": {
       "name": "Long Silken Cloak",
       "item": 4326,
@@ -1253,6 +1272,58 @@
         ]
       ]
     },
+    "4399": {
+      "name": "Enchant Chest - Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          2
+        ],
+        [
+          10998,
+          1
+        ]
+      ]
+    },
+    "4401": {
+      "name": "Enchant Cloak - Lesser Fire Resistance",
+      "makes": 1,
+      "parts": [
+        [
+          6371,
+          1
+        ],
+        [
+          10998,
+          1
+        ]
+      ]
+    },
+    "4402": {
+      "name": "Enchant Boots - Minor Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          4
+        ]
+      ]
+    },
+    "4404": {
+      "name": "Enchant Boots - Minor Agility",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          3
+        ],
+        [
+          10998,
+          1
+        ]
+      ]
+    },
     "4408": {
       "name": "Stylish Blue Shirt",
       "item": 6384,
@@ -1585,6 +1656,29 @@
         ]
       ]
     },
+    "4868": {
+      "name": "Truefaith Gloves",
+      "item": 7049,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          3
+        ],
+        [
+          4234,
+          2
+        ],
+        [
+          929,
+          4
+        ],
+        [
+          2321,
+          1
+        ]
+      ]
+    },
     "4872": {
       "name": "Crimson Silk Vest",
       "item": 7058,
@@ -1600,6 +1694,52 @@
         ],
         [
           2321,
+          2
+        ]
+      ]
+    },
+    "4873": {
+      "name": "Crimson Silk Shoulders",
+      "item": 7059,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          5
+        ],
+        [
+          6371,
+          2
+        ],
+        [
+          2604,
+          2
+        ],
+        [
+          4291,
+          2
+        ]
+      ]
+    },
+    "4874": {
+      "name": "Azure Shoulders",
+      "item": 7060,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          6
+        ],
+        [
+          7072,
+          2
+        ],
+        [
+          6260,
+          2
+        ],
+        [
+          4291,
           2
         ]
       ]
@@ -2048,6 +2188,21 @@
         ]
       ]
     },
+    "6616": {
+      "name": "Tuxedo Shirt",
+      "item": 10034,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          8343,
+          2
+        ]
+      ]
+    },
     "6619": {
       "name": "Cindercloth Boots",
       "item": 10044,
@@ -2068,6 +2223,21 @@
         [
           4304,
           2
+        ]
+      ]
+    },
+    "6620": {
+      "name": "Tuxedo Pants",
+      "item": 10035,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          8343,
+          3
         ]
       ]
     },
@@ -2102,10 +2272,39 @@
         ]
       ]
     },
+    "6624": {
+      "name": "Tuxedo Jacket",
+      "item": 10036,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          5
+        ],
+        [
+          8343,
+          3
+        ]
+      ]
+    },
     "7316": {
       "name": "Disenchant",
       "makes": 1,
       "parts": []
+    },
+    "7356": {
+      "name": "Enchant Shield - Minor Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ],
+        [
+          10940,
+          1
+        ]
+      ]
     },
     "7376": {
       "name": "Enchant Cloak - Minor Agility",
@@ -2113,6 +2312,500 @@
       "parts": [
         [
           10998,
+          1
+        ]
+      ]
+    },
+    "7377": {
+      "name": "Enchant Cloak - Lesser Protection",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          3
+        ],
+        [
+          10978,
+          1
+        ]
+      ]
+    },
+    "7416": {
+      "name": "Enchant Shield - Lesser Protection",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10978,
+          1
+        ]
+      ]
+    },
+    "7422": {
+      "name": "Enchant Shield - Lesser Spirit",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ],
+        [
+          10940,
+          2
+        ]
+      ]
+    },
+    "7425": {
+      "name": "Enchant Bracer - Lesser Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ]
+      ]
+    },
+    "7426": {
+      "name": "Enchant Weapon - Lesser Striking",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ],
+        [
+          11084,
+          1
+        ]
+      ]
+    },
+    "7436": {
+      "name": "Enchant Cloak - Lesser Shadow Resistance",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ],
+        [
+          6048,
+          1
+        ]
+      ]
+    },
+    "7437": {
+      "name": "Enchant 2H Weapon - Lesser Impact",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ],
+        [
+          11084,
+          1
+        ]
+      ]
+    },
+    "7456": {
+      "name": "Enchant Bracer - Lesser Strength",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ]
+      ]
+    },
+    "7457": {
+      "name": "Enchant Chest - Lesser Absorption",
+      "makes": 1,
+      "parts": [
+        [
+          10940,
+          1
+        ],
+        [
+          10998,
+          1
+        ],
+        [
+          11084,
+          1
+        ]
+      ]
+    },
+    "7496": {
+      "name": "Enchant Chest - Intellect",
+      "makes": 1,
+      "parts": [
+        [
+          11082,
+          1
+        ]
+      ]
+    },
+    "7499": {
+      "name": "Enchant Gloves - Fishing",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ],
+        [
+          6370,
+          1
+        ]
+      ]
+    },
+    "7500": {
+      "name": "Enchant Bracer - Lesser Intellect",
+      "makes": 1,
+      "parts": [
+        [
+          11082,
+          1
+        ]
+      ]
+    },
+    "7501": {
+      "name": "Enchant Chest - Minor Stats",
+      "makes": 1,
+      "parts": [
+        [
+          10998,
+          1
+        ],
+        [
+          11083,
+          1
+        ],
+        [
+          11084,
+          1
+        ]
+      ]
+    },
+    "7502": {
+      "name": "Runed Golden Rod",
+      "item": 11130,
+      "makes": 1,
+      "parts": [
+        [
+          11128,
+          1
+        ],
+        [
+          5500,
+          1
+        ],
+        [
+          11082,
+          1
+        ],
+        [
+          11083,
+          1
+        ]
+      ]
+    },
+    "7503": {
+      "name": "Enchant Shield - Lesser Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11134,
+          1
+        ]
+      ]
+    },
+    "7504": {
+      "name": "Enchant Cloak - Defense",
+      "makes": 1,
+      "parts": [
+        [
+          11138,
+          1
+        ],
+        [
+          11083,
+          1
+        ]
+      ]
+    },
+    "7505": {
+      "name": "Enchant Boots - Lesser Agility",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ]
+      ]
+    },
+    "7506": {
+      "name": "Enchant Chest - Greater Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          2
+        ]
+      ]
+    },
+    "7507": {
+      "name": "Enchant Bracer - Spirit",
+      "makes": 1,
+      "parts": [
+        [
+          11134,
+          1
+        ]
+      ]
+    },
+    "7508": {
+      "name": "Enchant Boots - Lesser Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          2
+        ]
+      ]
+    },
+    "7510": {
+      "name": "Enchant Bracer - Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          3
+        ]
+      ]
+    },
+    "7513": {
+      "name": "Enchant Cloak - Fire Resistance",
+      "makes": 1,
+      "parts": [
+        [
+          11134,
+          1
+        ],
+        [
+          7068,
+          1
+        ]
+      ]
+    },
+    "7521": {
+      "name": "Enchant Shield - Spirit",
+      "makes": 1,
+      "parts": [
+        [
+          11134,
+          1
+        ],
+        [
+          11137,
+          1
+        ]
+      ]
+    },
+    "7522": {
+      "name": "Enchant Bracer - Strength",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          1
+        ]
+      ]
+    },
+    "7523": {
+      "name": "Enchant Chest - Greater Intellect",
+      "makes": 1,
+      "parts": [
+        [
+          11134,
+          1
+        ]
+      ]
+    },
+    "7529": {
+      "name": "Enchant Weapon - Striking",
+      "makes": 1,
+      "parts": [
+        [
+          11135,
+          1
+        ],
+        [
+          11139,
+          1
+        ]
+      ]
+    },
+    "7530": {
+      "name": "Enchant 2H Weapon - Impact",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          2
+        ],
+        [
+          11139,
+          1
+        ]
+      ]
+    },
+    "7532": {
+      "name": "Enchant Chest - Lesser Stats",
+      "makes": 1,
+      "parts": [
+        [
+          11135,
+          1
+        ],
+        [
+          11137,
+          1
+        ],
+        [
+          11139,
+          1
+        ]
+      ]
+    },
+    "7533": {
+      "name": "Runed Truesilver Rod",
+      "item": 11145,
+      "makes": 1,
+      "parts": [
+        [
+          11144,
+          1
+        ],
+        [
+          7971,
+          1
+        ],
+        [
+          11135,
+          1
+        ],
+        [
+          11137,
+          1
+        ]
+      ]
+    },
+    "7657": {
+      "name": "Enchant Cloak - Greater Defense",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          1
+        ]
+      ]
+    },
+    "7658": {
+      "name": "Enchant Cloak - Resistance",
+      "makes": 1,
+      "parts": [
+        [
+          11174,
+          1
+        ]
+      ]
+    },
+    "7659": {
+      "name": "Enchant Gloves - Agility",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          1
+        ]
+      ]
+    },
+    "7661": {
+      "name": "Enchant Bracer - Intellect",
+      "makes": 1,
+      "parts": [
+        [
+          11174,
+          1
+        ]
+      ]
+    },
+    "7662": {
+      "name": "Enchant Boots - Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          2
+        ]
+      ]
+    },
+    "7663": {
+      "name": "Enchant Gloves - Advanced Mining",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          2
+        ],
+        [
+          6037,
+          1
+        ]
+      ]
+    },
+    "7665": {
+      "name": "Enchant Chest - Superior Stamina",
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          3
+        ]
+      ]
+    },
+    "7668": {
+      "name": "Enchant Gloves - Strength",
+      "makes": 1,
+      "parts": [
+        [
+          11174,
+          1
+        ],
+        [
+          11137,
+          2
+        ]
+      ]
+    },
+    "7669": {
+      "name": "Enchant Boots - Minor Speed",
+      "makes": 1,
+      "parts": [
+        [
+          11177,
+          1
+        ],
+        [
+          7909,
+          1
+        ],
+        [
+          11174,
           1
         ]
       ]
@@ -2144,6 +2837,40 @@
         [
           10938,
           2
+        ]
+      ]
+    },
+    "8001": {
+      "name": "Lesser Mystic Wand",
+      "item": 11289,
+      "makes": 1,
+      "parts": [
+        [
+          11291,
+          1
+        ],
+        [
+          11134,
+          1
+        ]
+      ]
+    },
+    "8002": {
+      "name": "Greater Mystic Wand",
+      "item": 217287,
+      "makes": 1,
+      "parts": [
+        [
+          11291,
+          1
+        ],
+        [
+          11134,
+          1
+        ],
+        [
+          11137,
+          1
         ]
       ]
     },
@@ -2184,6 +2911,28 @@
         ]
       ]
     },
+    "12138": {
+      "name": "Enchant Weapon - Winter's Might",
+      "makes": 1,
+      "parts": [
+        [
+          11135,
+          1
+        ],
+        [
+          11137,
+          1
+        ],
+        [
+          11139,
+          1
+        ],
+        [
+          3819,
+          1
+        ]
+      ]
+    },
     "12141": {
       "name": "Green Holiday Shirt",
       "item": 17723,
@@ -2219,6 +2968,63 @@
         [
           3371,
           1
+        ]
+      ]
+    },
+    "13138": {
+      "name": "Minor Mana Oil",
+      "item": 20745,
+      "makes": 1,
+      "parts": [
+        [
+          11083,
+          1
+        ],
+        [
+          17034,
+          2
+        ],
+        [
+          3372,
+          1
+        ]
+      ]
+    },
+    "13139": {
+      "name": "Lesser Wizard Oil",
+      "item": 20746,
+      "makes": 1,
+      "parts": [
+        [
+          11137,
+          1
+        ],
+        [
+          17035,
+          2
+        ],
+        [
+          3372,
+          1
+        ]
+      ]
+    },
+    "13811": {
+      "name": "Enchanted Mageweave Pouch",
+      "item": 22246,
+      "makes": 1,
+      "parts": [
+        [
+          4339,
+          4
+        ],
+        [
+          11137,
+          4
+        ],
+        [
+          8343,
+          2
         ]
       ]
     },
@@ -2350,6 +3156,29 @@
         ]
       ]
     },
+    "55432": {
+      "name": "Filigreed Silky Gown",
+      "item": 253903,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          3182,
+          2
+        ]
+      ]
+    },
     "55433": {
       "name": "Filigreed Flame Gown",
       "item": 253905,
@@ -2396,6 +3225,52 @@
         ]
       ]
     },
+    "55449": {
+      "name": "Filigreed Pristine Leggings",
+      "item": 253937,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          249427,
+          4
+        ]
+      ]
+    },
+    "55450": {
+      "name": "Filigreed Silky Leggings",
+      "item": 253939,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          3182,
+          4
+        ]
+      ]
+    },
     "55451": {
       "name": "Filigreed Flame Leggings",
       "item": 253941,
@@ -2438,6 +3313,29 @@
         ],
         [
           5498,
+          4
+        ]
+      ]
+    },
+    "55454": {
+      "name": "Filigreed Shining Leggings",
+      "item": 253947,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          249391,
           4
         ]
       ]
@@ -2492,6 +3390,29 @@
         ],
         [
           6371,
+          6
+        ]
+      ]
+    },
+    "55472": {
+      "name": "Filigreed Pearly Circlet",
+      "item": 253983,
+      "makes": 1,
+      "parts": [
+        [
+          4305,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          5498,
           6
         ]
       ]
