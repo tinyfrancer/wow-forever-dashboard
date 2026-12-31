@@ -1621,8 +1621,8 @@
           },
           {
             "id": 123713,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 123714,
@@ -1666,8 +1666,8 @@
           },
           {
             "id": 123722,
-            "amount": 0,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 123723,
