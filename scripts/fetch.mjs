@@ -2,7 +2,9 @@
 // Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET in the environment.
 // No dependencies: Node 20+ has fetch built in.
 import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { ITEMS, TO_BUY } from "./lib/arms.mjs";
 import { CRAFTS, recipeBook } from "./lib/book.mjs";
+import { SPELLS } from "./lib/talents.mjs";
 
 const REGION = process.env.WOW_REGION || "us";
 const CHARACTER = process.env.WOW_CHARACTER || "rommoirak-bombadil";
@@ -252,7 +254,7 @@ async function updateReference(token, bodies) {
   const zones = continents.flatMap((id) => known[id]?.criteria.map((c) => c.achievement) ?? []);
   await withCache("achievements", [...ids, ...zones], achievement);
 
-  await withCache("items", (bodies.equipment?.equipped_items ?? []).map((e) => e.item?.id), async (id) => {
+  await withCache("items", [...(bodies.equipment?.equipped_items ?? []).map((e) => e.item?.id), ...ITEMS], async (id) => {
     const [item, media] = await Promise.all([game(`item/${id}`), game(`media/item/${id}`)]);
     const src = iconUrl(media);
     // A few items have an icon but no details of their own yet, so keep whichever we get.
@@ -262,7 +264,7 @@ async function updateReference(token, bodies) {
   const talents = (bodies.specializations?.specialization_groups ?? [])
     .flatMap((g) => g.specializations ?? [])
     .flatMap((s) => s.talents ?? []);
-  await withCache("spells", talents.map((t) => t.spell_tooltip?.spell?.id), async (id) => {
+  await withCache("spells", [...talents.map((t) => t.spell_tooltip?.spell?.id), ...SPELLS], async (id) => {
     const src = iconUrl(await game(`media/spell/${id}`));
     return { icon: src ? await saveImage(src, `spell-${id}.jpg`) : null };
   });
@@ -358,7 +360,7 @@ async function updatePrices(token, profile) {
   const [single, stacked] = await Promise.all([path, `${path}/commodities`].map((p) => get(token, p, "dynamic", 60000)));
   if (!single.body?.auctions?.length || !stacked.body?.auctions?.length) throw new Error(`HTTP ${single.status} and ${stacked.status}`);
 
-  const wanted = new Set([...Object.keys(CLOTH), ...Object.keys((await readJson(new URL("goods.json", REF), { entries: {} })).entries)].map(Number));
+  const wanted = new Set([...Object.keys(CLOTH), ...TO_BUY, ...Object.keys((await readJson(new URL("goods.json", REF), { entries: {} })).entries)].map(Number));
   for (const r of Object.values((await readJson(BOOK, { recipes: {} })).recipes)) for (const id of [r.item, r.scroll?.item, ...r.parts.map(([p]) => p), ...r.tools.flat()]) if (id) wanted.add(id);
   const offers = {};
   // Suffixed and upgraded copies have bonuses the crafted item doesn't, so they are left out.

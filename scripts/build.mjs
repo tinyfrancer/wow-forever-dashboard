@@ -6,6 +6,8 @@ import { DUNGEON_LEVELS, DUNGEON_NOTES, DUNGEON_WAYS, EASY_ALONE, LAST_BOSS, TRY
 import { dungeonOf, legacyBook } from "./lib/legacy.mjs";
 import { chance, planner } from "./lib/plan.mjs";
 import { apart, haul, purse, road, uldaman } from "./lib/sixty.mjs";
+import { arms, hidden, POWER } from "./lib/arms.mjs";
+import { talentPlan, TREE } from "./lib/talents.mjs";
 import { goalFor, MAX_LEVEL, questList, questXp, routes, xpForLevel, xpTo as xpBetween, ZONES } from "./lib/route.mjs";
 
 const load = async (name, fallback) => {
@@ -167,12 +169,16 @@ const gear = (equipment.equipped_items ?? []).map((e) => ({
   type: e.slot.type,
   name: e.name,
   quality: e.quality?.type?.toLowerCase(),
-  level: itemRef[e.item.id]?.level,
+  level: itemRef[e.item.id]?.level ?? POWER[e.item.id]?.[1],
   icon: itemRef[e.item.id]?.icon,
   stats: (e.stats ?? []).map((s) => s.display.display_string),
   effects: (e.spells ?? []).map((s) => s.description),
+  dps: e.weapon?.dps?.display_string,
   cosmetic: ["SHIRT", "TABARD"].includes(e.slot.type),
 }));
+// Blizzard's data leaves out a caster weapon's spell power.
+const extra = hidden(gear, stats.spell_power);
+if (extra) gear.find((g) => g.type === "MAIN_HAND").stats.push(`+${extra} Spell Power`);
 
 const active = (specs.specialization_groups ?? []).find((g) => g.is_active) ?? {};
 const talents = (active.specializations ?? []).map((s) => ({
@@ -198,7 +204,7 @@ const cost = costs(stock);
 const days = await load("prices", []);
 const CLOTH = { 2589: "Linen Cloth", 2592: "Wool Cloth", 4306: "Silk Cloth", 4338: "Mageweave Cloth", 14047: "Runecloth", 14256: "Felcloth", 14342: "Mooncloth" };
 const craft = {
-  upgrades: upgrades({ ...stock, gear, level, tree: mainTree }, cost),
+  upgrades: upgrades({ ...stock, gear, level, tree: TREE }, cost),
   sell: fresh ? toSell(stock, cost) : [],
   cloth: Object.entries(CLOTH).filter(([id]) => prices[id]).map(([id, name]) => ({ id: Number(id), name, each: prices[id].twenty, amount: prices[id].amount, was: days.find((d) => d[id] && d.day !== days.at(-1).day)?.[id], since: days[0]?.day })),
   at: fresh ? market.at : null,
@@ -280,6 +286,19 @@ try {
 if (lore) for (const g of lore.groups) for (const q of g.quests) delete q.xp; // only needed here
 await writeFile(new URL("../site/lore.json", import.meta.url), JSON.stringify(lore));
 
+// ---------- talents to take and weapons to go for ----------
+const plan = talentPlan({ level, talents, icon: (id) => spellRef[id]?.icon });
+const weapons = arms({
+  gear, level, plan: TREE, sheet: stats.spell_power, prices, icon: (id) => itemRef[id]?.icon,
+  done: new Set((done.quests ?? []).map((q) => q.id)), quests: lore?.groups.flatMap((g) => g.quests) ?? [],
+  standing: reputations.find((r) => r.name === "Durotar Supply and Logistics")?.raw ?? 0,
+  enchanting: skills.find((k) => k.name === "Enchanting")?.points ?? 0,
+  make: (id) => { // what the materials cost, when all of them have a price
+    const parts = Object.values(crafts?.recipes ?? {}).find((r) => r.item === id)?.parts;
+    return parts?.every(([i]) => prices[i]) ? parts.reduce((n, [i, amount]) => n + prices[i].twenty * amount, 0) : undefined;
+  },
+});
+
 const counters = {};
 (function walk(list) {
   for (const c of list ?? []) {
@@ -311,6 +330,7 @@ const out = {
     race: profile.race?.name,
     class: profile.character_class?.name,
     tree: mainTree,
+    aim: TREE,
     lastPlayed: profile.last_login_timestamp,
     xp: profile.experience,
     xpNeeded: level < MAX_LEVEL ? xpForLevel(level) : 0,
@@ -341,6 +361,8 @@ const out = {
   close,
   gear,
   talents,
+  plan,
+  arms: weapons,
   stats: {
     Health: stats.health,
     Mana: stats.power,

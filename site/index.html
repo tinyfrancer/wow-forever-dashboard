@@ -186,6 +186,12 @@ dt { color: var(--ash); } dd { text-align: right; font-weight: 600; } dd:nth-of-
 .talents { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
 .talents li { position: relative; } .talents img { width: 40px; height: 40px; display: block; border-radius: 3px; }
 .talents b { position: absolute; right: 0; bottom: 0; background: var(--pit); padding: 0 .25rem; line-height: 1.1; font-size: .9375rem; }
+.learn { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: .5rem; }
+.learn li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-height: 42px; padding: .2rem 0; line-height: 1.12; }
+.learn img, .learn .blank { width: 30px; height: 30px; display: block; border-radius: 3px; background: var(--pit); } .learn b { white-space: nowrap; } .learn a { font-size: 1.0313rem; } @media (max-width: 619px) { .learn { column-gap: .7rem; } }
+.stop .learn li { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: .5rem; } .stop .learn li:nth-child(2) { border-top: 0; } .stop .learn li:first-child { border-top: 0; }
+.crafts.points li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0 .5rem; padding: .5rem 0; border-top: 1px solid var(--seam); line-height: 1.24; } .points a { text-decoration: none; } .points .r { color: var(--ash); }
+.fight { padding-left: 1.3rem; } .fight li { display: list-item; padding: .15rem 0; }
 .tally b { color: var(--coin); }
 footer { color: var(--ash); font-size: 1rem; line-height: 1.3; padding-top: 1.4rem; }
 footer p + p { margin-top: .4rem; }
@@ -589,7 +595,7 @@ function forYou(d) {
   return [
     now.length ? [h("h3.sub", { style: "margin-top:0" }, "Wear it now"), h("div.rows.two", now.map(one))] : null,
     later.length ? [h("h3.sub", `Ready for level ${Math.min(...later.map((u) => u.needs))}`), h("div.rows.two", later.map(one))] : null,
-    h("p.note", { style: "margin-top:.8rem" }, `Tailoring you already know, against what you wear, for a ${d.character.tree?.toLowerCase() ?? ""} mage: spell power first, then Intellect. ${d.craft.at ? `The gold is what the materials cost. ${priced(d)}` : ""}`)];
+    h("p.note", { style: "margin-top:.8rem" }, `Tailoring you already know, against what you wear, for an ${d.character.aim} mage: spell power first, then Intellect. ${d.craft.at ? `The gold is what the materials cost. ${priced(d)}` : ""}`)];
 }
 function selling(d) {
   if (!d.craft.at) return h("p.note", "No auction prices from the last twelve hours, so nothing is shown rather than old ones.");
@@ -877,7 +883,7 @@ function legacyPoints(d) {
   };
   count();
   return [
-    h("div.tome", head, fill, say),
+    h("div.tome", head, fill, say, d.plan ? h("button.text", { onclick: () => visit("Hero", "Talents") }, "Where to spend them") : null),
     pick ? h("section.stop", h("p.note", "Your next point"), h("h2", pick.name),
       h("p", pick.kind === "craft" ? `${pick.left}${pick.cost != null ? `, for about ${rough(pick.cost)}` : ""}.` : `${pick.left}.`),
       pick.kind === "craft" ? [h("p.note", sentence(pick.train && `You're trained to ${pick.train}, so visit a trainer first`, crafts(pick) && `Make ${crafts(pick)}`)), h("div.go", h("button.main", { onclick: () => visit("Craft", "Skills") }, "See what to buy"))]
@@ -912,10 +918,76 @@ function gear(d) {
   return [
     h("p.note", { style: "margin-bottom:.7rem" }, `Due an upgrade first: ${worn.filter((g) => g.level === low).map((g) => g.name).join(" and ")}, item level ${low}.`),
     tiles, detail,
+    d.arms ? weapons(d) : null,
     h("h3.sub", "Stats"),
-    h("dl.num", Object.entries(d.stats).filter(([, v]) => v != null).map(([k, v]) => [h("dt", k), h("dd", typeof v === "number" ? n(v) : v)])),
-    d.talents.map((t) => [h("h3.sub", `${t.tree}, ${plural(t.points, "point")}`), h("ul.talents", t.talents.map((x) => h("li",
-      h("a", { href: `${lookup}spell=${x.spell}`, title: `${x.name}: ${x.description}`, "aria-label": `${x.name}, rank ${x.rank}` }, h("img", { src: `media/${x.icon}`, alt: "", loading: "lazy" })), h("b.num", x.rank))))])];
+    h("dl.num", Object.entries(d.stats).filter(([, v]) => v != null).map(([k, v]) => [h("dt", k), h("dd", typeof v === "number" ? n(v) : v)]))];
+}
+const picture = (icon) => icon ? h("img", { src: `media/${icon}`, alt: "", loading: "lazy" }) : h("div.blank");
+
+// What to hold next, and how to get it. The first rows are the way up, each with what both hands then give together.
+function weapons(d) {
+  const a = d.arms, level = d.character.level;
+  const at = (x) => (x.needs > level ? `Level ${x.needs}` : "Now");
+  const quests = (x) => !x.total ? null : !x.left ? h("p.note", "You've done the quests, so it should be in your bags or the bank.") : h("p.note", { style: "margin-top:.4rem" }, h("b.good", `${plural(x.left, "quest")} to go. `), x.next ? ["Next is ", link("quest", x.next.id, x.next.name), x.next.log ? ", which is in your log." : `, from ${x.next.from} in ${/^(Undercity|Badlands|Barrens|Hinterlands)$/.test(x.next.zone) ? "the " : ""}${x.next.zone}.`] : "");
+  const step = (x) => h("details", h("summary.icon", picture(x.icons[0]),
+    h("div", h("b.rare", listed(x.names)), h("small", `${at(x)}, ${x.total > 1 ? "quests" : "quest"}`)),
+    h("span.r", h("b.num.good", x.power), h("small", "spell power"))),
+    h("div.in", h("p.note", `${x.stats}.`), quests(x), x.text.map((t) => h("p.note", { style: "margin-top:.4rem" }, t)),
+      h("p.note", { style: "margin-top:.4rem" }, "Look it up: ", x.ids.map((id, i) => [i ? ", " : "", link("item", id, x.names[i])]), ".")));
+  const other = (x) => h("details", h("summary.icon", picture(x.icon),
+    h("div", h("b.rare", x.name), h("small", x.stats)),
+    h("span.r", x.price ? h("span.coin.num", money(x.price)) : "", h("small", at(x)))),
+    h("div.in", h("p.note", `${x.how ?? "Auction house"}. ${x.text}`),
+      x.craft ? h("p.note", { style: "margin-top:.4rem" }, x.short ? h("span", h("b.good", `${n(x.short)} reputation to go. `)) : null, x.make ? `The materials are about ${rough(x.make)} at auction.` : "") : null, quests(x),
+      h("p.note", { style: "margin-top:.4rem" }, link("item", x.id, "Look it up"))));
+  const first = a.others.find((x) => x.price);
+  return [
+    h("h3.sub", "Weapons to go for"),
+    h("p.note", { style: "margin-bottom:.5rem" }, `You hold ${listed(a.holding) || "nothing"}: ${a.holds} spell power.${a.steps.length ? " All of these come from quests, so they cost no gold." : " None of the picks before 60 beats that."}`),
+    h("div.rows", a.steps.map(step),
+      a.others.length ? h("details", h("summary", h("div", h("b", "Other ways"), h("small", first ? `${first.name} is ${money(first.price)} right now` : "Dungeons, crafting and the auction house")), h("span.r.num", plural(a.others.length, "weapon"))), h("div.in", h("div.rows", a.others.map(other)))) : null,
+      a.wands.length ? h("details", h("summary", h("div", h("b", "Wands"), h("small", `Yours does ${Math.round(a.wand?.dps ?? 0)} damage a second`)), h("span.r.num", plural(a.wands.length, "upgrade"))), h("div.in", h("div.rows", a.wands.map((w) => other({ ...w, stats: `${Math.round(w.dps)} a second, ${w.stats}` }))))) : null),
+    h("p.note", { style: "margin-top:.6rem" }, `Blizzard's data leaves out the spell power on caster weapons, so those numbers are from item databases for Forever. ${first ? priced(d) : ""}`)];
+}
+
+// ---------- the Arcane plan ----------
+const gs = (gold) => money(Math.round(gold * 10000));
+function talentsTab(d) {
+  const p = d.plan, level = d.character.level;
+  const now = d.talents.map((t) => [h("h3", { style: "margin-top:.6rem" }, `${t.tree}, ${plural(t.points, "point")}`), h("ul.talents", t.talents.map((x) => h("li",
+    h("a", { href: `${lookup}spell=${x.spell}`, title: `${x.name}: ${x.description}`, "aria-label": `${x.name}, rank ${x.rank}` }, picture(x.icon)), h("b.num", x.rank))))]);
+  if (!p) return now;
+  const missing = p.now.filter((t) => t.have < t.rank), next = p.steps[0];
+  const learn = (t, rank) => h("li", picture(t.icon), link("spell", t.spell, t.name), h("b.num", `${rank}/${t.max}`));
+  const step = (s) => h("li", h("span.at.num", h("b", s.from), s.to > s.from ? [h("br"), `to ${s.to}`] : null), h("div", h("b", link("spell", s.spell, s.name)), h("small", s.why)), h("span.r.num", `${s.rank}/${s.max}`));
+  const trees = (list) => listed(["Arcane", "Fire", "Frost"].map((t) => [t, list.filter((x) => x.tree === t).reduce((v, x) => v + x.rank, 0)]).filter(([, v]) => v).map(([t, v]) => `${v} ${t}`));
+  const picks = (list) => h("ul.learn", list.map((t) => learn(t, t.rank)));
+  const later = p.steps.length > 4 ? p.steps.slice(3) : [];
+  return [
+    h("section.stop",
+      p.switched && !missing.length ? [h("p.note", "The Arcane plan"), h("h2", next ? `At ${next.from}: ${next.name}` : "You're there"), h("p", next ? next.why : "All 51 points are where the plan wants them.")]
+        : p.switched ? [h("p.note", "Arcane, with points to place"), h("h2", listed(missing.slice(0, 2).map((t) => t.name))), h("p", `The plan has ${listed(missing.map((t) => `${t.name} at ${t.rank}`))} by now.`)]
+          : [h("p.note", "At your mage trainer"), h("h2", "Go Arcane"),
+            h("p", `Reset your talents and place all ${p.points} points like this: ${trees(p.now)}. Click them in this order, and each row is open when you reach it.`), picks(p.now),
+            h("p.note", { style: "margin-top:.6rem" }, `About ${gs(p.resets[0] + p.train)} in all: ${p.resets[0]}g if it's your first reset (then ${p.resets[1]}g and ${p.resets[2]}g), and ${gs(p.train)} for the higher ranks of Arcane Blast and Arcane Wrath. The talents only teach the first.`)]),
+    p.steps.length ? [h("h3.sub", "Then, point by point"), h("ul.crafts.points", (later.length ? p.steps.slice(0, 3) : p.steps).map(step)), later.length ? h("div.rows", row(`${later.length} more, to 60`, `${[...new Set(later.map((s) => s.name))].slice(0, 2).join(", ")} and more`, "", [h("ul.crafts.points", later.map(step)), p.ranks.length ? h("p.note", { style: "margin-top:.5rem" }, h("b", "At the trainer: "), `the next rank of ${listed(p.ranks.map((r) => `${r.name} at ${r.at}`))}, about ${gs(Math.max(...p.ranks.map((r) => r.gold)))}${p.ranks.length > 1 ? " each" : ""}.`) : null])) : null] : null,
+    h("div.rows", { style: "margin-top:1rem" },
+      row("How to fight", "One enemy at a time, and when a second joins", "", [
+        h("ol.fight", ["Open with Arcane Wrath from as far as you can. If it hits hard, send a Frostbolt first to slow it.", "Arcane Blast once or twice. Each one makes the next cost more, so never a third.", "Arcane Missiles the moment Missile Barrage lights up: they're free and twice as fast.", "Arcane Wrath again whenever it's ready, every 6 seconds.", "Finish with your wand, or Fire Blast if it runs."].map((t) => h("li", t))),
+        h("h3", "When a second one joins"), h("p.note", "Frost Nova, step back and finish the first. If you see the second before you pull, Polymorph it."),
+        h("h3", "Mana and big ones"), h("p.note", `Wear Mage Armor, not Ice Armor. Presence of Mind makes one Arcane Wrath instant every 3 minutes, and Arcane Power${level < 42 ? ", from 42," : ""} is for elites. Use Evocation before you sit down to drink.`)]),
+      row("Why Arcane, and when not", "It fits single pulls", "", [
+        h("p.note", "It does the most to one enemy, and Blizzard raised Arcane Missiles, Arcane Blast and Arcane Wrath by 13% to 19% on December 22. Players who compared them say you drink more and take more hits than with Frost."),
+        h("p.note", { style: "margin-top:.4rem" }, "If that gets tiring, Frost is the safer one, and going there is your next reset. Nobody has measured which levels faster."),
+        h("p.note", { style: "margin-top:.4rem" }, "Look again at 60: raid builds move the Fire points around, and Blizzard plans more class changes in January.")]),
+      row("Legacy Points", "Where to spend them", d.legacy?.earned.length ? `${d.legacy.earned.length} earned here` : "", [
+        h("p.note", h("b", "Well Rested: "), "full at 5. It only helps with kills, not with quest XP."),
+        h("p.note", { style: "margin-top:.4rem" }, h("b.good", "Next 5, Thrill of Adventure: "), "every kill out in the world gives back 5% of your health and mana, so you drink less. It still works at 60."),
+        h("p.note", { style: "margin-top:.4rem" }, h("b", "Skip Talented: "), "it gives talent points early, but nothing from 55 on, and one player paid 40g to get out of it at 60. A Legacy reset costs 10g, so leave what you've spent."),
+        h("button.text", { onclick: () => visit("Goals", "Legacy Points") }, "How to earn the next ones")]),
+      p.switched ? row("The plan so far", `${p.points} points at ${level}`, "", picks(p.now)) : null,
+      row("What you have now", listed(d.talents.map((t) => `${t.points} ${t.tree}`)), "", now)),
+    h("p.note", { style: "margin-top:.8rem" }, `Rows and ranks are from Blizzard's talent tree. It ends at 36 Arcane, 12 Fire and 3 Frost, like two leveling guides for Forever, in an order of its own because you start from a reset. Your talents are from after the session you began ${when(d.character.lastPlayed)}.`)];
 }
 function standing(d) {
   const good = d.reputations.filter((r) => r.raw >= 0), bad = d.reputations.filter((r) => r.raw < 0);
@@ -960,7 +1032,7 @@ const TABS = {
   Lore: () => ({ "By zone": lore(byZone), "Go back": lore(goBack), "In order": lore(inOrder) }),
   Craft: () => ({ "For you": forYou, "To sell": selling, Skills: skills }),
   Goals: (d) => ({ ...(d.sixty ? { "To 60": toSixty } : {}), ...(d.gold ? { Gold: goldPlan } : {}), ...(d.uldaman ? { Uldaman: uldaman } : {}), "Legacy Points": legacyPoints, ...(d.sixty ? {} : { "Almost there": almost }) }),
-  Hero: () => ({ Gear: gear, Standing: standing, Explored: explored, Story: story }),
+  Hero: (d) => ({ Gear: gear, Talents: talentsTab, Standing: standing, Explored: explored, Story: story }),
 };
 
 let visit = () => {}, redraw = () => {}; // set by the page: opens a tab from inside another, and the same after something changed
