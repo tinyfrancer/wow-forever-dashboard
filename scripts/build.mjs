@@ -283,7 +283,17 @@ try {
 } catch (err) {
   console.error("No road to 60:", err);
 }
-if (lore) for (const g of lore.groups) for (const q of g.quests) delete q.xp; // only needed here
+// What a quest brings at this level, for the ones within reach. The full figures are only needed here.
+if (lore) {
+  const pays = await ref("rewards");
+  for (const g of lore.groups) for (const q of g.quests) {
+    const near = q.s === "log" || q.s === "open";
+    if (near && q.xp) q.now = questXp(questRef[q.id]?.xp ?? q.xp, q.lvl, level);
+    if (near && pays[q.id]?.coin) q.coin = pays[q.id].coin;
+    if (near && pays[q.id]?.items) q.sells = pays[q.id].items;
+    delete q.xp;
+  }
+}
 await writeFile(new URL("../site/lore.json", import.meta.url), JSON.stringify(lore));
 
 // ---------- talents to take and weapons to go for ----------

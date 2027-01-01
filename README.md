@@ -12,7 +12,10 @@ Every three hours a GitHub Action asks Blizzard's API for the character, works o
 - `scripts/lib/sixty.mjs` lays out the road to 60: zones in order, the gold for the fast mount, and the trip to Uldaman for Enchanting. What each quest left pays comes from Blizzard's data in `data/ref/rewards.json`; the build lists the quests to look up in `data/ref/rewards-wanted.json`
 - `scripts/lib/talents.mjs` holds the Arcane plan: what to have at each level from 40 to 60, by the rows and ranks of Blizzard's talent tree
 - `scripts/lib/arms.mjs` holds the weapons to go for, with the spell power Blizzard's data leaves out, and compares them with what the character holds
-- `site/index.html` is the page
+- `site/index.html` is the page: Now (the next stop and the best next step in everything else), Places (every zone and dungeon, with a map of who has a quest), Craft, Mage and Find. Opened out on a wide screen, a list and a page stand side by side
+- `site/app.webmanifest` and the icons let it run from the Home Screen
+
+What's ticked or typed on the page stays in the browser, under `route`, `forty` (gold and portals), `hold`, `uldaman`, `legacy`, `got` and `moon`. Keep those names, or the ticks are lost.
 
 ## Setup
 
@@ -28,6 +31,6 @@ Riding prices, spell costs and what quests pay on average are from players' guid
 
 Game data and images belong to Blizzard Entertainment. Not affiliated with or endorsed by Blizzard. Fonts: Grenze and Grenze Gotisch (SIL Open Font License).
 
-Quest levels, places and chains come from [QuestieDB](https://github.com/Questie/QuestieDB), by the Questie team and contributors. It is downloaded when the page is built and kept in `cache/`, never in this repository; only the character's own route and the quests it has left are published. Which quests are not in the game comes from [Questie](https://github.com/Questie/Questie) itself. QuestieDB's contributions are under mixed terms: see its license before reusing any of it. This project is not connected to Questie.
+Quest levels, places and chains come from [QuestieDB](https://github.com/Questie/QuestieDB), by the Questie team and contributors. It is downloaded when the page is built and kept in `cache/`, never in this repository; only the character's own route and the quests it has left are published, with what to do for the ones within reach. Which quests are not in the game comes from [Questie](https://github.com/Questie/Questie) itself. QuestieDB's contributions are under mixed terms: see its license before reusing any of it. This project is not connected to Questie.
 
 Skill ranges, reagents and where recipes come from are read from [SkillUp Forever](https://github.com/cjber/skillup-forever) by cjber (GPL-3.0), which builds them from the game's files and [CMaNGOS](https://github.com/cmangos/classic-db). They are downloaded when the page is built and kept in `cache/`, never in this repository; only the character's own plan is published. This project is not connected to either.

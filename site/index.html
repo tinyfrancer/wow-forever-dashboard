@@ -8,6 +8,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1d1529">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d1529'/><path d='M13 5h6l-1 14h-4zM16 22a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z' fill='%23a6e04f'/></svg>">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rommoirak">
 <link rel="preload" href="fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -18,93 +24,132 @@
   color-scheme: dark;
   --crypt: #1d1529;     /* the page: stone under the Undercity */
   --vault: #2a1f3b;     /* raised rows and fields */
-  --pit: #140e1d;       /* tracks and the tab bar */
+  --pit: #140e1d;       /* tracks and the action bar */
   --seam: #493a60;      /* rules */
   --bone: #f0e7d8;      /* text */
   --ash: #bdb1cc;       /* secondary text */
   --plague: #a6e04f;    /* Forsaken green: go, done, the way ahead */
   --arcane: #8fd0ff;    /* links and mage things */
   --violet: #9a68ea;    /* experience */
-  --coin: #f2c95c;
+  --coin: #f2c95c;      /* gold, and the marks over a quest giver's head */
   --page: #e8dcc1;      /* the quest page: old parchment */
   --page-line: #c5b48f;
   --ink: #2b1c12;
   --ink-soft: #634c38;
   --blood: #7d1a1a;
   --uncommon: #7be075; --rare: #7db8ff; --epic: #cf9bff;
-  --bar: calc(58px + env(safe-area-inset-bottom, 0px));
+  --bar: 62px;
+  --low: env(safe-area-inset-bottom, 0px); --high: env(safe-area-inset-top, 0px);
+  --left: max(16px, env(safe-area-inset-left, 0px)); --right: max(16px, env(safe-area-inset-right, 0px));
 }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--crypt); }
-body { background: var(--crypt); color: var(--bone); font: 400 1.125rem/1.36 Grenze, Georgia, serif; overflow-x: clip; padding-bottom: calc(var(--bar) + 1rem); }
-.wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+body { background: var(--crypt); color: var(--bone); font: 400 1.125rem/1.34 Grenze, Georgia, serif; overflow-x: clip; }
 a { color: inherit; text-decoration-color: var(--seam); text-underline-offset: .18em; }
 b { font-weight: 600; }
-ul { list-style: none; padding: 0; }
+ul { list-style: none; padding: 0; } li { list-style: none; }
 h1, h2 { font-family: "Grenze Gotisch", Grenze, serif; line-height: 1; text-wrap: balance; }
-h2 { font-weight: 600; font-size: 1.9rem; }
+h2 { font-weight: 600; font-size: 1.75rem; }
 h3 { font-weight: 600; font-size: 1.125rem; line-height: 1.25; }
-button, input { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: #a6e04f22; }
 :focus-visible { outline: 2px solid var(--plague); outline-offset: 2px; border-radius: 3px; }
+[hidden] { display: none !important; }
 .num { font-variant-numeric: tabular-nums; }
 .note { color: var(--ash); max-width: 64ch; font-size: 1.0625rem; line-height: 1.32; }
+.note + .note { margin-top: .4rem; }
 .uncommon { color: var(--uncommon); } .rare { color: var(--rare); } .epic { color: var(--epic); }
 .coin { color: var(--coin); white-space: nowrap; }
+.good, summary small.good, .row small.good { color: var(--plague); } .less { color: var(--ash); }
+.todo { color: var(--coin) !important; }
+
+/* ---------- the frame: an action bar below, or beside when the screen is wide or low ---------- */
+#app { padding-bottom: calc(var(--bar) + var(--low) + 1rem); }
+.actions { position: fixed; z-index: 5; inset: auto 0 0; height: calc(var(--bar) + var(--low)); padding: 5px var(--right) var(--low) var(--left); background: var(--pit); border-top: 1px solid var(--seam); display: grid; grid-template-columns: repeat(5, 1fr); }
+.actions button { display: grid; justify-items: center; align-content: start; gap: 2px; color: var(--ash); font-size: .9375rem; line-height: 1; }
+.actions span { display: grid; place-items: center; width: 46px; height: 34px; border: 1px solid var(--seam); border-radius: 5px; background: linear-gradient(#332647, #1b1328); box-shadow: inset 0 1px 0 #ffffff1a, inset 0 -2px 0 #0000004d; }
+.actions svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.actions [aria-current=page] { color: var(--plague); font-weight: 600; }
+.actions [aria-current=page] span { border-color: var(--plague); background: linear-gradient(#33472b, #1a2414); }
+.top { position: sticky; z-index: 4; top: 0; background: var(--pit); padding: var(--high) var(--right) 0 var(--left); }
+.top > div { display: flex; align-items: center; gap: .3rem; min-height: 46px; }
+.top h1 { flex: 1; font-weight: 600; font-size: 1.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
+.top p { color: var(--ash); white-space: nowrap; }
+.back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; color: var(--plague); flex: none; }
+.back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.xp { height: 7px; margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left)); background: #0b0711; position: relative; }
+.xp i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#b68af5, #7d4bd0); }
+.xp u { position: absolute; inset-block: 0; width: 1px; background: #1d1529cc; }
+.pane { padding: .9rem var(--right) 0 var(--left); }
 
 /* ---------- who ---------- */
-header { position: relative; overflow: hidden; background: linear-gradient(#2c1f43, #3a2a50 58%, #2f3a35 100%); }
-header .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
-header .moon { position: absolute; left: 53%; top: 15px; width: 48px; height: 48px; }
-header .wrap { position: relative; height: calc(128px + env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
-header h1 { font-weight: 600; font-size: 2.15rem; line-height: .88; text-shadow: 0 2px 0 #1d1529; }
-header p { margin-top: .45rem; line-height: 1.2; text-shadow: 0 1px 0 #1d1529; }
-header img { position: absolute; right: -10px; bottom: 0; width: 640px; height: auto; max-width: none; transform: translate(35.5%, 42%); pointer-events: none; filter: brightness(1.28); }
-.xp { height: 12px; background: var(--pit); position: relative; }
-.xp i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#b68af5, #7d4bd0); }
-.xp u { position: absolute; inset-block: 0; width: 1px; background: #1d152999; }
+.scene { position: relative; overflow: hidden; height: calc(84px + var(--high)); background: linear-gradient(#2c1f43, #3a2a50 58%, #2f3a35 100%); padding: calc(15px + var(--high)) var(--right) 0 var(--left); }
+.scene .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene .moon { position: absolute; left: 68%; top: calc(8px + var(--high)); width: 32px; height: 32px; }
+.scene h1 { position: relative; font-weight: 600; font-size: 1.75rem; text-shadow: 0 2px 0 #1d1529; }
+.scene p { position: relative; margin-top: .3rem; line-height: 1.2; text-shadow: 0 1px 0 #1d1529; }
+.scene img { position: absolute; right: -28px; bottom: 0; width: 430px; height: auto; max-width: none; transform: translate(35.5%, 41%); pointer-events: none; filter: brightness(1.28); }
+.scene + .xp { margin: 0; height: 9px; }
 
-/* ---------- getting around ---------- */
-nav { position: fixed; z-index: 5; inset: auto 0 0; height: var(--bar); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--pit); border-top: 1px solid var(--seam); display: grid; grid-template-columns: repeat(6, 1fr); }
-nav button { display: grid; justify-items: center; align-content: center; gap: 1px; color: var(--ash); font-size: .9375rem; line-height: 1.1; }
-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
-nav button[aria-selected=true] { color: var(--plague); font-weight: 600; box-shadow: inset 0 3px 0 var(--plague); }
-.seg { display: flex; gap: 0; margin-bottom: .9rem; border-bottom: 1px solid var(--seam); overflow-x: auto; scrollbar-width: none; }
-.seg button { flex: none; min-height: 44px; padding: 0 .85rem; color: var(--ash); }
-.seg button:first-child { padding-left: 0; }
-.seg button[aria-selected=true] { color: var(--bone); font-weight: 600; box-shadow: inset 0 -3px 0 var(--plague); }
-main { padding-top: 1rem; }
-
-/* ---------- the next stop, on parchment ---------- */
-.lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: .7rem; }
-.lead p { color: var(--ash); }
-.now { display: grid; gap: 1rem; }
-.stop { background: var(--page); color: var(--ink); padding: .95rem 1rem 1rem; box-shadow: inset 0 0 0 4px var(--page), inset 0 0 0 5px var(--page-line), 0 0 0 1px #0d0813; border-radius: 3px; }
-.stop h2 { color: var(--blood); font-size: 1.75rem; }
-.stop h3 { color: var(--blood); margin-top: .65rem; }
+/* ---------- parchment: the one thing to do ---------- */
+.stop { background: var(--page); color: var(--ink); padding: .85rem 1rem 1rem; box-shadow: inset 0 0 0 4px var(--page), inset 0 0 0 5px var(--page-line), 0 0 0 1px #0d0813; border-radius: 3px; }
+.stop h2 { color: var(--blood); }
+.stop h3 { color: var(--blood); margin-top: .55rem; }
 .stop .note { color: var(--ink-soft); }
 .stop a { text-decoration-color: #a58c62; font-weight: 600; }
+.stop .text { color: var(--blood); text-decoration-color: #a58c62; }
 .stop :focus-visible { outline-color: var(--blood); }
-.stop li { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; column-gap: .5rem; border-top: 1px solid var(--page-line); min-height: 48px; padding: .22rem 0; }
+.where { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; }
+.at { flex: none; font: 600 1.75rem/1 "Grenze Gotisch", Grenze, serif; color: var(--ink); white-space: nowrap; }
+.stop li { border-top: 1px solid var(--page-line); }
 .stop h3 + ul li:first-child { border-top: 0; }
 .stop li.wide { display: block; padding: .5rem 0; } .stop li i { font-style: normal; color: var(--ink-soft); }
 .stop li.wide .good { color: #2b4a12; font-weight: 600; }
 .stop li p { color: var(--ink-soft); font-size: 1.0313rem; line-height: 1.22; }
-.stop li .skip { height: 44px; width: 44px; display: grid; place-items: center; color: var(--ink-soft); }
-.skip svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
-.go { display: flex; gap: .6rem; margin-top: .8rem; }
-.go button { min-height: 48px; padding: 0 1rem; border-radius: 3px; border: 1px solid var(--ink-soft); }
+.stop .quest small { color: var(--ink-soft); }
+.go { display: flex; gap: .5rem; margin-top: .8rem; }
+.go button, .go a { min-height: 50px; padding: 0 .9rem; border-radius: 3px; border: 1px solid var(--ink-soft); } .go a { display: flex; align-items: center; text-decoration: none; font-weight: 400; }
 .go .main { flex: 1; text-align: center; background: #2b4a12; border-color: #2b4a12; color: #f4ffe2; font-weight: 600; font-size: 1.1875rem; }
+.go .main.all { box-shadow: 0 0 0 2px var(--page), 0 0 0 4px #5f9a24; }
+.go [aria-pressed=true] { background: var(--ink-soft); color: var(--page); }
+.way { margin-top: .8rem; } .side .way { display: none; }
 .way svg { display: block; width: 100%; height: auto; background: var(--pit); border-radius: 3px; }
-.skipped { margin-top: .7rem; display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; color: var(--ash); }
+.way svg { max-height: 400px; } .side .way svg { max-height: 300px; } .way [role=button] { cursor: pointer; }
 .text { min-height: 44px; color: var(--arcane); text-decoration: underline; text-decoration-color: var(--seam); text-underline-offset: .18em; }
+.text.inline { min-height: 0; padding: 0 .3rem; }
+.skipped { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; color: var(--ash); }
 
-/* ---------- rows that open ---------- */
+/* ---------- a quest in a list: the mark says what it wants, a tap opens its page ---------- */
+.mk { display: flex; align-items: center; justify-content: center; justify-self: start; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--pit); color: var(--coin); font: 700 1.45rem/1 "Grenze Gotisch", Grenze, serif; box-shadow: 0 0 0 1px #0000004d; }
+.mk svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.mk.dim { color: #a396b5; } .mk.done { background: var(--plague); color: #182406; }
+.quest { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; }
+.quest > .mk-tap { display: grid; place-items: center start; width: 38px; min-height: 52px; }
+.quest .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .7rem; align-items: center; width: 100%; min-height: 52px; padding: .35rem 0; }
+.quest b { display: block; line-height: 1.2; }
+.quest small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.24; }
+.quest .r { text-align: right; line-height: 1.2; }
+.quest.got b { text-decoration: line-through; opacity: .65; }
+.hub { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-top: 1rem; padding-bottom: .25rem; border-bottom: 1px solid var(--seam); }
+.hub span { color: var(--plague); white-space: nowrap; font-weight: 600; }
+.hubs > li { border-bottom: 1px solid #493a6080; }
+
+/* ---------- a quest's own page, over the one you were on ---------- */
+dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 88dvh; overflow: auto; overscroll-behavior: contain; background: none; color: var(--ink); }
+dialog::backdrop { background: #0b0711bf; }
+dialog .stop { border-radius: 8px 8px 0 0; padding-bottom: calc(1rem + var(--low)); }
+.steps { margin-top: .5rem; }
+.steps li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 0 .6rem; padding: .45rem 0; align-items: baseline; }
+.steps li > :first-child { color: var(--ink-soft); }
+.steps .at { font-size: 1.35rem; }
+.steps small { display: block; color: var(--ink-soft); font-size: 1.0313rem; line-height: 1.24; }
+
+/* ---------- rows ---------- */
 .rows { border-top: 1px solid var(--seam); }
 .rows + .rows { border-top: 0; }
 .now + .rows { margin-top: 1rem; }
-.rows > li, .rows > details { border-bottom: 1px solid var(--seam); }
-.row, summary { min-height: 48px; padding: .45rem 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; align-items: center; }
+.rows > li, .rows > details, .rows > .line { border-bottom: 1px solid var(--seam); }
+.row, summary { min-height: 50px; padding: .45rem 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; align-items: center; }
 summary { cursor: pointer; list-style: none; grid-template-columns: minmax(0, 1fr) auto 14px; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: 8px; height: 8px; border: solid var(--ash); border-width: 0 2px 2px 0; transform: translate(1px, -2px) rotate(45deg); grid-column: 3; grid-row: 1; }
@@ -115,19 +160,26 @@ summary .r, .row .r { text-align: right; line-height: 1.22; }
 .icon { grid-template-columns: 40px minmax(0, 1fr) auto; }
 summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.icon::after { grid-column: 4; }
 .icon img, .icon .blank { width: 40px; height: 40px; display: block; background: var(--pit); border-radius: 3px; }
+/* A row that goes somewhere: a picture, what it is, what it says right now, and an arrow. */
+.line { display: grid; width: 100%; grid-template-columns: 40px minmax(0, 1fr) auto 10px; gap: 0 .7rem; align-items: center; min-height: 56px; padding: .4rem 0; }
+.line.plain { grid-template-columns: minmax(0, 1fr) auto 10px; }
+.line::after { content: ""; width: 8px; height: 8px; border: solid var(--ash); border-width: 2px 2px 0 0; transform: translateX(-3px) rotate(45deg); }
+.line b { display: block; font-size: 1.1875rem; line-height: 1.2; }
+.line small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.24; }
+.line .r { text-align: right; line-height: 1.2; }
+.line[aria-current=true] { background: linear-gradient(90deg, #a6e04f26, transparent); box-shadow: inset 3px 0 0 var(--plague); padding-left: .6rem; }
+.line[aria-current=true] b { color: var(--plague); }
+.pic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; background: linear-gradient(#332647, #1b1328); box-shadow: inset 0 0 0 1px var(--seam), inset 0 2px 0 #ffffff14; color: var(--coin); overflow: hidden; position: relative; }
+.pic img { width: 100%; height: 100%; display: block; }
+.pic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.pic .num { font: 600 1.35rem/1 "Grenze Gotisch", Grenze, serif; }
+.sweep { position: absolute; inset: 0; }
 .in { padding: 0 0 .8rem; }
 .in li { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; } .in li > :last-child:not(:first-child) { color: var(--ash); white-space: nowrap; text-align: right; }
+.in li.quest, .hubs li.quest { display: grid; padding: 0; gap: 0; } .in li.quest > :last-child:not(:first-child) { color: inherit; white-space: normal; text-align: left; }
 .in li.barred, .in li.row { padding-top: 0; } .in li.barred { display: block; } .in li.row { display: grid; } .in h3 { margin-top: .5rem; } .in .note + ul { margin-top: .3rem; }
-.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
-.tiles button { display: grid; justify-items: center; gap: 1px; font-size: 1rem; line-height: 1.1; color: var(--ash); }
-.tiles img, .tiles .blank { width: 48px; height: 48px; display: block; border-radius: 4px; background: var(--pit); }
-.tiles [aria-pressed=true] { color: var(--plague); font-weight: 600; } .tiles [aria-pressed=true] img { outline: 2px solid var(--plague); outline-offset: 1px; }
-.detail { background: var(--vault); border-radius: 3px; padding: .6rem .9rem; margin-top: .7rem; min-height: 5.2rem; }
-.detail b { font-size: 1.1875rem; }
-.cloth { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
-.cloth li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; padding: .4rem 0; border-bottom: 1px solid var(--seam); } .cloth small { flex-basis: 100%; color: var(--ash); font-size: 1rem; line-height: 1.2; }
-.good, summary small.good { color: var(--plague); } .less { color: var(--ash); }
-.sub { margin: 1.3rem 0 .4rem; }
+.fine { margin-top: 1rem; border-top: 1px solid var(--seam); } .fine summary { min-height: 44px; color: var(--ash); }
+.sub { margin: 1.2rem 0 .4rem; }
 .ding { background: linear-gradient(90deg, #6b3fb8, transparent); padding: .35rem .7rem; font-weight: 600; }
 .jump { color: var(--arcane); padding: .5rem 0; border-bottom: 1px solid var(--seam); }
 .stops .in { padding-left: 2rem; }
@@ -135,21 +187,44 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .pick { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto; min-height: 48px; align-items: center; border-bottom: 1px solid var(--seam); }
 .pick[aria-pressed=true] { color: var(--plague); font-weight: 600; }
 .pick:last-child { border: 0; }
+.chips { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; margin: .7rem calc(-1 * var(--right)) .5rem calc(-1 * var(--left)); padding: 2px var(--right) 2px var(--left); }
+.chips button { flex: none; min-height: 44px; padding: 0 .85rem; border: 1px solid var(--seam); border-radius: 4px; color: var(--ash); background: var(--pit); }
+.chips [aria-pressed=true] { color: #182406; background: var(--plague); border-color: var(--plague); font-weight: 600; }
+.fresh { color: var(--ash); font-size: 1rem; line-height: 1.3; margin-top: 1rem; }
 
 .bar { height: 7px; background: var(--pit); }
 .barred { padding-bottom: .55rem; } .barred .row { min-height: 42px; padding-bottom: .3rem; }
 .bar i { display: block; height: 100%; background: var(--violet); }
 .bar.full i { background: var(--plague); }
+.line .bar { height: 5px; margin-top: .3rem; }
 .zone { position: relative; } .zone > summary { padding-bottom: .85rem; } .zone > summary > div > .bar { position: absolute; left: 0; right: 0; margin-top: .25rem; height: 5px; }
-.tome { margin-bottom: 1rem; } .tome .bar { height: 12px; margin: .55rem 0 .5rem; }
-.quests li { padding: .3rem 0; align-items: baseline; } .quests li > div { flex: 1; } .quests li > .num { flex: none; } .quests .note { font-size: 1.0313rem; line-height: 1.24; }
+.tome { margin-bottom: .9rem; } .tome .bar { height: 12px; margin: .55rem 0 .5rem; }
+
+/* ---------- gold and the Mooncloth clock ---------- */
+.purse, .clock { background: var(--vault); padding: .6rem .9rem; border-radius: 3px; display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; margin-bottom: .6rem; }
+.purse input, .clock input { width: 5.2rem; height: 44px; background: var(--pit); border: 1px solid var(--seam); border-radius: 3px; padding: 0 .5rem; font-size: 1.125rem; }
+.purse label { flex: 1; } .clock > div:nth-child(2) { flex: 1; } .clock b { display: block; font-size: 1.1875rem; line-height: 1.2; } .clock small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.24; }
+.press { min-height: 44px; padding: 0 .9rem; border-radius: 3px; background: #2b4a12; color: #f4ffe2; font-weight: 600; text-align: center; }
+.press.quiet { background: none; border: 1px solid var(--seam); color: var(--bone); font-weight: 400; }
+.clock .set { flex-basis: 100%; display: flex; gap: .6rem; align-items: center; color: var(--ash); }
+
+/* ---------- the road, level by level ---------- */
+.road { position: relative; margin-top: .6rem; }
+.road > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 .8rem; padding-bottom: .7rem; background: linear-gradient(var(--seam), var(--seam)) 21px 22px / 2px 100% no-repeat; }
+.road > li:last-child { background: none; }
+.lvl { align-self: start; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pit); box-shadow: inset 0 0 0 2px var(--violet); font: 600 1.35rem/1 "Grenze Gotisch", Grenze, serif; }
+.lvl.here { box-shadow: inset 0 0 0 2px var(--plague); color: var(--plague); }
+.road .line { min-height: 46px; } .road .rows { border-top: 0; } .road .rows > :last-child { border-bottom: 0; }
+
+/* ---------- finding ---------- */
+.find { flex: 1; height: 40px; background: var(--vault); border: 1px solid var(--seam); border-radius: 4px; padding: 0 .7rem; font-size: 1.125rem; }
+.find::placeholder { color: var(--ash); opacity: 1; }
 
 /* ---------- the way to 300 ---------- */
 .lead-in { margin-bottom: .5rem; font-size: 1.1875rem; } .lead-in b { font-size: 1.375rem; }
-.todo { color: var(--coin) !important; }
 .crafts { margin-top: .5rem; }
 .crafts .craft { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0 .5rem; align-items: start; justify-content: normal; padding: .55rem 0; border-top: 1px solid var(--seam); line-height: 1.24; }
-.crafts .at { color: var(--ash); } .crafts .at b { color: var(--plague); font-size: 1.1875rem; }
+.crafts .at { color: var(--ash); font: inherit; } .crafts .at b { color: var(--plague); font-size: 1.1875rem; }
 .crafts small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.26; } .crafts small.good { color: var(--plague); }
 .crafts .craft > .r { color: var(--ash); text-align: right; } .crafts .craft > .r small { white-space: nowrap; font-size: 1rem; }
 .crafts .rank { display: block; background: linear-gradient(90deg, #6b3fb8, #6b3fb822); padding: .45rem .7rem; } .crafts .rank small { color: var(--bone); white-space: normal !important; text-align: left !important; }
@@ -157,10 +232,13 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 
 /* ---------- lists to tick ---------- */
 .tick { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .2rem .6rem; align-items: center; min-height: 52px; padding: .45rem 0; cursor: pointer; }
-.tick input { appearance: none; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
-.tick input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
+.tick input, .others input, .hand input { appearance: none; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
+.tick input:checked, .others input:checked, .hand input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
 .tick input:checked ~ div b { text-decoration: line-through; color: var(--ash); }
 .tick small { display: block; color: var(--ash); font-size: 1.0313rem; line-height: 1.25; }
+.ticks .tick { border-top: 1px solid var(--seam); min-height: 46px; }
+.stop .tick { padding: 0; } .stop .tick input { border-color: var(--ink-soft); background-color: #fff5dc; } .stop .tick small { color: var(--ink-soft); } .stop .tick input:checked ~ div b { text-decoration: none; color: #2b4a12; }
+
 /* ---------- Legacy Points ---------- */
 .parts { margin-top: .3rem; }
 .parts .part { display: block; padding: .55rem 0; border-top: 1px solid var(--seam); }
@@ -170,55 +248,65 @@ summary.icon { grid-template-columns: 40px minmax(0, 1fr) auto 14px; } summary.i
 .others { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 52px); align-items: center; }
 .others > span { color: var(--ash); text-align: center; } .others > b { font-size: 1.1875rem; }
 .others label, .hand { display: grid; place-items: center; height: 46px; cursor: pointer; }
-.others input, .hand input { appearance: none; place-self: center; width: 26px; height: 26px; border: 2px solid var(--ash); border-radius: 4px; background: var(--pit); cursor: pointer; }
-.others input:checked, .hand input:checked { border-color: var(--plague); background: var(--plague) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5 8.2 15 16 5.5' fill='none' stroke='%23182406' stroke-width='3'/></svg>"); }
-.hand { width: 46px; }
-.in .pairs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; margin-top: 0; }
-.ticks .tick { border-top: 1px solid var(--seam); min-height: 46px; }
-.text.inline { min-height: 0; padding: 0 .3rem; }
-.apart { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: .35rem .6rem; } .apart > :not(:nth-child(4n+1)) { text-align: right; } .apart b { color: var(--ash); font-weight: 400; }
-.purse { background: var(--vault); padding: .7rem .9rem; border-radius: 3px; display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; margin-bottom: .4rem; }
-.purse input { width: 5.2rem; height: 44px; background: var(--pit); border: 1px solid var(--seam); border-radius: 3px; padding: 0 .5rem; font-size: 1.125rem; }
-.purse p { flex-basis: 100%; }
+.others input, .hand input { place-self: center; } .hand { width: 46px; }
 
+/* ---------- the rest ---------- */
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+.tiles button { display: grid; justify-items: center; gap: 1px; font-size: 1rem; line-height: 1.1; color: var(--ash); }
+.tiles img, .tiles .blank { width: 48px; height: 48px; display: block; border-radius: 4px; background: var(--pit); }
+.tiles [aria-pressed=true] { color: var(--plague); font-weight: 600; } .tiles [aria-pressed=true] img { outline: 2px solid var(--plague); outline-offset: 1px; }
+.detail { background: var(--vault); border-radius: 3px; padding: .6rem .9rem; margin-top: .7rem; min-height: 5.2rem; }
+.detail b { font-size: 1.1875rem; }
+.cloth { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
+.cloth li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; padding: .4rem 0; border-bottom: 1px solid var(--seam); } .cloth small { flex-basis: 100%; color: var(--ash); font-size: 1rem; line-height: 1.2; }
+.in .pairs, .pairs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; margin-top: 0; } .pairs li { display: flex; justify-content: space-between; gap: .6rem; padding: .25rem 0; }
+.apart { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: .35rem .6rem; } .apart > :not(:nth-child(4n+1)) { text-align: right; } .apart b { color: var(--ash); font-weight: 400; }
 dl { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: .2rem .8rem; }
 dt { color: var(--ash); } dd { text-align: right; font-weight: 600; } dd:nth-of-type(odd) { padding-right: .6rem; }
 .talents { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
-.talents li { position: relative; } .talents img { width: 40px; height: 40px; display: block; border-radius: 3px; }
-.talents b { position: absolute; right: 0; bottom: 0; background: var(--pit); padding: 0 .25rem; line-height: 1.1; font-size: .9375rem; }
-.learn { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: .5rem; }
-.learn li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-height: 42px; padding: .2rem 0; line-height: 1.12; }
-.learn img, .learn .blank { width: 30px; height: 30px; display: block; border-radius: 3px; background: var(--pit); } .learn b { white-space: nowrap; } .learn a { font-size: 1.0313rem; } @media (max-width: 619px) { .learn { column-gap: .7rem; } }
-.stop .learn li { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: .5rem; } .stop .learn li:nth-child(2) { border-top: 0; } .stop .learn li:first-child { border-top: 0; }
+.talents li { position: relative; padding: 0; } .talents img { width: 40px; height: 40px; display: block; border-radius: 3px; }
+.talents b { position: absolute; right: 0; bottom: 0; background: var(--pit); padding: 0 .25rem; line-height: 1.1; font-size: .9375rem; color: var(--bone); }
+.learn { display: grid; grid-template-columns: 1fr 1fr; column-gap: .8rem; margin-top: .5rem; }
+.learn li, .in .learn li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-height: 42px; padding: .2rem 0; line-height: 1.12; border: 0; }
+.learn img, .learn .blank { width: 30px; height: 30px; display: block; border-radius: 3px; background: var(--pit); } .learn b { white-space: nowrap; } .learn a { font-size: 1.0313rem; }
 .crafts.points li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0 .5rem; padding: .5rem 0; border-top: 1px solid var(--seam); line-height: 1.24; } .points a { text-decoration: none; } .points .r { color: var(--ash); }
-.fight { padding-left: 1.3rem; } .fight li { display: list-item; padding: .15rem 0; }
+.fight { padding-left: 1.3rem; font-size: 1.1875rem; } .fight li, .stop .fight li { display: list-item; list-style: decimal; border: 0; padding: .3rem 0; }
 .tally b { color: var(--coin); }
-footer { color: var(--ash); font-size: 1rem; line-height: 1.3; padding-top: 1.4rem; }
-footer p + p { margin-top: .4rem; }
+.copy { width: 100%; min-height: 6rem; background: var(--pit); border: 1px solid var(--seam); border-radius: 3px; padding: .6rem; font-size: 1rem; margin: .5rem 0; }
 
-@media (min-width: 620px) {
-  header .wrap { height: 150px; padding-top: 22px; }
-  header h1 { font-size: 2.7rem; }
-  header img { right: 20px; }
-  .now { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; border-top: 0; align-items: start; }
-  .two > :nth-child(-n+2) { border-top: 1px solid var(--seam); }
-  .mapfold { display: none; }
+@media (min-width: 560px) {
   .tiles { grid-template-columns: repeat(8, 1fr); } .cloth { grid-template-columns: repeat(3, 1fr); }
   dl { grid-template-columns: repeat(3, 1fr auto); } dd:nth-of-type(odd) { padding-right: 0; } dd:not(:nth-of-type(3n)) { padding-right: 1rem; }
+  .scene h1 { font-size: 2rem; }
 }
-@media (max-width: 619px) { .now > .way { display: none; } }
-@media (min-width: 900px) {
-  body { padding-bottom: 2rem; font-size: 1.1875rem; }
-  nav { position: sticky; inset: 0 0 auto; height: 52px; border-top: 0; border-bottom: 1px solid var(--seam); padding: 0 max(16px, calc((100% - 1080px) / 2)); }
-  nav button { grid-auto-flow: column; justify-content: center; align-items: center; gap: .5rem; font-size: 1.0625rem; }
-  nav button[aria-selected=true] { box-shadow: inset 0 -3px 0 var(--plague); }
+/* Folded and on its side there is no height to spare, and opened out there is room beside: the bar stands up. */
+@media (min-width: 740px), (max-height: 460px) {
+  #app { display: grid; grid-template-columns: calc(66px + env(safe-area-inset-left, 0px)) minmax(0, 1fr); padding-bottom: 0; }
+  .actions { position: sticky; inset: auto; top: 0; height: 100vh; height: 100dvh; padding: calc(6px + var(--high)) 0 var(--low) env(safe-area-inset-left, 0px); border: 0; border-right: 1px solid var(--seam); grid-template-columns: 1fr; grid-template-rows: none; align-content: space-evenly; justify-items: center; }
+  .stage { padding-bottom: 1.5rem; } .scene, .top, .pane { --left: 16px; }
 }
-@media (max-height: 460px) { header .wrap { height: 92px; padding-top: 12px; } header h1 br { display: none; } header h1 { font-size: 1.9rem; } header img { width: 460px; transform: translate(35.5%, 40%); } header .moon { width: 40px; height: 40px; } }
+/* Opened out: the list on one leaf, what you picked on the other, and the gap between them on the hinge. */
+@media (min-width: 740px) {
+  .panes { display: grid; grid-template-columns: calc(50vw - 66px - 32px) minmax(0, 1fr); column-gap: 32px; padding: 0 16px; align-items: start; }
+  .panes > .pane { padding-left: 0; padding-right: 0; }
+  .panes > .list { position: sticky; top: calc(53px + var(--high)); max-height: calc(100dvh - 53px - var(--high)); overflow-y: auto; scrollbar-width: none; padding-bottom: 1rem; }
+  .top .back { display: none; }
+  .now { display: grid; grid-template-columns: calc(50vw - 66px - 32px) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .now .mapkey, .now .maphere { display: none; } .side .way { display: block; margin: 0; } .leaf { margin-bottom: .7rem; } .panes > .pane:not(.list) .purse { display: none; }
+  .scene { height: calc(108px + var(--high)); } .scene h1 { font-size: 2.3rem; } .scene img { width: 540px; right: 10px; } .scene .moon { width: 46px; height: 46px; }
+  dialog { margin: auto; } dialog .stop { border-radius: 4px; }
+}
+@media (min-width: 1300px) {
+  #app { max-width: 1280px; margin-inline: auto; } .panes, .now { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: rise .18s ease-out; } @keyframes rise { from { transform: translateY(24px); opacity: .4; } }
+  .mk.just { animation: seal .28s ease-out; } @keyframes seal { 40% { transform: scale(1.35); } }
+}
 </style>
 </head>
 <body>
-<div id="app"><p class="wrap note" style="padding-top:2rem">Loading the latest character data.</p></div>
+<div id="app"><p class="note" style="padding:2rem 16px">Loading the latest character data.</p></div>
 <script>
 const n = (v) => Math.round(v).toLocaleString("en-US");
 const plural = (v, one, many = one + "s") => `${n(v)} ${v === 1 ? one : many}`;
@@ -242,7 +330,8 @@ function s(tag, attrs, ...kids) {
   e.append(...kids);
   return e;
 }
-const link = (kind, id, text, cls) => h("a" + (cls ? "." + cls : ""), { href: `${lookup}${kind}=${id}` }, text);
+// A quest opens its own page here. Everything else, and a quest the book doesn't have, goes to Wowhead.
+const link = (kind, id, text, cls) => h("a" + (cls ? "." + cls : ""), { href: `${lookup}${kind}=${id}`, target: "_blank", rel: "noopener", onclick: (e) => { if (kind === "quest" && byId.has(+id)) { e.preventDefault(); go(`quest-${id}`); } } }, text);
 const barred = (title, small, right, share) => h("li.barred", h("div.row", h("div", h("b", title), small && h("small", small)), h("span.r.num", right)), bar(share));
 const bar = (share) => h("div.bar" + (share >= 1 ? ".full" : ""), h("i", { style: `width:${pct(Math.min(share, 1))}` }));
 const list = (cls, items) => h("ul." + cls, items);
@@ -272,25 +361,127 @@ const memory = {
 };
 // Crafts he isn't leveling for now, so nothing pushes them. Enchanting waits for the trip to Uldaman.
 const held = () => memory.read("hold", { Enchanting: true });
-
-const ICONS = {
-  Route: ["M5 20c0-6 14-4 14-10", "M19 10a3.5 3.5 0 1 0-3.5-3.6C15.500 8.600 19 12 19 12", "M5 20m-1.600 0a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0"],
-  Quests: ["M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z", "M6 4a2 2 0 0 0-2 2v2h2", "M12.500 8v5", "M12.500 16v.1"],
-  Lore: ["M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z", "M12 6.500V20"],
-  Craft: ["M20 4 9 15", "M9 15c-1.500-1-3.500-.5-4 1.500S5.500 20 7 20s3-1.500 2-5", "M20 4c-1.500 0-3 1-3.500 2.500S18 8 20 4", "M13 14c3 0 5 2 7 5"],
-  Goals: ["M12 3a7 7 0 0 1 7 7c0 2.500-1.300 4-2.500 5v3.500h-9V15C6.300 14 5 12.500 5 10a7 7 0 0 1 7-7z", "M9.300 10.500v.1", "M14.700 10.500v.1", "M12 13.500v1", "M10.500 18.500V21", "M13.500 18.500V21"],
-  Hero: ["M4 17h16", "M6 17 10.500 4l5 3.500L14 9l4 8", "M8.500 13h7"],
+// Ticks made while playing: take, do and give for a quest, boss for a dungeon. Blizzard only hears about it after a logout,
+// so a pick-up or hand-in is dropped once newer data is in. What's done in a quest still in the log stays, because Blizzard never shows it.
+const got = {
+  t: {}, played: 0,
+  load(d) {
+    const m = memory.read("got", {}), log = new Set(d.places.flatMap((p) => p.quests.map((q) => String(q.id))));
+    this.played = d.character.lastPlayed;
+    this.t = m.played === this.played ? m.t ?? {} : Object.fromEntries(Object.entries(m.t ?? {}).filter(([k]) => k.startsWith("boss:") || (k.startsWith("do:") && log.has(k.slice(3)))));
+  },
+  has(kind, id) { return Boolean(this.t[`${kind}:${id}`] || (kind !== "boss" && this.t[`give:${id}`])); },
+  set(kind, id, on) { if (on) this.t[`${kind}:${id}`] = 1; else delete this.t[`${kind}:${id}`]; memory.write("got", { played: this.played, t: this.t }); },
 };
 
+const ICONS = {
+  now: ["M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z", "M6 4a2 2 0 0 0-2 2v2h2", "M12.500 8v5", "M12.500 16v.1"],
+  places: ["M4 6.500 9.500 4l5 2.500L20 4v13.500L14.500 20l-5-2.500L4 20z", "M9.500 4v13.500", "M14.500 6.500V20"],
+  craft: ["M20 4 9 15", "M9 15c-1.500-1-3.500-.5-4 1.500S5.500 20 7 20s3-1.500 2-5", "M20 4c-1.500 0-3 1-3.500 2.500S18 8 20 4", "M13 14c3 0 5 2 7 5"],
+  mage: ["M4 17h16", "M6 17 10.500 4l5 3.500L14 9l4 8", "M8.500 13h7"],
+  find: ["M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z", "M15.500 15.500 20 20"],
+  skull: ["M12 3a7 7 0 0 1 7 7c0 2.500-1.300 4-2.500 5v3.500h-9V15C6.300 14 5 12.500 5 10a7 7 0 0 1 7-7z", "M9.300 10.500v.1", "M14.700 10.500v.1", "M12 13.500v1", "M10.500 18.500V21", "M13.500 18.500V21"],
+  book: ["M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z", "M12 6.500V20"],
+  sword: ["M19 4v4L9.500 17.500l-3-3L16 5z", "M5 13l6 6", "M4 20l3.500-3.500"],
+  tick: ["M5 12.500 10 17.500 19.500 7"],
+  coins: ["M12 4c4 0 7 1.300 7 3s-3 3-7 3-7-1.300-7-3 3-3 7-3z", "M5 7v5c0 1.700 3 3 7 3s7-1.300 7-3V7", "M5 12v5c0 1.700 3 3 7 3s7-1.300 7-3v-5"],
+  gem: ["M7 5h10l4 5-9 10L3 10z", "M3 10h18", "M9 10l3 10 3-10-3-5z"],
+  robe: ["M9 4h6l5 4-2.500 4L16 11v9H8v-9l-1.500 1L4 8z", "M9 4c.5 2 5.500 2 6 0"],
+  star: ["M12 3.500 14.500 9l6 .7-4.500 4 1.300 6L12 16.700 6.700 19.700l1.300-6-4.500-4 6-.7z"],
+  flag: ["M6 21V4", "M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0"],
+  road: ["M5 20c0-6 14-4 14-10", "M19 10a3.500 3.500 0 1 0-3.500-3.600C15.500 8.600 19 12 19 12", "M5 20m-1.600 0a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0"],
+  warn: ["M12 4 21 19.500H3z", "M12 10v4.500", "M12 17v.1"],
+  moon: ["M14.500 4.500a8 8 0 1 0 5 11.500A7 7 0 0 1 14.500 4.500z"],
+  dust: ["M12 3v5", "M12 16v5", "M3 12h5", "M16 12h5", "M7 7l2 2", "M15 15l2 2", "M17 7l-2 2", "M9 15l-2 2"],
+  eye: ["M3 12c3-5 6-7 9-7s6 2 9 7c-3 5-6 7-9 7s-6-2-9-7z", "M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"],
+  info: ["M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z", "M12 11v5", "M12 8v.1"],
+  back: ["M15 5 8 12l7 7"],
+};
+const draw = (name) => s("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, ...ICONS[name].map((p) => s("path", { d: p })));
+const slug = (t) => t.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// A row that goes to another page. pic is a drawing's name, an icon file or a level.
+const pic = (x) => h("span.pic", x == null ? null : typeof x === "number" ? h("span.num", x) : ICONS[x] ? draw(x) : h("img", { src: `media/${x}`, alt: "", loading: "lazy" }));
+const line = (to, icon, title, small, right, rightSmall) => h("button.line" + (icon === null ? ".plain" : ""), { "data-go": typeof to === "string" ? to : null, onclick: () => (typeof to === "string" ? go(to) : to()) },
+  icon === null ? null : pic(icon), h("span", h("b", title), small ? h("small", small) : null), h("span.r.num", right ?? "", rightSmall ? h("small", rightSmall) : null));
+const fine = (...text) => h("details.fine", h("summary", h("span", "Where this comes from")), h("div.in", text.filter(Boolean).map((t) => (typeof t === "string" ? h("p.note", t) : t))));
+const xy = (q) => (q?.x == null ? "" : `${Math.round(q.x)}, ${Math.round(q.y)}`);
+
+// ---------- the quest book, in a file of its own, read once the first page is up ----------
+let book = null, bookOf = null, byId = new Map();
+function openBook() {
+  book ??= fetch("lore.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((b) => {
+    bookOf = b;
+    byId = new Map((b?.groups ?? []).flatMap((g) => g.quests.map((q) => [q.id, { q, g }])));
+    return b;
+  }).catch((err) => { book = null; throw err; });
+  return book;
+}
+const withBook = (make) => {
+  if (bookOf) return make(bookOf);
+  const root = h("div", h("p.note", { role: "status" }, "Opening the quest book."));
+  openBook().then((b) => { root.replaceChildren(...[b ? make(b) : h("p.note", "The quest list couldn't be read at the last update, so the book is closed. Try again after the next one.")].flat(4).filter(Boolean)); current(); })
+    .catch(() => root.replaceChildren(h("p.note", "The quest list did not load."), h("button.text", { onclick: () => redraw() }, "Try again")));
+  return root;
+};
+
+// ---------- a quest in a list, and its own page ----------
+const mark = (q) => {
+  if (got.has("give", q.id)) return h("span.mk.done", draw("tick"));
+  if (q.s === "log") return h("span.mk", q.do && !got.has("do", q.id) ? draw("sword") : "?");
+  return h("span.mk" + (q.s === "open" ? "" : ".dim"), got.has("take", q.id) ? draw("sword") : "!");
+};
+const VERB = { kill: "Kill", get: "Get", use: "Use", go: "Go" };
+const task = (o) => `${VERB[o.t] === "Go" ? "" : `${VERB[o.t]} `}${o.n ? `${o.n} × ` : ""}${o.w}`;
+const todo = (q, here) => {
+  const at = (p) => [p.zone && p.zone !== here && p.zone, xy(p)].filter(Boolean).join(" ");
+  if (q.do && !got.has("do", q.id)) return `${task(q.do[0])}${at(q.do[0]) ? `, ${at(q.do[0])}` : ""}${q.do.length > 1 ? `, and ${q.do.length - 1} more` : ""}`;
+  if (q.end) return `${q.do ? "Back to" : "Go to"} ${q.end.who}${at(q.end) ? `, ${at(q.end)}` : ""}`;
+  return q.hint ?? q.text ?? "";
+};
+function questLine(q, here, { small, right } = {}) {
+  return h("li.quest" + (got.has("give", q.id) ? ".got" : ""), mark(q), h("button.open", { onclick: () => go(`quest-${q.id}`) },
+    h("span", h("b", q.name), h("small", small ?? (q.s === "log" ? todo(q, here) : status(q, here)))), h("span.r.num", right ?? (q.elite ? `Elite ${q.lvl}` : q.lvl))));
+}
+const quests = (list, here, opt) => h("ul.hubs", list.map((q) => questLine(q, here, typeof opt === "function" ? opt(q) : opt)));
+
+function questPage(d, id) {
+  const found = byId.get(id), b = bookOf;
+  if (!found) return null;
+  const { q, g } = found, steps = [], r = d.route?.quests[id], saved = d.places.flatMap((p) => p.quests).find((x) => x.id === id);
+  const at = (label, title, small, p) => h("li", h("span", label), h("div", h("b", title), small ? h("small", small) : null), h("span.at.num", xy(p)));
+  const first = b.first.find((x) => x.id === id), either = b.either.find((pair) => pair.some((x) => x.id === id)), next = b.first.filter((x) => x.next.id === id);
+  if (q.s !== "log" && (q.from || q.how === "book")) steps.push(at("Pick up", q.how === "book" ? "Lying in the open" : q.from, [{ drop: "It drops here", item: "An item that starts it", object: "On the ground or a wall" }[q.how], q.zone].filter(Boolean).join(". "), q));
+  for (const o of q.do ?? []) steps.push(at(o.t === "go" ? "Go" : VERB[o.t], `${o.n ? `${o.n} × ` : ""}${o.w}`, [o.mobs && `From ${listed(o.mobs)}`, o.lo && (o.lo === o.hi ? `level ${o.lo}` : `level ${o.lo} to ${o.hi}`), o.zone].filter(Boolean).join(", ").replace(/^l/, "L"), o));
+  if (q.end) steps.push(at("Hand in", q.end.who, q.end.zone, q.end));
+  const box = (kind, text) => h("label.tick", h("input", { type: "checkbox", id: `${kind}-${id}`, checked: got.has(kind, id), onchange: (e) => { got.set(kind, id, e.target.checked); stale(); } }), h("div", h("b", text)));
+  const worth = [q.now && `${n(q.now)} XP${saved?.full > q.now ? ` (${n(saved.full)} before you outleveled it)` : ""}`, q.coin && money(q.coin), q.sells && `rewards a vendor buys for ${money(q.sells)}`].filter(Boolean);
+  const before = q.s === "after" && [...byId.values()].find((x) => x.q.name === q.why && x.q.id !== id);
+  const skip = memory.read("route", {}).skip ?? [], off = skip.includes(id);
+  return h("section.stop", { tabindex: -1, autofocus: true, style: "outline:0" },
+    h("h2", q.name),
+    h("p.note", [`Level ${q.lvl}${q.elite ? ", with elites" : ""}`, g.name, q.s === "log" ? "in your log" : q.s === "open" ? "open to you now" : null].filter(Boolean).join(", "), "."),
+    first ? h("p", { style: "margin-top:.4rem" }, h("b", `Take it before ${first.next.name}, or it's gone.`)) : null,
+    next.length ? h("p", { style: "margin-top:.4rem" }, h("b", `First take ${listed(next.map((x) => x.name))}: this one closes ${next.length > 1 ? "them" : "it"}.`)) : null,
+    either ? h("p", { style: "margin-top:.4rem" }, h("b", `One or the other: ${either.map((x) => x.name).join(" or ")}.`)) : null,
+    !["log", "open"].includes(q.s) ? h("p", { style: "margin-top:.4rem" }, before ? ["After ", link("quest", before.q.id, before.q.name), "."] : `${status(q, "").split(".")[0]}.`) : null,
+    steps.length ? h("ul.steps", steps) : null,
+    q.hint || q.text ? h("p.note", { style: "margin-top:.5rem" }, q.hint ?? q.text) : null,
+    worth.length ? h("p.note", { style: "margin-top:.5rem" }, `Worth ${listed(worth)}.`) : null,
+    ["log", "open"].includes(q.s) ? h("div", { style: "margin-top:.5rem" }, q.s === "open" ? box("take", "Picked up") : null, q.do ? box("do", "Done, not handed in") : null, box("give", "Handed in")) : null,
+    h("div.go", h("button.main", { onclick: closeQuest }, "Close"),
+      r ? h("button", { onclick: () => { const m = memory.read("route", {}); memory.write("route", { ...m, skip: off ? skip.filter((x) => x !== id) : [...skip, id] }); trail = null; stale(); closeQuest(); } }, off ? "Back on the route" : "Skip on the route") : null,
+      h("a", { href: `${lookup}quest=${id}`, target: "_blank", rel: "noopener" }, "Wowhead")));
+}
+
 // ---------- the way to the next goal ----------
-function routeTab(d) {
+let trail = null;
+function trailOf(d) {
   const r = d.route;
-  if (!r) return h("p.note", "No route right now. The quest list couldn't be read at the last update, so try again after the next one.");
-  const root = h("div");
+  if (!r) return null;
   const saved = memory.read("route", {});
   const mine = saved.played === d.character.lastPlayed && saved.at ? saved : { played: d.character.lastPlayed, zone: saved.zone, at: {}, skip: saved.skip ?? [] };
   if (!r.options.some((o) => o.zone === mine.zone)) mine.zone = r.options[0].zone;
-  let open = {};
+  let keep = null; // the stop on screen, which stays until "Done", even with everything ticked
 
   // A skipped quest takes the ones that wait for it along.
   function without() {
@@ -303,11 +494,11 @@ function routeTab(d) {
   }
   // The stops that are left of a route, up to the one that reaches the goal.
   function walk(option) {
-    const out = without(), keep = (l) => (l ?? []).filter((q) => !out.has(q.id));
+    const out = without(), stay = (l) => (l ?? []).filter((q) => !out.has(q.id));
     const steps = [];
     let xp = 0, minutes = 0, no = 0, ding = 0;
     for (const [i, o] of option.steps.entries()) {
-      const step = { ...o, i, do: keep(o.do), give: keep(o.give), take: keep(o.take) };
+      const step = { ...o, i, do: stay(o.do), give: stay(o.give), take: stay(o.take) };
       const size = step.do.length + step.give.length + step.take.length;
       if (o.type !== "travel" && !size) continue;
       if (o.type === "camp") { step.kills = Math.round(o.kills * step.do.length / o.do.length); step.minutes = o.minutes * step.do.length / o.do.length; }
@@ -322,68 +513,168 @@ function routeTab(d) {
     while (steps.at(-1)?.type === "travel") steps.pop();
     return { steps, minutes, short: Math.max(0, r.left - xp) };
   }
+  const all = (x) => x.no && ["do", "give", "take"].every((k) => x[k].every((q) => got.has(k, q.id)));
+  return {
+    r, mine, walk, all,
+    state() {
+      const option = r.options.find((o) => o.zone === mine.zone), plan = walk(option), at = mine.at[mine.zone] ?? -1;
+      const done = plan.steps.filter((x) => x.i <= at);
+      let left = plan.steps.filter((x) => x.i > at && (x.i === keep || !all(x)));
+      left = left.filter((x, i) => x.type !== "travel" || (left[i + 1] && left[i + 1].type !== "travel"));
+      keep = left[0]?.i ?? null;
+      return { option, plan, done, left, now: left[0], minutes: plan.minutes - (done.at(-1)?.minutesSoFar ?? 0), skipped: mine.skip.filter((id) => r.quests[id]) };
+    },
+    change(f) { f(mine); keep = null; memory.write("route", mine); },
+  };
+}
+const kinds = (x) => [["Hand in", "give"], ["Pick up", "take"], ["Get these done", "do"]].map(([label, k]) => [label, k, x[k]]).filter(([, , l]) => l.length);
+const upTo = (x) => `${kinds(x).map(([k]) => k).join(" and ").replace("and Pick", "and pick").replace("and Get these", "and get these")}`;
 
-  const change = (f, focus) => { f(); memory.write("route", mine); draw(); if (focus) root.querySelector(focus)?.focus({ preventScroll: true }); };
-  const where = (x) => `${r.zones[x.zone].name}, around ${Math.round(x.x)}, ${Math.round(x.y)}`;
-  const kinds = (x) => [["Hand in", x.give], ["Pick up", x.take], ["Get these done", x.do]].filter(([, l]) => l.length);
-  const cross = () => s("svg", { viewBox: "0 0 18 18", "aria-hidden": "true" }, s("path", { d: "M4 4l10 10M14 4 4 14" }));
-  const quest = (kind) => (q) => h("li",
-    h("div", link("quest", q.id, r.quests[q.id].name), h("p", q.note)),
-    h("span.num", kind === "Hand in" ? `${n(q.xp)} XP` : ""),
-    h("button.skip", { "aria-label": `Skip ${r.quests[q.id].name}`, title: "Skip this quest", onclick: () => change(() => { mine.skip = [...mine.skip, q.id]; }) }, cross()));
-  const fold = (key, title, right, body, small) => h("details", { open: open[key], ontoggle: (e) => { open[key] = e.target.open; } }, h("summary", h("div", h("b", title), small && h("small", small)), h("span.r.num", right)), h("div.in", body));
+function nowPage(d) {
+  const root = h("div"), c = d.character;
+  let mapOpen = false;
+  function render(focus) {
+    trail ??= trailOf(d);
+    const t = trail, st = t?.state(), now = st?.now, r = t?.r;
+    const change = (f, sel) => { t.change(f); render(sel); };
+    const entry = (kind, label) => (q) => {
+      const name = r.quests[q.id].name, off = () => got.has(kind, q.id);
+      const face = () => (off() ? draw("tick") : kind === "do" ? draw("sword") : kind === "give" ? "?" : "!");
+      const mk = h("span.mk" + (off() ? ".done" : ""), face());
+      const li = h("li.quest" + (off() ? ".got" : ""),
+        h("button.mk-tap", { "aria-pressed": String(off()), "aria-label": `${label}: ${name}`, onclick: (e) => {
+          got.set(kind, q.id, !off());
+          mk.className = `mk${off() ? " done just" : ""}`; mk.replaceChildren(face()); li.classList.toggle("got", off()); e.currentTarget.setAttribute("aria-pressed", String(off()));
+          const all = t.all(now), b = root.querySelector("#next"); b.classList.toggle("all", all); b.textContent = all ? "All done, next stop" : "Done, next stop";
+          stale();
+        } }, mk),
+        h("button.open", { onclick: () => go(`quest-${q.id}`) }, h("span", h("b", name), h("small", q.note)), h("span.r.num", kind === "give" && q.xp ? `${n(q.xp)} XP` : "")));
+      return li;
+    };
+    const map = now && mapOf(st.left, r.zones), zone = now && r.zones[now.zone].name;
+    const back = st?.done.length ? h("button", { onclick: () => change((m) => { m.at[m.zone] = st.done.at(-2)?.i ?? -1; }) }, "Back") : null;
+    const stop = !t && c.level >= 60 ? h("section.stop", h("h2", "You made it to 60"), h("p.note", "There's no next level to plan for. Places has every quest that's left."))
+      : !t ? h("section.stop", h("h2", "No route right now"), h("p.note", "The quest list couldn't be read at the last update. Places still works, and the next update tries again."))
+      : !now ? h("section.stop", h("h2", st.plan.short ? "That's the end of this route" : `That should be level ${r.goal}`),
+        h("p.note", st.plan.short ? `It comes up about ${n(st.plan.short)} XP short with those quests skipped. Bring one back, or start in another zone.` : "Once you log out, the next route is here after the next check."), h("div.go", back))
+      : h("section.stop",
+        h("div.where", h("h2", now.name), now.x != null ? h("p.at.num", xy(now)) : null),
+        h("p.note", now.type === "travel" ? now.note : zone),
+        kinds(now).map(([label, k, l]) => [h("h3", label), h("ul", l.map(entry(k, label)))]),
+        now.kills > 2 ? h("p.note", { style: "margin-top:.4rem" }, `Roughly ${now.kills < 10 ? now.kills : Math.round(now.kills / 5) * 5} kills, about ${n(now.xp)} XP on the way.`) : null,
+        h("div.go", h("button.main" + (t.all(now) ? ".all" : ""), { id: "next", onclick: () => change((m) => { m.at[m.zone] = now.i; }, "#next") }, t.all(now) ? "All done, next stop" : "Done, next stop"),
+          map ? h("button.mapkey", { "aria-pressed": String(mapOpen), onclick: () => { mapOpen = !mapOpen; render(".mapkey"); } }, "Map") : null, back),
+        mapOpen && map ? h("figure.way.maphere", mapOf(st.left, r.zones)) : null);
 
-  function draw() {
-    const option = r.options.find((o) => o.zone === mine.zone);
-    const plan = walk(option);
-    const at = mine.at[mine.zone] ?? -1; // the last stop that was ticked off
-    const done = plan.steps.filter((x) => x.i <= at), left = plan.steps.filter((x) => x.i > at), now = left[0];
-    const minutes = plan.minutes - (done.at(-1)?.minutesSoFar ?? 0);
-    const back = done.length ? h("button", { onclick: () => change(() => { mine.at[mine.zone] = done.at(-2)?.i ?? -1; }) }, "Back") : null;
+    const soon = st?.left.slice(1).find((x) => x.no), more = st ? st.left.filter((x) => x.no).length - (now?.no ? 1 : 0) : 0;
+    const here = zone && bookOf?.groups.find((g) => g.name === zone), area = zone && d.zones.find((z) => z.name === zone);
+    const rows = [
+      now && more > 0 ? line("now-route", "road", `Then ${soon.name}`, `${plural(more, "more stop")} to ${r.goal}, ${st.plan.short ? `${n(st.plan.short)} XP short` : `about ${hours(st.minutes)}`}`) : t ? line("now-route", "road", "Change the route", "Start in another zone, or bring quests back") : null,
+      zone ? line(`places-${slug(zone)}`, "places", `All of ${zone}`, here ? [`${plural(here.quests.filter((q) => q.s === "log").length, "quest")} in your log`, `${n(here.quests.filter((q) => q.s === "open").length)} open`, area?.missing.length && `${plural(area.missing.length, "area")} to discover`].filter(Boolean).join(", ") : "Every quest, on a map") : null];
+    root.replaceChildren(
+      h("div.scene", sky(), moonrise(), h("img", { src: "media/character.png", alt: "", width: 1600, height: 1200 }), h("h1", `${c.name} ${c.surname}`), h("p", h("b", `Level ${c.level}`), ` ${c.race.toLowerCase()} ${c.tree?.toLowerCase() ?? ""} ${c.class.toLowerCase()}`)),
+      xpBar(c),
+      h("div.pane.now",
+        h("div", stop, st?.skipped.length ? h("div.skipped", `Skipped ${st.skipped.length === 1 ? r.quests[st.skipped[0]].name : plural(st.skipped.length, "quest")}.`, h("button.text", { onclick: () => change((m) => { m.skip = []; }) }, "Bring back")) : null, h("div.rows", { style: "margin-top:.8rem" }, rows)),
+        h("div.side", map ? h("figure.way", map) : null, h("h3.sub", "While you're at it"), h("div.rows", agenda(d, zone)), h("p.fresh", freshness(d)))));
+    if (focus) root.querySelector(focus)?.focus({ preventScroll: true });
+  }
+  render();
+  if (!bookOf) openBook().then(() => root.isConnected && render(), () => {});
+  return root;
+}
+const freshness = (d) => `You, as of ${when(d.character.lastPlayed)}. ${d.craft.at ? `Auction prices, ${when(Date.parse(d.craft.at))}.` : "No fresh auction prices."} Blizzard updates you after a logout.`;
 
-    const stop = !now ? h("div.stop",
-      h("h2", plan.short ? "That's the end of this route" : `That should be level ${r.goal}`),
-      h("p.note", plan.short ? `It comes up about ${n(plan.short)} XP short with those quests skipped. Bring one back, or start in another zone.`
-        : `Once you log out, the next route is here after the next check.`), h("div.go", back))
-      : h("div.stop",
-        h("h2", now.no ? `${now.no}. ${now.name}` : now.name),
-        h("p.note", now.type === "travel" ? now.note : where(now)),
-        kinds(now).map(([kind, quests]) => [h("h3", kind), h("ul", quests.map(quest(kind)))]),
-        now.kills > 2 ? h("p.note", `Roughly ${now.kills < 10 ? now.kills : Math.round(now.kills / 5) * 5} kills, about ${n(now.xp)} XP on the way.`) : null,
-        h("div.go", h("button.main", { id: "next", onclick: () => change(() => { mine.at[mine.zone] = now.i; }, "#next") }, "Done, next stop"), back));
+// The best next step in everything that isn't the route, one line each.
+function agenda(d, zone) {
+  const level = d.character.level, out = [], g = d.gold;
+  const first = bookOf?.first.filter((q) => q.s === "open" && q.zone === zone && !got.has("take", q.id)) ?? [];
+  for (const q of first.slice(0, 2)) out.push(line(`quest-${q.id}`, "warn", `Pick up ${q.name} first`, `It goes once you take ${q.next.name}`, xy(q)));
+  if (g?.moon) out.push(moonRow(d));
+  const t = d.plan, missing = t?.now.filter((x) => x.have < x.rank) ?? [], next = t?.steps[0];
+  if (t && !t.switched) out.push(line("mage-talents", "star", "Go Arcane", "The whole build, in the order to click it"));
+  else if (missing.length) out.push(line("mage-talents", missing[0].icon ?? "star", `Talent point to place: ${missing[0].name}`, "You're behind the plan"));
+  else if (next) out.push(line("mage-talents", next.icon ?? "star", `At ${next.from}: ${next.name}`, next.why));
+  const arm = d.arms?.steps.find((x) => x.next?.log) ?? d.arms?.steps.find((x) => x.needs <= level && x.next);
+  if (arm) out.push(line(`quest-${arm.next.id}`, arm.icons[0] ?? "sword", arm.next.name, `${plural(arm.left, "quest")} to ${arm.names[0]}`, h("b.good", arm.power), "spell power"));
+  const wear = d.craft.upgrades.find((u) => !u.needs);
+  if (wear) out.push(line("craft-wear", wear.icon ?? "robe", `Make ${wear.name}`, [...wear.change].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2).map(([k, v]) => `${v > 0 ? "+" : "−"}${Math.abs(v)} ${k}`).join(", "), wear.make != null ? h("span.coin", money(wear.make)) : ""));
+  const spel = d.legacy.next.find((a) => a.kind === "dungeons"), part = spel?.parts.filter((p) => !p.done && !got.has("boss", p.dungeon ?? p.name)).sort((a, b) => a.last - b.last)[0];
+  if (part) out.push(line(`places-${slug(part.dungeon ?? part.name)}`, "skull", part.name, `For ${spel.name}, a Legacy Point`, alone(part, level)));
+  if (g) { const { have } = gold.read(); out.push(line("craft-gold", "coins", have == null ? `${gp(g.goal)} by 60` : `${n(have)} of ${gp(g.goal)}`, have == null ? "Type in your gold to see the plan" : mooncloths(g, have) ? `About ${n(mooncloths(g, have))} Mooncloths to go` : "Quests will cover the rest")); }
+  return out;
+}
 
+function routePage(d) {
+  const root = h("div"), open = {};
+  function render() {
+    trail ??= trailOf(d);
+    if (!trail) return root.replaceChildren(h("p.note", "No route right now. The quest list couldn't be read at the last update, so try again after the next one."));
+    const { r, mine, walk } = trail, { option, plan, left, minutes, skipped, now } = trail.state(), where = (x) => `${r.zones[x.zone].name}, around ${xy(x)}`;
+    const change = (f) => { trail.change(f); stale(); render(); };
+    const fold = (key, title, body, small) => h("details", { open: open[key], ontoggle: (e) => { open[key] = e.target.open; } }, h("summary", h("div", h("b", title), small && h("small", small)), h("span")), h("div.in", body));
     const rows = [];
-    for (const [i, x] of left.entries()) {
-      if (i && x.type === "travel") rows.push(h("p.jump", x.name));
-      else if (i) {
-        const names = [...new Set(kinds(x).flatMap(([, l]) => l.map((q) => r.quests[q.id].name)))];
+    for (const x of left) {
+      if (x.type === "travel") rows.push(h("p.jump", x.name));
+      else {
+        const names = [...new Set(kinds(x).flatMap(([, , l]) => l.map((q) => r.quests[q.id].name)))];
         rows.push(h("details", h("summary",
-          h("div", h("b", h("span.n.num", x.no), x.name), h("small", { style: "padding-left:2rem" }, `${kinds(x).map(([k]) => k).join(" and ").replace("and Pick", "and pick")}: ${names.slice(0, 2).join(", ")}${names.length > 2 ? ` and ${names.length - 2} more` : ""}`)),
+          h("div", h("b", h("span.n.num", x.no), x.name), h("small", { style: "padding-left:2rem" }, `${upTo(x)}: ${names.slice(0, 2).join(", ")}${names.length > 2 ? ` and ${names.length - 2} more` : ""}`)),
           h("span.r.num", x.xp ? `${n(x.xp)} XP` : "")),
-          h("div.in", h("p.note", where(x)), kinds(x).map(([k, l]) => [h("h3", k), h("ul", l.map((q) => h("li", h("div", link("quest", q.id, r.quests[q.id].name), h("p.note", q.note)))))]))));
+          h("div.in", h("p.note", where(x)), kinds(x).map(([k, , l]) => [h("h3", k), h("ul", l.map((q) => h("li", h("div", link("quest", q.id, r.quests[q.id].name), h("p.note", q.note)))))]))));
       }
       if (x.ding) rows.push(h("p.ding", `Level ${x.ding}`));
     }
-    const later = left.filter((x) => x.no).length - (now?.no ? 1 : 0), soon = left.slice(1).find((x) => x.no);
-    const skipped = mine.skip.filter((id) => r.quests[id]);
-    const map = now && mapOf(left, r.zones);
-
     root.replaceChildren(...[
-      h("div.lead", h("h2", `The way to ${r.goal}`), h("p", !now ? "" : plan.short ? `This route ends ${n(plan.short)} XP short` : `About ${hours(minutes)} to go`)),
-      h("div.now", stop, map && h("figure.way", map)),
-      skipped.length ? h("div.skipped", `Skipped ${skipped.length === 1 ? r.quests[skipped[0]].name : plural(skipped.length, "quest")}.`, h("button.text", { onclick: () => change(() => { mine.skip = []; }) }, "Bring back")) : null,
+      h("div.tome", h("h2", `The way to ${r.goal}`), h("p.note", { style: "margin-top:.3rem" }, !now ? "You've reached the end of it." : plan.short ? `This route ends ${n(plan.short)} XP short.` : `About ${hours(minutes)} to go, by way of ${plural(left.filter((x) => x.no).length, "stop")}.`)),
+      skipped.length ? h("div.skipped", { style: "margin-bottom:.6rem" }, `Skipped: ${listed(skipped.map((id) => r.quests[id].name))}.`, h("button.text", { onclick: () => change((m) => { m.skip = []; }) }, "Bring back")) : null,
       h("div.rows",
-        map ? h("div.mapfold", fold("map", "Map", "", h("figure.way", mapOf(left, r.zones)))) : null,
-        later > 0 ? fold("later", `The ${later === 1 ? "last stop" : `${n(later)} stops after this`}`, "", h("div.stops", rows), soon && `Next is ${soon.name}`) : null,
-        r.options.length > 1 ? fold("zones", "Start somewhere else", "", r.options.map((o) => { const p = walk(o); return h("button.pick", { "aria-pressed": String(o === option), onclick: () => change(() => { mine.zone = o.zone; }) }, r.zones[o.zone].name, h("span.num", p.short ? "ends short" : hours(p.minutes))); }), `You're set to ${r.zones[option.zone].name}`) : null,
-        fold("about", "How this is worked out", "", h("p.note", "It plans again each time you log out, from the quests you've finished and the ones in your log. It can't see quests you've half done, where you're standing or your flight points. Hours follow the average player, and kill counts are estimates."))),
-    ].filter(Boolean));
-    for (const e of root.querySelectorAll(".mapfold > details")) e.style.borderBottom = "1px solid var(--seam)";
+        r.options.length > 1 ? fold("zones", "Start somewhere else", r.options.map((o) => { const p = walk(o); return h("button.pick", { "aria-pressed": String(o === option), onclick: () => change((m) => { m.zone = o.zone; }) }, r.zones[o.zone].name, h("span.num", p.short ? "ends short" : hours(p.minutes))); }), `You're set to ${r.zones[option.zone].name}`) : null,
+        fold("about", "How this is worked out", h("p.note", "It plans again each time you log out, from the quests you've finished and the ones in your log. It can't see quests you've half done, where you're standing or your flight points. Hours follow the average player, and kill counts are estimates."))),
+      h("h3.sub", "Every stop"), h("div.rows.stops", rows)].filter(Boolean));
   }
-  draw();
+  render();
   return root;
 }
+const landOf = (shape) => {
+  const bits = Uint8Array.from(atob(shape ?? ""), (c) => c.charCodeAt(0));
+  let land = "", box = [150, 100, 0, 0];
+  for (let i = 0; i < bits.length * 8; i++) if ((bits[i >> 3] >> (i & 7)) & 1) { const x = (i % 100) * 1.5, y = Math.floor(i / 100); land += `M${x - 0.75} ${y - 0.55}h3v2.1h-3z`; box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; }
+  return { land, box };
+};
+const label = (x, y, size, text, strong) => s("text", { x, y, fill: strong ? "#f0e7d8" : "#bdb1cc", "font-size": size, "font-weight": strong ? 600 : 400, stroke: "#140e1d", "stroke-width": size * 0.22, "paint-order": "stroke" }, text);
 
+// A whole zone with a mark wherever somebody has a quest for him, or wants one back. A tap on a mark opens what's there.
+function zoneMap(b, name, spots, pickSpot) {
+  const m = b.maps?.[name];
+  if (!m || !spots.length) return null;
+  const { land, box } = landOf(m.shape);
+  for (const p of spots) box.splice(0, 4, Math.min(box[0], p.x * 1.5 - 4), Math.min(box[1], p.y - 4), Math.max(box[2], p.x * 1.5 + 4), Math.max(box[3], p.y + 4));
+  let [x0, y0, x1, y1] = box, w = x1 - x0 + 8, t = y1 - y0 + 8;
+  x0 -= 4; y0 -= 4;
+  if (t < w * 0.55) { y0 -= (w * 0.55 - t) / 2; t = w * 0.55; }
+  if (t > w * 0.95) { x0 -= (t / 0.95 - w) / 2; w = t / 0.95; }
+  const u = w / 100, svg = s("svg", { viewBox: [x0, y0, w, t].join(" "), role: "group", "aria-label": `Map of ${name}` }, s("path", { d: land, fill: "#3b2f50" }));
+  // Where the log and a giver want him in the same spot, both marks stay in sight.
+  for (const p of spots) { p.px = p.x * 1.5; if (p.back) while (spots.some((o) => o !== p && o.px != null && Math.hypot(o.px - p.px, o.y - p.y) < 6.5 * u)) p.px += 6.8 * u; }
+  const taken = spots.map((p) => [p.px - 4 * u, p.y - 4 * u, p.px + 4 * u, p.y + 4 * u]);
+  for (const [full, x, y] of m.places ?? []) {
+    const text = full.replace(/^the /, ""), tw = text.length * 1.9 * u, th = 3.8 * u, cx = x * 1.5;
+    const fit = [[cx - tw / 2, y + 4.4 * u], [cx - tw / 2, y - 4.4 * u - th], [cx + 4.6 * u, y - th / 2], [cx - 4.6 * u - tw, y - th / 2], [cx + 11.5 * u, y - th / 2], [cx - tw / 2, y + 9 * u], [cx - tw / 2, y - 9 * u - th], [cx - 11.5 * u - tw, y - th / 2], [cx + 18 * u, y - th / 2]].map(([l, top]) => [l, top, l + tw, top + th])
+      .find((c) => c[0] > x0 && c[2] < x0 + w && c[1] > y0 && c[3] < y0 + t && !taken.some((o) => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]));
+    if (fit) { taken.push(fit); svg.append(label(fit[0], fit[1] + th * 0.78, 3.7 * u, text, true)); }
+  }
+  for (const p of [...spots].sort((x, y) => x.y - y.y)) {
+    const open = (e) => { e.preventDefault(); pickSpot(p); }, cx = p.px, count = p.list.length;
+    const dot = s("g", { role: "button", tabindex: 0, "aria-label": `${p.name}, ${plural(count, "quest")}` },
+      s("circle", { cx, cy: p.y, r: 6.5 * u, fill: "transparent" }), s("circle", { cx, cy: p.y, r: 3.6 * u, fill: p.back ? "#e8dcc1" : "#f2c95c", stroke: "#140e1d", "stroke-width": 0.7 * u }),
+      s("text", { x: cx, y: p.y + 1.55 * u, "text-anchor": "middle", fill: "#1d1529", "font-size": 4.6 * u, "font-weight": 700 }, count > 1 ? String(count) : p.back ? "?" : "!"));
+    dot.addEventListener("click", open);
+    dot.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") open(e); });
+    svg.append(dot);
+  }
+  return svg;
+}
 function mapOf(steps, zones) {
   const first = steps.find((x) => x.no);
   if (!first) return null;
@@ -432,44 +723,10 @@ function mapOf(steps, zones) {
     s("text", { x: p.x * 1.5, y: p.y + 1.45 * u, "text-anchor": "middle", fill: "#1d1529", "font-size": 4.2 * u, "font-weight": 600 }, p.label));
   return svg;
 }
-
-// ---------- quests ----------
+// ---------- quests in words ----------
 const row = (title, small, right, body, open) => body
   ? h("details", { open }, h("summary", h("div", h("b", title), small && h("small", small)), h("span.r.num", right)), h("div.in", body))
   : h("li.row", h("div", h("b", title), small && h("small", small)), h("span.r.num", right));
-
-function questLog(d) {
-  const zone = (p) => row(p.name, [plural(p.quests.length, "quest"), p.missing.length && `${plural(p.missing.length, "area")} to discover`].filter(Boolean).join(", "), `${n(p.xp)} XP`, [
-    h("ul", p.quests.map((q) => h("li", link("quest", q.id, q.name), h("span.num", (q.type ? `${q.type}, ` : "") + (q.xp < q.full ? `${n(q.xp)} of ${n(q.full)}` : n(q.xp)))))),
-    p.missing.length ? [h("h3", "Not yet discovered"), h("p.note", p.missing.join(", "))] : null]);
-  const solo = d.places.filter((p) => !p.dungeon), big = solo.filter((p) => p.xp >= 1500), small = solo.filter((p) => p.xp < 1500);
-  return [
-    h("p.note", { style: "margin-bottom:.7rem" }, `${plural(d.road.logCount, "quest")}, ${n(d.road.logXp)} XP${d.corrected ? " at your level. Quests well below you pay less, by Classic's rules" : " at full value"}.`),
-    h("div.rows.two", big.map(zone), small.length ? row("Worth little now", small.map((p) => p.name).join(", "), `${n(small.reduce((sum, p) => sum + p.xp, 0))} XP`,
-      h("ul", small.flatMap((p) => p.quests).map((q) => h("li", link("quest", q.id, q.name), h("span.num", q.xp < q.full ? `${n(q.xp)} of ${n(q.full)}` : n(q.xp)))))) : null)];
-}
-
-function dungeonNights(d) {
-  const line = (x) => row(x.name, [`Levels ${x.levels.join(" to ")}`, x.quests.length ? plural(x.quests.length, "quest") : null, x.counts[0] && `counts for ${x.counts[0]}`].filter(Boolean).join(", "), x.xp ? `${n(x.xp)} XP` : "", [
-    h("p.note", `${x.where}.${x.levels[1] < d.character.level - 5 ? " Far below you now, so go for the quests or the Legacy Point, not the kills." : ""}${x.name === "The Drowned City" && x.counts.length ? " Some players say it hasn't counted for them yet." : ""}`),
-    x.quests.length ? h("ul", x.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", q.log ? "In your log" : `Pick up from ${q.from}`)), h("span.num", `${n(q.xp)} XP`)))) : null]);
-  const reason = d.dungeons.filter((x) => x.xp || x.counts.includes("Novice Spelunker")), fits = d.dungeons.filter((x) => !reason.includes(x) && x.fits);
-  return [
-    h("p.note", { style: "margin-bottom:.7rem" }, "For an evening with a group. Best reason to go first."),
-    h("div.rows.two", reason.map(line)),
-    fits.length ? [h("h3.sub", "At your level, with no quest for them yet"), h("div.rows.two", fits.map(line))] : null];
-}
-
-// ---------- every quest there is ----------
-// The book is a file of its own, fetched the first time its tab opens.
-let book;
-const lore = (draw) => (d) => {
-  const root = h("div", h("p.note", { role: "status" }, "Opening the book."));
-  book ??= fetch("lore.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.status; return r.json(); });
-  book.then((b) => root.replaceChildren(...(b ? [draw(b, d)].flat(4).filter(Boolean) : [h("p.note", "The quest list couldn't be read at the last update, so the book is closed. Try again after the next one.")])))
-    .catch(() => { book = null; root.replaceChildren(h("p.note", "The quest list did not load. Open another tab and come back to try again.")); });
-  return root;
-};
 const spot = (q, here) => q.x == null ? "" : `${q.zone && q.zone !== here ? `${q.zone}, ` : ""}around ${Math.round(q.x)}, ${Math.round(q.y)}`;
 const giver = (q, here) => {
   const at = spot(q, here);
@@ -483,102 +740,191 @@ const status = (q, here) => ({
   log: () => "In your log", open: () => giver(q, here), level: () => sentence(`From level ${q.why}`, giver(q, here)),
   after: () => (/^\d+ library/.test(q.why) ? `Needs ${q.why}` : `After ${q.why}`), rep: () => `Needs ${q.why}`, skill: () => sentence(`Needs ${q.why}`, giver(q, here)),
 })[q.s]();
-const entry = (q, here, extra) => h("li", h("div", link("quest", q.id, q.name), h("p.note", status(q, here), extra)), h("span.num", q.elite ? `Elite, ${q.lvl}` : `Level ${q.lvl}`));
-// A long list opens a screenful at a time.
 function longList(items, line, step = 8) {
-  const ul = h("ul.quests", items.slice(0, step).map(line));
+  const ul = h("ul.hubs", items.slice(0, step).map(line));
   let shown = step;
-  const more = h("button.text", { onclick: () => { const next = items.slice(shown, shown + 25).map(line); ul.append(...next); shown += 25; label(); next[0]?.querySelector("a")?.focus({ preventScroll: true }); } });
+  const more = h("button.text", { onclick: () => { const next = items.slice(shown, shown + 25).map(line); ul.append(...next); shown += 25; label(); next[0]?.querySelector("button")?.focus({ preventScroll: true }); } });
   const label = () => { more.textContent = `Show ${Math.min(25, items.length - shown)} more`; more.hidden = shown >= items.length; };
   label();
   return items.length > step ? [ul, more] : ul;
 }
+// ---------- places ----------
+const ready = (g) => g.quests.filter((q) => q.s === "log" || q.s === "open").length;
+const share = (g) => g.done / (g.done + g.quests.length || 1);
+const middle = (g) => g.quests[Math.floor(g.quests.length / 2)]?.lvl ?? 0;
+const inLog = (d, name) => d.places.find((p) => p.name === name);
+let chip = "Open now"; // the part of the list he last looked at
 
-function byZone(b, d) {
-  const total = b.done + b.left, share = (g) => g.done / (g.done + g.quests.length);
-  const ready = (g) => g.quests.filter((q) => q.s === "log" || q.s === "open").length;
-  const middle = (g) => g.quests[Math.floor(g.quests.length / 2)]?.lvl ?? 0;
-  // A zone's list is only built when its row is opened.
-  const line = (g) => {
-    const held = g.quests.filter((q) => q.s === "log").length, open = ready(g) - held;
-    const e = h("details.zone", h("summary",
-      h("div", h("b", g.name), h("small", [`${n(g.quests.length)} left`, held && `${held} in your log`, open && `${open} open now`].filter(Boolean).join(", ")), bar(share(g))),
-      h("span.r.num", `${n(g.done)} of ${n(g.done + g.quests.length)}`)));
-    e.addEventListener("toggle", () => { if (e.open && e.children.length < 2) e.append(h("div.in", longList(g.quests, (q) => entry(q, g.name)))); });
-    return e;
+function zoneLine(g, d) {
+  const held = g.quests.filter((q) => q.s === "log").length, open = ready(g) - held, xp = inLog(d, g.name)?.xp;
+  const e = line(`places-${slug(g.name)}`, null, g.name, [held && `${held} in your log`, open && `${open} open`, !held && !open && g.quests.length && `${plural(g.quests.length, "quest")} around level ${middle(g)}`].filter(Boolean).join(", ") || "Finished", `${n(g.done)} of ${n(g.done + g.quests.length)}`, xp ? `${n(xp)} XP held` : "");
+  e.children[0].append(bar(share(g)));
+  return e;
+}
+function delves(b, d) {
+  const at = d.character.level, extra = Object.fromEntries(d.dungeons.map((x) => [x.name, x]));
+  return b.groups.filter((g) => (g.kind === "dungeon" || g.kind === "raid") && (g.quests.length || g.counts)).map((g) => {
+    const night = extra[g.name], held = g.quests.filter((q) => q.s === "log").length, beaten = got.has("boss", g.name);
+    return { g, night, held, beaten, alone: g.boss && at >= g.tryAt && !g.note, now: g.low == null ? false : g.low <= at + 2, score: (held ? 4 : 0) + (g.counts && !beaten ? 2 : 0) + (g.counts?.includes("Novice Spelunker") && !beaten ? 3 : 0) + (g.boss && at >= g.easyAt ? 1 : 0) };
+  }).sort((x, y) => y.score - x.score || (x.g.boss ?? x.g.high ?? 60) - (y.g.boss ?? y.g.high ?? 60));
+}
+function delveLine(x, d) {
+  const g = x.g, at = d.character.level;
+  return line(`places-${slug(g.name)}`, null, g.name, [g.low && `Level ${g.low} to ${g.high}`, g.quests.length ? plural(g.quests.length, "quest") : null, x.held && `${x.held} in your log`, x.beaten ? "beaten" : g.counts && `${g.counts[0]}`].filter(Boolean).join(", "), g.kind === "raid" ? "Raid" : x.beaten && !g.quests.length ? "Beaten" : alone({ ...g, last: g.boss }, at));
+}
+
+function placesIndex(d) {
+  return withBook((b) => {
+    const root = h("div"), total = b.done + b.left, zones = b.groups.filter((g) => g.kind === "zone"), left = zones.filter((g) => g.quests.length);
+    const nearly = left.filter((g) => share(g) >= 0.6 && g.quests.length <= 6 && g.done >= 4).sort((x, y) => share(y) - share(x));
+    const now = left.filter((g) => ready(g) >= 3 || g.quests.some((q) => q.s === "log")).sort((x, y) => (inLog(d, y.name)?.xp ?? 0) + ready(y) * 400 - (inLog(d, x.name)?.xp ?? 0) - ready(x) * 400);
+    const ahead = left.filter((g) => !now.includes(g) && !nearly.includes(g)).sort((x, y) => middle(x) - middle(y));
+    const done = b.groups.filter((g) => !g.quests.length && g.done > 2).map((g) => g.name).sort();
+    const rows = (l) => h("div.rows", l);
+    const first = b.first.filter((q) => q.s === "open").length, old = leftovers(b, d);
+    const CHIPS = {
+      "Open now": () => rows(now.map((g) => zoneLine(g, d))),
+      "Your log": () => [
+        h("p.note", `${plural(d.road.logCount, "quest")}, ${n(d.road.logXp)} XP${d.corrected ? " at your level. Quests well below you pay less, by Classic's rules" : " at full value"}.`),
+        d.places.map((p) => { // dungeons too, and whatever the book doesn't know
+          const known = p.quests.map((q) => byId.get(q.id)?.q ?? { ...q, s: "log", lvl: "" });
+          return [h("div.hub", h("h3", p.name), h("span.num", `${n(p.xp)} XP`)), h("ul.hubs", known.map((q) => questLine(q, p.name, { right: q.now != null || q.xp ? `${n(q.now ?? q.xp)} XP` : undefined })))];
+        })],
+      Dungeons: () => {
+        const all = delves(b, d), solo = all.filter((x) => x.alone), group = all.filter((x) => !x.alone && x.now), later = all.filter((x) => !x.alone && !x.now);
+        return [solo.length ? [h("h3.sub", "On your own"), rows(solo.map((x) => delveLine(x, d)))] : null, group.length ? [h("h3.sub", "With a group, at your level"), rows(group.map((x) => delveLine(x, d)))] : null,
+          later.length ? [h("h3.sub", "Later, and raids"), rows(later.sort((x, y) => (x.g.low ?? 60) - (y.g.low ?? 60)).map((x) => delveLine(x, d)))] : null,
+          b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${listed(b.none)} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde and no Legacy Point, so there's nothing to go back for.`) : null,
+          fine("“Alone” is an estimate: players who went in by themselves were mostly 10 to 15 levels above the last boss, and cloth wearers near the top of that. The list it comes from has no mage's solo run yet, so go carefully the first time.")];
+      },
+      "Clean up": () => h("div.rows",
+          line("places-order", "warn", "Take these first", first ? `${plural(first, "open quest")} will vanish if you take the next one` : "Quests that close others, and the centaur clans"),
+          line("places-leftovers", "book", "Old quests to clear", `${old.quick.length} easy, ${old.elites.length} with elites, ${old.books.length} library books`),
+          line("places-explored", "eye", "Areas to discover", `${d.zones.filter((z) => !z.missing.length).length} of ${d.zones.length} zones fully explored`)),
+      "Nearly done": () => rows(nearly.map((g) => zoneLine(g, d))),
+      Ahead: () => rows(ahead.map((g) => zoneLine(g, d))),
+      "Everything else": () => {
+        const yours = b.groups.filter((g) => g.kind === "class" && g.quests.length).sort((x, y) => ready(y) - ready(x)), side = Object.fromEntries(b.sides.map((x) => [x.name, x]));
+        return [
+          rows(yours.map((g) => zoneLine(g, d))),
+          h("div.rows",
+            done.length ? row("Finished", `${done.slice(0, 3).join(", ")}${done.length > 3 ? ` and ${done.length - 3} more` : ""}`, "", h("p.note", `${done.join(", ")}.`)) : null,
+            row("Counted apart", "Holidays, writs and the like", "", [
+              h("ul", b.sides.map((x) => h("li", h("span", x.name), h("span.num", x.name === "Repeatable quests" ? `${n(x.total)}` : `${n(x.done)} of ${n(x.total)}`)))),
+              h("p.note", { style: "margin-top:.4rem" }, `Holiday quests come round once a year. Writs are random crafting orders.${side["Other professions"] ? " Other professions would mean giving up one of yours." : ""} Blizzard doesn't say which repeatable quests you've done.`)]),
+            row("What counts", "Towards every quest in the game", "", h("p.note", `Every one-time quest that players have met in WoW Forever and that a Horde ${d.character.race.toLowerCase()} ${d.character.class.toLowerCase()} can take: zones, dungeons, raids that are open, your class and your own crafts. Quests for other races and classes, and ${n(b.later)} from raids and patches that aren't out yet, are left out. A quest that exists in several copies counts once.`)))];
+      },
+    };
+    const body = h("div");
+    const chips = h("div.chips", { role: "group", "aria-label": "Which places" }, Object.keys(CHIPS).map((c) => h("button", { onclick: () => { chip = c; show(); } }, c)));
+    const show = () => { if (!CHIPS[chip]) chip = "Open now"; for (const c of chips.children) c.setAttribute("aria-pressed", String(c.textContent === chip)); body.replaceChildren(...[CHIPS[chip]()].flat(5).filter(Boolean)); current(); };
+    root.append(
+      h("div.tome", h("h2.num", `${n(b.done)} of ${n(total)} quests`), bar(b.done / total), h("p.note", `${Math.floor((b.done / total) * 100)}% of every quest your ${d.character.class.toLowerCase()} can finish. ${n(b.left)} left, ${n(b.open)} of those open to you now.`)),
+      chips, body);
+    show();
+    return root;
+  });
+}
+
+// Quests close together share a mark on the map and a heading in the list, named after the nearest town.
+function hubs(list, places = []) {
+  const out = [];
+  for (const q of list) {
+    const p = q.at ?? q;
+    if (p.x == null) { (out.loose ??= []).push(q); continue; }
+    const hub = out.find((o) => Math.hypot((o.x - p.x) * 1.5, o.y - p.y) < 6);
+    if (hub) hub.list.push(q); else out.push({ x: p.x, y: p.y, list: [q] });
+  }
+  for (const o of out) { const near = places.find(([, x, y, r]) => Math.hypot((o.x - x) * 1.5, o.y - y) < r * 1.6); o.name = near ? near[0].replace(/^the /, "The ") : `Around ${xy(o)}`; o.known = Boolean(near); }
+  return out;
+}
+
+function zonePage(b, d, g) {
+  const name = g.name, map = b.maps?.[name] ?? {}, at = d.character.level, area = d.zones.find((z) => z.name === name);
+  const every = [...byId.values()].map((x) => x.q);
+  const log = every.filter((q) => q.s === "log" && byId.get(q.id).g.kind !== "dungeon" && (g.quests.includes(q) || q.end?.zone === name || q.do?.some((o) => o.zone === name)));
+  const firsts = new Map(b.first.map((q) => [q.id, q]));
+  const open = every.filter((q) => q.s === "open" && q.how !== "book" && (q.zone === name || (g.quests.includes(q) && !q.zone)));
+  const away = g.quests.filter((q) => q.s === "open" && q.how !== "book" && q.zone && q.zone !== name);
+  const books = every.filter((q) => q.s === "open" && q.how === "book" && (q.zone === name || (g.name === "Library books" && g.quests.includes(q))));
+  const wait = g.quests.filter((q) => q.s !== "log" && q.s !== "open");
+  const inside = b.groups.filter((x) => x.kind === "dungeon" && (x.quests.length || x.counts) && (x.where ?? "").includes(name.replace(/^The /, "")));
+  const groups = hubs(open, map.places).sort((x, y) => y.list.length - x.list.length);
+  // Where a quest in the log wants him next in this zone: what's left to do, or who takes it back.
+  const aims = log.map((q) => { const doing = !got.has("do", q.id) && q.do?.find((o) => o.zone === name && o.x != null), p = doing || (q.end?.zone === name ? q.end : null); return p ? { ...q, at: p } : null; }).filter(Boolean);
+  const spots = [...groups.map((o) => ({ ...o })), ...hubs(aims, map.places).map((o) => ({ ...o, back: true }))];
+  const small = (q) => (firsts.has(q.id) ? { small: `Take it before ${firsts.get(q.id).next.name}. ${status(q, name)}` } : undefined);
+  const jump = (p) => { if (p.list.length === 1) return go(`quest-${p.list[0].id}`); const e = root.querySelector(`[data-hub="${p.back ? "log" : groups.findIndex((o) => o.x === p.x && o.y === p.y)}"]`); e?.scrollIntoView({ block: "start", behavior: "smooth" }); };
+  const svg = g.kind === "zone" ? zoneMap(b, name, spots, jump) : null;
+  const risky = open.filter((q) => firsts.has(q.id) && q.lvl <= at + 6);
+  const root = h("div",
+    h("div.tome", h("p.num", h("b", `${n(g.done)} of ${n(g.done + g.quests.length)} quests`), inLog(d, name)?.xp ? `, with ${n(inLog(d, name).xp)} XP in your log` : ""), bar(share(g)), map.travel ? h("p.note", map.travel) : null),
+    svg ? h("figure.way", { style: "margin:0 0 .4rem" }, svg) : null,
+    svg ? h("p.note", "Gold marks have quests to pick up. Pale ones are where your log sends you.") : null,
+    risky.length ? [h("div.hub", h("h3.todo", "Take these first")), quests(risky, name, small)] : null,
+    log.length ? [h("div.hub", { "data-hub": "log", style: "scroll-margin-top:70px" }, h("h3", "In your log"), h("span.num", n(log.length))), quests(log, name)] : null,
+    open.length ? h("h3.sub", { style: "margin-bottom:-.5rem" }, `Open to you now: ${n(open.length)}`) : null,
+    groups.map((o, i) => [h("div.hub", { "data-hub": i, style: "scroll-margin-top:70px" }, h("h3", o.name), h("span.num", o.known ? xy(o) : "")), quests(o.list, name, (q) => small(q) ?? { small: q.from ? `${{ drop: "Drops from ", item: "Starts from ", object: "From the " }[q.how] ?? ""}${q.how === "object" ? q.from.replace(/^the /i, "") : q.from}` : status(q, name) })]),
+    groups.loose ? quests(groups.loose, name) : null,
+    away.length ? [h("div.hub", h("h3", "These start somewhere else")), quests(away, name)] : null,
+    books.length ? [h("div.hub", h("h3", "Library books"), h("span.num", n(books.length))), longList(books, (q) => questLine(q, name))] : null,
+    books.length ? h("p.note", { style: "margin-top:.4rem" }, `Take them to Owen Thadd in the Undercity. Ten make you a Friend of the Library, and you've handed in ${b.books}.`) : null,
+    inside.length ? [h("h3.sub", "Dungeons here"), h("div.rows", inside.map((x) => delveLine({ g: x, held: x.quests.filter((q) => q.s === "log").length, beaten: got.has("boss", x.name) }, d)))] : null,
+    h("div.rows", { style: "margin-top:1rem" },
+      wait.length ? row("Not open yet", "A level, a standing or an earlier quest away", plural(wait.length, "quest"), longList(wait, (q) => questLine(q, name))) : null,
+      area?.missing.length ? row("Areas to discover", `${area.found} of ${area.total} found`, n(area.missing.length), h("p.note", `${area.missing.join(", ")}.`)) : null));
+  return root;
+}
+
+function dungeonPage(b, d, g) {
+  const at = d.character.level, night = d.dungeons.find((x) => x.name === g.name), order = { log: 0, open: 1 };
+  const word = g.note ? "Hard to reach" : !g.boss ? "With a group" : at >= g.easyAt ? "Alone now" : at >= g.tryAt ? "Alone, worth a try" : g.tryAt >= 60 ? "With a group" : `Alone from about ${g.tryAt}`;
+  const parts = [...d.legacy.next, ...d.legacy.further].filter((a) => a.parts).flatMap((a) => a.parts.filter((p) => (p.dungeon ?? p.name) === g.name).map((p) => ({ ...p, for: a.name }))), boss = parts[0];
+  const how = trip({ where: night?.where ?? g.where, ...g });
+  return h("div",
+    h("section.stop", h("h2", word), h("p.note", [g.low && `Level ${g.low} to ${g.high}`, g.boss && `last boss level ${g.boss}`, g.boss && at < g.easyAt && g.easyAt <= 60 && `easy alone from ${g.easyAt}`].filter(Boolean).join(", "), g.low ? "." : ""),
+      how ? h("p", { style: "margin-top:.5rem" }, how) : null, boss?.proof ? h("p.note", { style: "margin-top:.4rem" }, boss.proof) : null,
+      g.low && at > g.high + 5 && night ? h("p.note", { style: "margin-top:.4rem" }, "Far below you now, so go for the quests or the Legacy Point, not the kills.") : null,
+      g.name === "The Drowned City" && g.counts ? h("p.note", { style: "margin-top:.4rem" }, "Some players say it hasn't counted for them yet.") : null,
+      g.counts ? h("div", { style: "margin-top:.5rem" }, h("label.tick", h("input", { type: "checkbox", id: `boss-${slug(g.name)}`, checked: got.has("boss", g.name), onchange: (e) => { got.set("boss", g.name, e.target.checked); stale(); } }), h("div", h("b", boss?.boss ? `Beat ${boss.boss}` : "Beat the last boss"), h("small", `Counts for ${g.counts[0]}, a Legacy Point`)))) : null),
+    g.quests.length ? [h("div.hub", h("h3", g.done ? `Quests left, ${g.done} done` : "Quests"), h("span.num", night?.xp ? `${n(night.xp)} XP` : n(g.quests.length))),
+      h("ul.hubs", [...g.quests].sort((x, y) => (order[x.s] ?? 2) - (order[y.s] ?? 2)).map((q) => questLine(q, g.name, { small: q.s === "log" ? q.hint ?? q.text ?? todo(q, g.name) : status(q, g.name) })))] : h("p.note", { style: "margin-top:.8rem" }, `There's nothing to hand in here${g.counts ? ", but its last boss counts" : ""}.`),
+    g.name === "Uldaman" && d.uldaman ? h("div.rows", { style: "margin-top:1rem" }, line("craft-uldaman", "flag", "Annora in Uldaman", "What to bring for Enchanting, and the back way in")) : null,
+    fine("“Alone” is a guess from other players' runs: 10 to 15 levels above the last boss, and cloth wearers near the top of that. No mage's run is on record yet."));
+}
+
+function leftovers(b, d) {
+  const at = d.character.level;
+  const all = b.groups.filter((g) => g.kind === "zone" || g.kind === "class").flatMap((g) => g.quests.map((q) => [q, g.name])).filter(([q]) => q.s === "log" || q.s === "open");
+  return {
+    elites: all.filter(([q]) => q.elite && q.top && q.top <= at + 1).map(([q]) => q).sort((x, y) => x.top - y.top),
+    books: all.filter(([q]) => q.how === "book" && q.lvl <= at).map(([q]) => q).sort((x, y) => x.lvl - y.lvl || x.zone.localeCompare(y.zone)),
+    quick: all.filter(([q, here]) => !q.elite && q.how !== "book" && here !== "Library books" && q.lvl <= at - 5).map(([q]) => q).sort((x, y) => x.lvl - y.lvl),
   };
-  const left = b.groups.filter((g) => g.quests.length), zones = left.filter((g) => g.kind === "zone");
-  const nearly = zones.filter((g) => share(g) >= 0.6 && g.quests.length <= 6 && g.done >= 4).sort((x, y) => share(y) - share(x));
-  const rest = zones.filter((g) => !nearly.includes(g));
-  const now = rest.filter((g) => ready(g) >= 3).sort((x, y) => ready(y) - ready(x)), later = rest.filter((g) => !now.includes(g)).sort((x, y) => middle(x) - middle(y));
-  const inside = left.filter((g) => g.kind === "dungeon" || g.kind === "raid").sort((x, y) => (x.boss ?? x.high ?? 60) - (y.boss ?? y.high ?? 60));
-  const yours = left.filter((g) => g.kind === "class").sort((x, y) => ready(y) - ready(x));
-  const done = b.groups.filter((g) => !g.quests.length && g.done > 2).map((g) => g.name).sort();
-  const sum = (l) => n(l.reduce((t, g) => t + g.quests.length, 0));
-  const fold = (name, small, l) => (l.length ? row(name, small, `${sum(l)} left`, h("div.rows.two", l.map(line))) : null);
-  const side = Object.fromEntries(b.sides.map((x) => [x.name, x]));
-  return [
-    h("div.tome", h("h2.num", `${n(b.done)} of ${n(total)} quests`), bar(b.done / total),
-      h("p.note", `${Math.floor((b.done / total) * 100)}% of every quest your ${d.character.class.toLowerCase()} can finish, with ${n(b.left)} left and ${n(b.open)} of those open to you now.`)),
-    nearly.length ? [h("h3", "Nearly finished"), h("div.rows.two", { style: "margin-top:.4rem" }, nearly.map(line))] : null,
-    h("div.rows",
-      fold("Open to you now", now.slice(0, 3).map((g) => g.name).join(", ") + (now.length > 3 ? ` and ${now.length - 3} more` : ""), now),
-      fold("Dungeons and raids", `${plural(inside.length, "place")}, easiest first`, inside),
-      fold("Class, crafts and books", yours.slice(0, 3).map((g) => g.name).join(", "), yours),
-      fold("Still ahead", "By level", later),
-      done.length ? row("Finished", `${done.slice(0, 3).join(", ")}${done.length > 3 ? ` and ${done.length - 3} more` : ""}`, "", h("p.note", `${done.join(", ")}.`)) : null,
-      row("Counted apart", "Holidays, writs and the like", "", [
-        h("ul", b.sides.map((x) => h("li", h("span", x.name), h("span.num", x.name === "Repeatable quests" ? `${n(x.total)}` : `${n(x.done)} of ${n(x.total)}`)))),
-        h("p.note", { style: "margin-top:.4rem" }, `Holiday quests come round once a year. Writs are random crafting orders.${side["Other professions"] ? " Other professions would mean giving up one of yours." : ""} Blizzard doesn't say which repeatable quests you've done.`)]),
-      row("What counts", null, "", h("p.note", `Every one-time quest that players have met in WoW Forever and that a Horde ${d.character.race.toLowerCase()} ${d.character.class.toLowerCase()} can take: zones, dungeons, raids that are open, your class and your own crafts. Quests for other races and classes, and ${n(b.later)} from raids and patches that aren't out yet, are left out. A quest that exists in several copies counts once.`)))];
 }
-
-function goBack(b, d) {
-  const at = d.character.level, novice = (g) => Boolean(g.counts?.includes("Novice Spelunker"));
-  const dungeons = b.groups.filter((g) => g.kind === "dungeon" && (g.quests.length || g.counts) && g.boss && g.low <= at)
-    .sort((x, y) => Boolean(x.note) - Boolean(y.note) || y.quests.some((q) => q.s === "log") - x.quests.some((q) => q.s === "log") || novice(y) - novice(x) || x.boss - y.boss);
-  const word = (g) => (g.note ? "Hard to reach" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : h("span", "Alone at", h("br"), `${g.tryAt} to ${Math.min(60, g.easyAt)}`));
-  const line = (open) => (g) => h("details", { open }, h("summary",
-    h("div", h("b", g.name), h("small", `${g.quests.length ? plural(g.quests.length, "quest") : "No quests for you"}, last boss level ${g.boss}`), g.counts ? h("small.good", `Counts for ${g.counts[0]}`) : null), h("span.r.num", word(g))),
-    h("div.in", h("p.note", trip(g)), g.counts ? h("p.note", `${g.quests.length ? "Its last boss also counts" : "There's nothing to hand in here, but its last boss counts"} for ${g.counts[0]}, a Legacy Point.`) : null, h("ul.quests", g.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(status(q, g.name), q.hint ?? q.text))))))));
-  const alone = dungeons.filter((g) => at >= g.tryAt), group = dungeons.filter((g) => at < g.tryAt);
-  const all = b.groups.filter((g) => g.kind === "zone" || g.kind === "class").flatMap((g) => g.quests.map((q) => ({ ...q, here: g.name }))).filter((q) => q.s === "log" || q.s === "open");
-  const elites = all.filter((q) => q.elite && q.top && q.top <= at + 1).sort((x, y) => x.top - y.top);
-  const books = all.filter((q) => q.how === "book" && q.lvl <= at).sort((x, y) => x.lvl - y.lvl || x.zone.localeCompare(y.zone));
-  const quick = all.filter((q) => !q.elite && q.how !== "book" && q.here !== "Library books" && q.lvl <= at - 5).sort((x, y) => x.lvl - y.lvl);
-  const place = (q) => (q.s === "log" && q.here ? `In your log, for ${q.here}` : giver(q));
-  return [
-    h("p.note", { style: "margin-bottom:.7rem" }, `Old quests and Legacy Points worth returning for at level ${at}.`),
-    alone.length ? [h("h3", "Dungeons on your own"), h("div.rows", { style: "margin-top:.4rem" }, alone.map((g, i) => line(i === 0)(g)))] : null,
-    h("div.rows",
-      group.length ? row("Dungeons with a group", "Or alone in a few levels", plural(group.length, "dungeon"), h("div.rows", group.sort((x, y) => x.boss - y.boss).map(line(false)))) : null,
-      elites.length ? row("Elites outside", "Lowest first", plural(elites.length, "quest"), [
-        h("p.note", `Five or more levels under you should be fine alone. Closer than that, take one at a time or bring a friend.`),
-        h("ul.quests", elites.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(place(q), q.text))), h("span.num", `Elites, ${q.top}`))))]) : null,
-      quick.length ? row("Quick leftovers", "No elites, all below you", plural(quick.length, "quest"), longList(quick, (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", place(q))), h("span.num", `Level ${q.lvl}`)))) : null,
-      books.length ? row("Library books", `${b.books} handed in so far`, `${books.length} in reach`, [
-        h("p.note", "Pick them up as you pass, then take them to Owen Thadd in the Undercity. Ten make you a Friend of the Library."),
-        longList(books, (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", giver(q)))))]) : null),
-    b.none.length ? h("p.note", { style: "margin-top:.8rem" }, `${listed(b.none)} ${b.none.length > 1 ? "have" : "has"} no quests for the Horde and no Legacy Point, so there's nothing to go back for.`) : null,
-    h("p.note", { style: "margin-top:.6rem" }, "“Alone” is an estimate: players who went in by themselves were mostly 10 to 15 levels above the last boss, and cloth wearers near the top of that. The list it comes from has no mage's solo run yet, so go carefully the first time.")];
+function leftoversPage(b, d) {
+  const { elites, books, quick } = leftovers(b, d);
+  return h("div",
+    quick.length ? [h("div.hub", h("h3", "Easy ones, all below you"), h("span.num", n(quick.length))), longList(quick, (q) => questLine(q, ""))] : null,
+    elites.length ? [h("div.hub", h("h3", "With elites, lowest first"), h("span.num", n(elites.length))), h("p.note", "Five or more levels under you should be fine alone. Closer than that, take one at a time or bring a friend."), quests(elites, "", (q) => ({ right: `Elites ${q.top}`, small: q.text }))] : null,
+    books.length ? [h("div.hub", h("h3", "Library books in reach"), h("span.num", n(books.length))), h("p.note", `Pick them up as you pass, then take them to Owen Thadd in the Undercity. Ten make you a Friend of the Library, and you've handed in ${b.books}.`), longList(books, (q) => questLine(q, ""))] : null,
+    !quick.length && !elites.length && !books.length ? h("p.note", "Nothing old is open to you right now.") : null);
 }
-
+// What to take first, and what closes what.
 function inOrder(b, d) {
   const at = d.character.level, soon = b.first.filter((q) => q.lvl <= at + 6), later = b.first.filter((q) => q.lvl > at + 6);
-  const line = (q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", sentence(`Before you take ${q.next.name}`, q.s === "skill" && `Needs ${q.why}`, giver(q)))), h("span.num", `Level ${q.lvl}`));
+  const entry = (q) => questLine(byId.get(q.id)?.q ?? q, "", { small: sentence(`Before you take ${q.next.name}`, q.s === "skill" && `Needs ${q.why}`, giver(q)) });
   const { Magram, Gelkis } = b.clans, honored = Magram.standing >= 9000 && Gelkis.standing < 0;
-  const names = (l) => l.map((q) => q.name).filter((x, i, a) => a.indexOf(x) === i).join(", ");
   return [
-    soon.length ? [h("h3", "Pick these up first"), h("p.note", "Each one disappears once you take the quest it leads to."), h("div.in", h("ul.quests", soon.map(line)))] : null,
-    later.length ? h("div.rows", row("The same later on", `Levels ${later[0].lvl} to ${later.at(-1).lvl}`, plural(later.length, "quest"), longList(later, line, 12))) : null,
+    soon.length ? [h("h3", "Pick these up first"), h("p.note", "Each one disappears once you take the quest it leads to."), h("div.in", h("ul.hubs", soon.map(entry)))] : null,
+    later.length ? h("div.rows", row("The same later on", `Levels ${later[0].lvl} to ${later.at(-1).lvl}`, plural(later.length, "quest"), longList(later, entry, 12))) : null,
     honored && Gelkis.left.length ? [h("h3.sub", "Finish the Magram, then the Gelkis"),
       h("p.note", `The Gelkis hate you, which shuts ${plural(Gelkis.left.length, "quest")} in Desolace and Shen'dralas. Guides say Umarak in Desolace lets you change sides once, after you finish Khan Hratha, and that it turns the Magram against you. ${Magram.left.length ? `So do your last ${plural(Magram.left.length, "Magram quest")} before you switch.` : "You've finished the Magram's quests, so you can switch when you like."}`),
-      Magram.left.length ? h("div.rows", { style: "margin-top:.5rem" }, row("Magram quests left", null, n(Magram.left.length), h("p.note", `${names(Magram.left)}.`)), row("Waiting with the Gelkis", null, n(Gelkis.left.length), h("p.note", `${names(Gelkis.left)}.`))) : null] : null,
+      Magram.left.length ? h("div.rows", { style: "margin-top:.5rem" }, row("Magram quests left", null, n(Magram.left.length), quests(Magram.left.map((q) => byId.get(q.id)?.q ?? q), "Desolace")), row("Waiting with the Gelkis", null, n(Gelkis.left.length), quests(Gelkis.left.map((q) => byId.get(q.id)?.q ?? q), "Desolace"))) : null] : null,
     b.either.length ? [h("h3.sub", "One or the other"), h("div.in", h("ul", b.either.map(([x, y]) => h("li", h("span", link("quest", x.id, x.name), " or ", link("quest", y.id, y.name)), h("span.num", `Level ${x.lvl}`)))))] : null,
     b.gone.length ? [h("h3.sub", "Already out of reach"), h("p.note", `${b.gone.map((q) => `${q.name} (${q.zone})`).join(", ")}. A later quest or another choice closed ${b.gone.length > 1 ? "them" : "it"}, and ${b.gone.length > 1 ? "they aren't" : "it isn't"} in your total.`)] : null,
-    h("p.note", { style: "margin-top:.8rem" }, "These rules come from Questie, not from Blizzard, so the game may turn out kinder.")];
+    fine("These rules come from Questie, not from Blizzard, so the game may turn out kinder.")];
 }
-
 // ---------- making and selling ----------
 const priced = (d) => d.craft.at ? `Horde auction house for Normal realms, ${when(Date.parse(d.craft.at))}.` : "";
 const skillsFrom = (d) => `Your skills are from after the session you began ${when(d.character.lastPlayed)}.`;
@@ -595,7 +941,7 @@ function forYou(d) {
   return [
     now.length ? [h("h3.sub", { style: "margin-top:0" }, "Wear it now"), h("div.rows.two", now.map(one))] : null,
     later.length ? [h("h3.sub", `Ready for level ${Math.min(...later.map((u) => u.needs))}`), h("div.rows.two", later.map(one))] : null,
-    h("p.note", { style: "margin-top:.8rem" }, `Tailoring you already know, against what you wear, for an ${d.character.aim} mage: spell power first, then Intellect. ${d.craft.at ? `The gold is what the materials cost. ${priced(d)}` : ""}`)];
+    fine(`Tailoring you already know, against what you wear, for an ${d.character.aim} mage: spell power first, then Intellect. ${d.craft.at ? `The gold is what the materials cost. ${priced(d)}` : ""}`)];
 }
 function selling(d) {
   if (!d.craft.at) return h("p.note", "No auction prices from the last twelve hours, so nothing is shown rather than old ones.");
@@ -607,21 +953,20 @@ function selling(d) {
     h("h3.sub", { style: "margin-top:0" }, "Worth making"),
     h("ul.rows.two", d.craft.sell.slice(0, 4).map(line)),
     d.craft.sell.length > 4 ? h("div.rows", row(`${d.craft.sell.length - 4} more`, "Smaller gains", "", h("ul.rows.two", d.craft.sell.slice(4).map(line)))) : null,
-    moon ? h("p.note", { style: "margin-top:.6rem" }, "Mooncloth is one every four days, made at a moonwell. ", h("button.text", { onclick: () => visit("Goals", "Gold") }, "What it adds up to by 60")) : null,
+    moon ? h("p.note", { style: "margin-top:.6rem" }, "Mooncloth is one every four days, made at a moonwell. ", h("button.text", { onclick: () => go("craft-gold") }, "What it adds up to by 60")) : null,
     h("h3.sub", "Cloth"),
     h("ul.cloth", d.craft.cloth.map((c) => h("li", link("item", c.id, c.name.replace(/ Cloth$/, "")), h("span.coin.num", money(c.each)), c.was ? h("small", trend(c)) : null))),
-    h("p.note", { style: "margin-top:.8rem" }, `What sellers ask, less the 5% the house keeps, so a real sale may bring less. Cloth is priced each. ${priced(d)}`)];
+    fine(`What sellers ask, less the 5% the house keeps, so a real sale may bring less. Cloth is priced each. ${priced(d)}`)];
 }
 // Every profession to 300: what to make next, what it costs, and where to learn the rest.
 const HALF_DAY = 12 * 36e5;
 const tidy = (copper) => copper >= 1000000 ? `${n(copper / 10000)}g` : copper >= 100000 ? `${(copper / 10000).toFixed(1).replace(/\.0$/, "")}g` : money(copper);
 const rough = (copper) => copper >= 1000 && copper < 100000 ? money(Math.round(copper / 100) * 100) : tidy(copper);
 const spent = (p) => p.mats - p.back + p.fees + p.ranks.reduce((v, k) => v + k.fee, 0);
-const PLACE = { auction: "at auction", vendor: "from", trainer: "from" };
 const person = (w) => w.who ? `${w.who.name} in ${/^(Undercity|Barrens|Hinterlands)$/.test(w.who.zone) ? "the " : ""}${w.who.zone}` : w.how === "trainer" ? "a trainer" : "a vendor";
 function skills(d) {
   const at = Date.parse(d.craft.at), hold = held(), planned = d.skills.filter((x) => x.plan?.steps.length), going = planned.filter((x) => !hold[x.name]), waiting = planned.filter((x) => hold[x.name]);
-  const wait = (x) => h("button.text", { onclick: () => { memory.write("hold", { ...hold, [x.name]: !hold[x.name] }); redraw("Craft", "Skills"); } }, hold[x.name] ? "Take it off hold" : `Put ${x.name} on hold`);
+  const wait = (x) => h("button.text", { onclick: () => { memory.write("hold", { ...hold, [x.name]: !hold[x.name] }); redraw(); } }, hold[x.name] ? "Take it off hold" : `Put ${x.name} on hold`);
   const learn = (x) => {
     const w = x.learn, thing = x.name.startsWith("Enchant ") || /Oil$/.test(x.name) ? "formula" : "recipe";
     if (w.how === "trainer") return `Learn it from ${person(w)}${w.fee ? `, ${money(w.fee)}` : ""}.`;
@@ -663,8 +1008,8 @@ function skills(d) {
     if (!all && !x.places) return h("li.barred", h("div.row", h("div", h("b", x.name), h("small", small)), h("span.r", right)), bar(x.points / 300));
     return h("details.zone", h("summary", h("div", h("b", x.name), h("small", small), bar(x.points / 300)), h("span.r", right)),
       h("div.in", x.places ? places(x) : [
-        hold[x.name] && x.name === "Enchanting" && d.uldaman ? h("p.note", "What you need for the trip has its own list. ", h("button.text", { onclick: () => visit("Goals", "Uldaman") }, "Open the Uldaman list")) : null,
-        x.name === "Tailoring" && x.points < 270 && d.gold?.tailoring ? h("p.note", "Mooncloth always gives a point until 270 and pays for itself, so there's no hurry to buy points. ", h("button.text", { onclick: () => visit("Goals", "Gold") }, "Weigh it against the mount")) : null,
+        hold[x.name] && x.name === "Enchanting" && d.uldaman ? h("p.note", "What you need for the trip has its own list. ", h("button.text", { onclick: () => go("craft-uldaman") }, "Open the Uldaman list")) : null,
+        x.name === "Tailoring" && x.points < 270 && d.gold?.tailoring ? h("p.note", "Mooncloth always gives a point until 270 and pays for itself, so there's no hurry to buy points. ", h("button.text", { onclick: () => go("craft-gold") }, "Weigh it against the mount")) : null,
         h("p.note", `Materials ${tidy(p.mats)}, and vendors pay back ${tidy(p.back)}. Recipes and training ${tidy(spent(p) - p.mats + p.back)}.${p.reached < 300 ? ` Nothing with a known price goes past ${p.reached}.` : ""}`),
         h("ul.crafts", all.slice(0, 4)), all.length > 4 ? row(`${all.length - 4} more, to ${p.reached}`, null, "", h("ul.crafts", all.slice(4))) : null, wait(x)]));
   };
@@ -674,11 +1019,9 @@ function skills(d) {
     planned.length && Date.now() - at > HALF_DAY ? h("p.note.todo", `These prices are ${n((Date.now() - at) / 36e5)} hours old, so check before you buy.`) : null,
     h("div.rows.plans", d.skills.map(one)),
     both.length ? [h("h3.sub", "Skill and gold together"), h("ul.rows.two", both.slice(0, 4).map((x) => h("li.row", h("div", h("b", link("item", x.item, x.name)), h("small", `${x.chance >= 1 ? "Always a point" : `A point ${Math.round(x.chance * 100)}% of the time`} in ${x.skill}${x.cooldown > 86400 ? `, one every ${Math.round(x.cooldown / 86400)} days` : ""}`)), h("span.r", h("span.coin.num", `+${money(x.gain)}`), h("small.num", `${n(x.listings)} up now`)))))] : null,
-    h("p.note", { style: "margin-top:.8rem" }, planned.length ? `Yellow and green crafts don't always give a point, so the counts are averages: bring a few extra. Costs assume you sell what you make to a vendor. ${skillsFrom(d)} ${priced(d)} Sellers' asking prices.` : ""),
-    row("How this is worked out", null, "", h("p.note", "Orange always gives a point. From yellow on the chance falls evenly to nothing at grey, as players worked out for Classic. Buying a lot gets dearer, so the prices follow the listings up. A recipe whose materials nobody is selling is left out. The gold marked above the materials is what sellers ask, less the house's 5%, and only for things with eight or more listings. Your best rod does every lower enchant, so no plan asks for the ones before it to be kept. It leaves out the Legacy talent Working Overtime, which makes points a little likelier. Trainers' fees and skill needs are partly from Classic, so a trainer may ask a little more or less."))];
+    fine(planned.length ? `Yellow and green crafts don't always give a point, so the counts are averages: bring a few extra. Costs assume you sell what you make to a vendor. ${skillsFrom(d)} ${priced(d)} Sellers' asking prices.` : "", "Orange always gives a point. From yellow on the chance falls evenly to nothing at grey, as players worked out for Classic. Buying a lot gets dearer, so the prices follow the listings up. A recipe whose materials nobody is selling is left out. The gold marked above the materials is what sellers ask, less the house's 5%, and only for things with eight or more listings. Your best rod does every lower enchant, so no plan asks for the ones before it to be kept. It leaves out the Legacy talent Working Overtime, which makes points a little likelier. Trainers' fees and skill needs are partly from Classic, so a trainer may ask a little more or less.")];
 }
-
-// ---------- the road to 60 ----------
+// ---------- gold ----------
 const gp = (gold) => `${n(gold)}g`;
 const gold = {
   // The gold typed in, kept under the same name as when the page only planned for 40.
@@ -704,53 +1047,16 @@ const five = (v) => Math.round(v / 5) * 5;
 const startOf = (g, level) => g.levels.find((l) => l.level === level)?.at ?? g.end;
 const mooncloths = (g, have, items = g.items) => (g.moon ? Math.ceil(Math.max(0, g.goal + g.spells - g.quests - items - have) / (g.moon.keep / 10000)) : null);
 const spell = (days) => (days < 12 ? plural(Math.round(days), "day") : days < 75 ? plural(Math.round(days / 7), "week") : plural(Math.round(days / 30.4), "month"));
-
-function toSixty(d) {
-  const { stages, after, lessons } = d.sixty, g = d.gold, { mark, have } = gold.read(), at = pace(g, { gold: have ?? 0 });
-  const quests = [...stages.flatMap((s) => s.zones), ...after].reduce((t, z) => t + z.left, 0), last = after.reduce((t, z) => t + z.left, 0);
-  const tick = (id, title, text, right) => h("label.tick", h("input", { type: "checkbox", id: `forty-${id}`, checked: mark.done[id], onchange: (e) => { const m = gold.read().mark; m.done[id] = e.target.checked; memory.write("forty", m); } }), h("div", h("b", title), h("small", text)), h("span.coin.num", right));
-  const lesson = (q) => h("li", h("span", `${q.at}: `, link("quest", q.id, q.name)), h("span", q.zone ?? q.from ?? ""));
-  const extras = {
-    40: [tick("portal", "Learn your first two portals", "Orgrimmar and the Undercity, from your mage trainer.", "3g")],
-    45: [h("p.note", h("b", "At 45: "), "Experienced Mage, a Legacy Point."), h("p.note", h("b", "From 48: "), "more than half the quests pay coin, about 1g 50s each. Before that it's three in ten, and about 50s.")],
-    50: [tick("bluff", "Learn the Thunder Bluff portal", "At 50, from your mage trainer.", "3g 20s")],
-  };
-  const stage = (s, i) => {
-    const names = s.zones.map((z) => z.name), cost = s.spells.reduce((t, [, c]) => t + c, 0);
-    const start = Math.floor(s.from / 5) * 5;
-    return h("details", { open: i === 0 }, h("summary", h("div", h("b", `${s.from} to ${s.to}`), h("small", names.length > 3 ? `${names.slice(0, 3).join(", ")} and ${names.length - 3} more` : listed(names) || "Finish what's left of the zones before")), h("span.r", have == null ? "" : h("span.coin.num", gp(five(at(startOf(g, s.to))))), have == null ? "" : h("small.num", `by ${s.to}`))),
-      h("div.in",
-        s.zones.length ? [h("h3", "Quests left by zone"), h("ul.pairs", s.zones.map((z) => h("li", h("span", z.name), h("span.num", n(z.left)))))] : null,
-        s.dungeons.length ? [h("h3", "Dungeons that open up"), h("ul", s.dungeons.map((x) => h("li", h("span", x.name, x.name === "Uldaman" && d.uldaman ? [" ", h("button.text.inline", { onclick: () => visit("Goals", "Uldaman") }, "Annora")] : null), h("span.num", [`from ${x.low}`, x.quests && plural(x.quests, "quest")].filter(Boolean).join(", ")))))] : null,
-        s.lessons.length ? [h("h3", "Mage quests"), h("ul", s.lessons.map(lesson))] : null,
-        s.spells.length ? h("p.note", { style: "margin-top:.5rem" }, h("b", "Trainer: "), `new spells at ${listed(s.spells.map(([l]) => String(l)))}, about ${gp(cost)} for all of them.`) : null,
-        extras[start] ?? null));
-  };
-  const span = g.end - startXp;
-  return [
-    h("div.tome", h("h2.num", "The road to 60"), bar((g.at - startXp) / span),
-      h("p.note", `${n(quests)} quests in ${stages.reduce((t, s) => t + s.zones.length, 0) + after.length} zones, and you'd be 60 with about ${n(five(last))} still ahead. That's some ${n(g.hours)} hours for an average player.`)),
-    h("div.rows", stages.map(stage),
-      h("details", h("summary", h("div", h("b", "At 60"), h("small", "The fast mount, then the last zones")), h("span.r", h("span.coin.num", gp(g.goal)), h("small", "riding"))), h("div.in",
-        h("p.note", h("b", "First: "), `Journeyman Riding from Velma Warnam in Brill, and the swift mount that comes with it. The last spells are about ${gp(g.at60)} and can wait a day.`),
-        h("h3", { style: "margin-top:.5rem" }, "Quests left by zone"), h("ul.pairs", after.map((z) => h("li", h("span", z.name), h("span.num", n(z.left))))),
-        lessons.length ? [h("h3", "Mage quests"), h("ul", lessons.map(lesson))] : null)),
-      d.close.length ? row("Almost there", "Reputations, zones and feats nearly done", plural(d.close.length, "thing"), almost(d)) : null),
-    have == null ? h("button.text", { onclick: () => visit("Goals", "Gold") }, "Type in your gold to see what to have by each level") : null,
-    h("p.note", { style: "margin-top:.8rem" }, "Any order of zones comes within about 2%, so go where you like. Route still picks the fastest next stop.")];
-}
-const startXp = 1154400; // where level 40 begins
-
 function goldPlan(d) {
   const g = d.gold, { mark, have: typed } = gold.read(), per = g.moon && g.moon.keep / 10000;
   const root = h("div"), field = h("input", { id: "gold", type: "number", inputmode: "decimal", min: 0, value: mark.gold });
-  field.addEventListener("input", () => { mark.gold = field.value; if (field.value === "") delete mark.from; gold.begin(mark, g.at); memory.write("forty", mark); redraw(); draw(); });
+  field.addEventListener("input", () => { mark.gold = field.value; if (field.value === "") delete mark.from; gold.begin(mark, g.at); memory.write("forty", mark); stale(); show(); });
   gold.begin(mark, g.at);
   if (typed != null) memory.write("forty", mark);
   const head = h("div"), rest = h("div");
   const deal = (a, b, cls) => h("li", h("span", a), h("span.num" + (cls ?? ""), b));
 
-  function draw() {
+  function show() {
     const { have } = gold.read(), now = have ?? 0, left = Math.max(0, g.goal - now), moons = mooncloths(g, now), plain = mooncloths(g, now, 0), fits = g.days && g.moon ? Math.floor(g.days / g.moon.every) : null;
     const aim = mark.from ? pace(g, mark.from) : pace(g, { gold: now }), due = mark.from && aim(g.at), ahead = have != null && due != null ? now - due : 0;
     const marks = [45, 50, 55, 60].filter((l) => l > d.character.level);
@@ -777,22 +1083,21 @@ function goldPlan(d) {
         t && t.points < 300 ? row("Tailoring to 300 now?", `You're at ${t.points}`, h("span.coin", tidy(t.ways[t.points])), [
           h("p.note", `That's about ${plural(Math.max(1, Math.round(cost / per)), "Mooncloth")}, or ${spell((cost / per) * g.moon.every)} of saving.`),
           later != null && t.points < 270 ? h("p.note", { style: "margin-top:.4rem" }, `If you wait, Mooncloth raises Tailoring for you: it always gives a point until 270. ${plural(reach - t.points, "of them takes", "of them take")} you to ${reach}, and the rest then costs about ${tidy(later)} at today's prices.`) : null]) : null,
-        d.uldaman ? h("details", h("summary", h("div", h("b", "The Uldaman trip"), h("small", "Enchanting, recipes and all")), h("span.r.num", h("span.coin", tripCost(d.uldaman) == null ? "" : tidy(tripCost(d.uldaman))))), h("div.in", h("p.note", per && tripCost(d.uldaman) < g.moon.keep ? "Less than one Mooncloth, so it won't hold up the mount. " : "", h("button.text", { onclick: () => visit("Goals", "Uldaman") }, "See the list")))) : null,
+        d.uldaman ? h("details", h("summary", h("div", h("b", "The Uldaman trip"), h("small", "Enchanting, recipes and all")), h("span.r.num", h("span.coin", tripCost(d.uldaman) == null ? "" : tidy(tripCost(d.uldaman))))), h("div.in", h("p.note", per && tripCost(d.uldaman) < g.moon.keep ? "Less than one Mooncloth, so it won't hold up the mount. " : "", h("button.text", { onclick: () => go("craft-uldaman") }, "See the list")))) : null,
         d.craft.apart?.length ? row("Greens and blues you find", "What they bring taken apart", "", apart(d)) : null,
         g.moon && left ? row("If Mooncloth gets cheaper", `Listed at ${money(g.moon.ask)} now`, "", h("p.note", `One guide saw it fall from about 65g on December 6 to about 37g, and stay mostly flat from December 16. At half of today's price you'd need ${half} instead of ${moons}, so sell each one when it's made.`)) : null,
         row("Why 900", null, "", h("p.note", `Journeyman Riding costs 1,000g at 60, and ${g.honored ? "your standing with the Undercity takes" : "being Honored with the Undercity would take"} a tenth off. A swift mount comes with it. Guides differ on a bigger discount at Revered; players who tried found none, so look at Velma Warnam's price in Brill when you're there.`))),
-      h("p.note", { style: "margin-top:.8rem" }, `Your gold isn't in Blizzard's data, so type it in. It stays on this device. Riding and spells are players' figures for Forever. ${g.all ? `Quest coin and sell prices are Blizzard's${g.all.known < g.all.quests ? `, with an average for the ${n(g.all.quests - g.all.known)} not looked up yet` : ""}. ` : ""}Which quests come before 60 follows the zones on To 60. Mooncloth is what sellers ask, less the house's 5%. ${priced(d)}`),
+      fine(`Your gold isn't in Blizzard's data, so type it in. It stays on this device. Riding and spells are players' figures for Forever. ${g.all ? `Quest coin and sell prices are Blizzard's${g.all.known < g.all.quests ? `, with an average for the ${n(g.all.quests - g.all.known)} not looked up yet` : ""}. ` : ""}Which quests come before 60 follows the zones on The road to 60. Mooncloth is what sellers ask, less the house's 5%. ${priced(d)}`),
     ].flat(4).filter(Boolean));
   }
   root.append(h("div.tome", head), h("div.purse", h("label", { for: "gold" }, "Gold you have"), field), rest);
-  draw();
+  show();
   return root;
 }
 // Dust, essence or shard: what comes out of a green, against what a vendor or the auction house would give for it whole.
 const apart = (d) => [
   h("div.apart.num", h("b", "Worn from"), h("b", "Armor"), h("b", "Weapon"), h("b", "Blue"), d.craft.apart.map((x) => [h("span", `${x.low} to ${x.high}`), [x.armor, x.weapon, x.rare].map((v) => h("span.coin", v >= 10000 ? money(Math.round(v / 100) * 100) : money(Math.round(v / 100) * 100)))])),
   h("p.note", { style: "margin-top:.5rem" }, `The average for one, at auction and less the 5%. If a vendor or the auction house gives more for it whole, sell it whole. Green weapons do best, because they mostly turn into essences. You can take anything apart at any skill, so this works while Enchanting is on hold.`)];
-
 // ---------- Uldaman: arrive with everything ----------
 const tripCost = (u) => u.before && u.there ? u.before.mats - u.before.back + u.before.fees + u.there.mats + hers(u) : null;
 const hers = (u) => (u.cap < 300 ? u.artisan.fee : 0) + u.recipes.filter((r) => !r.known).reduce((t, r) => t + r.fee, 0);
@@ -805,7 +1110,7 @@ function uldaman(d) {
   const lessons = b ? [...b.ranks.map((k) => ({ id: `k${k.cap}`, at: k.skill, name: k.what, text: `From ${k.where}. You need it to pass ${k.last}.`, fee: k.fee })), ...b.learn.map((l) => ({ id: `l${l.id}`, at: l.from, name: l.name, text: `${l.how === "auction" ? "At auction" : `From ${person(l)}`}.`, fee: l.fee }))].sort((x, y) => x.at - y.at) : [];
   return [
     h("section.stop", h("p.note", "Annora, inside Uldaman"), h("h2", b?.steps.length ? `Get Enchanting to ${u.stop} first` : u.points >= u.stop ? (level >= 50 ? "You're ready to go" : "Your Enchanting is ready") : "The trip to Annora"),
-      h("p", `She's the only one who trains past 225. ${total == null ? `Her training and ${left.length} recipes cost ${tidy(hers(u))}.` : `Everything comes to about ${tidy(total)}: ${tidy(total - hers(u))} to get your skill there, and ${tidy(hers(u))} for her training and ${left.length} recipes.`}`),
+      h("p", `She's the only one who trains past 225. ${total == null ? `Her training and ${left.length} recipes cost ${tidy(hers(u))}.` : `Everything comes to about ${tidy(total)}: ${tidy(total - hers(u))} ${b.steps.length ? "to get your skill there" : "of dust for the last points beside her"}, and ${tidy(hers(u))} for her training and ${left.length} recipes.`}`),
       h("p.note", `${level >= u.artisan.level ? `You're past level ${u.artisan.level}, so she'll train you.` : `She trains from level ${u.artisan.level}.`} Groups go from about 41. ${solo}`)),
     b ? h("div.rows", { style: "margin-top:1rem" },
       b.steps.length ? row(`1. At home: ${u.points} to ${u.stop}`, b.steps.length > 1 ? `Starting with ${n(b.steps[0].crafts)} × ${b.steps[0].name}` : null, h("span.coin", tidy(b.mats - b.back + b.fees)), [
@@ -827,18 +1132,152 @@ function uldaman(d) {
         h("p.note", { style: "margin-top:.4rem" }, "Then it's east through the scorpids' caves. Pull them back into the tunnel one at a time, and kill the Shrike Bat first, because it silences you. Her room is to the south, with a tent in it."),
         h("p.note", { style: "margin-top:.4rem" }, `She only appears once every scorpid in her room is dead. They're level ${u.way.scorpids[0]} to ${u.way.scorpids[1]} and not elite. If you came with a group, train before you leave it.`),
         h("p.note", { style: "margin-top:.4rem" }, "One guide tells of players who did it alone at 49 and at 52. No mage's run turned up.")]),
-      u.quests.length ? row("Quests for the same trip", "With a group for the whole dungeon", plural(u.quests.length, "quest"), h("ul.quests", u.quests.map((q) => h("li", h("div", link("quest", q.id, q.name), h("p.note", q.s === "open" ? `${q.from ? `From ${q.from}` : ""}${q.zone ? `, ${q.zone}` : ""}` : status(q, "Uldaman"))), h("span.num", `Level ${q.lvl}`))))) : null),
-    h("p.note", { style: "margin-top:.8rem" }, `Her recipes and what they need are the same in SkillUp Forever's data and three guides to Forever, and two of those give the same fees. Levels in the dungeon come from QuestieDB, and the way from Destructoid's guide. ${skillsFrom(d)} ${priced(d)} Your ticks stay on this device.`)];
+      u.quests.length ? row("Quests for the same trip", "With a group for the whole dungeon", plural(u.quests.length, "quest"), quests(u.quests, "Uldaman")) : null),
+    fine(`Her recipes and what they need are the same in SkillUp Forever's data and three guides to Forever, and two of those give the same fees. Levels in the dungeon come from QuestieDB, and the way from Destructoid's guide. ${skillsFrom(d)} ${priced(d)} Your ticks stay on this device.`)];
+}
+// ---------- the Mooncloth clock ----------
+// Blizzard's data has no cooldowns, so he says when he made one and the page counts down.
+const clock = {
+  left() { const m = memory.read("moon", {}); return m.at ? m.at - Date.now() : null; },
+  start(ms) { memory.write("moon", { at: Date.now() + ms }); },
+  clear() { memory.write("moon", {}); },
+};
+const inWords = (ms) => { const all = Math.max(1, Math.round(ms / 36e5)), days = Math.floor(all / 24), rest = all % 24; return [days && plural(days, "day"), (rest || !days) && plural(rest, "hour")].filter(Boolean).join(" "); };
+const readyAt = (ms) => new Date(Date.now() + ms).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+// The icon darkens and clears clockwise, like a spell on cooldown.
+function moonPic(share) {
+  const a = (1 - share) * 2 * Math.PI, x = 50 + 72 * Math.sin(a), y = 50 - 72 * Math.cos(a);
+  return h("span.pic", draw("moon"), share > 0 ? s("svg", { class: "sweep", viewBox: "0 0 100 100", style: "width:100%;height:100%;stroke:none", "aria-hidden": "true" }, s("path", { d: share >= 1 ? "M0 0h100v100H0z" : `M50 50L${x} ${y}A72 72 0 ${share > 0.5 ? 1 : 0} 1 50 -22z`, fill: "#0b0711c9" })) : null);
+}
+function moonRow(d) {
+  const g = d.gold, full = g.moon.every * 864e5, root = h("div.clock");
+  let setting = false;
+  const render = () => {
+    const left = clock.left(), on = left > 0, gain = `+${rough(g.moon.keep)} after costs, made at a moonwell`;
+    root.replaceChildren(...[
+      moonPic(on ? Math.min(1, left / full) : 0),
+      h("div", h("b", on ? "Mooncloth" : left != null ? "Mooncloth is ready" : "Make a Mooncloth"), h("small", on ? `Ready ${readyAt(left)}, in ${inWords(left)}` : gain)),
+      on ? h("button.press.quiet", { "aria-expanded": String(setting), onclick: () => { setting = !setting; render(); } }, "Change") : h("button.press", { onclick: () => { clock.start(full); stale(); render(); } }, "Made one"),
+      on && setting ? h("div.set", h("label", { for: "moon-hours" }, "Hours left"), h("input", { id: "moon-hours", type: "number", inputmode: "numeric", min: 0, max: 95, value: Math.round(left / 36e5), onchange: (e) => { const v = parseFloat(e.target.value); if (v >= 0) { v ? clock.start(Math.min(v, full / 36e5) * 36e5) : clock.clear(); stale(); render(); } } }), h("button.text", { onclick: () => { clock.clear(); setting = false; stale(); render(); } }, "Stop the clock")) : null].filter(Boolean));
+  };
+  render();
+  return root;
 }
 
-// How a dungeon looks to someone going in alone, and what to know before the trip. Used here and under Lore.
+// ---------- craft and gold ----------
+function craftIndex(d) {
+  const g = d.gold, { have } = gold.read(), c = d.craft, now = c.upgrades.filter((u) => !u.needs), next = d.skills.filter((x) => x.plan?.steps.length && !held()[x.name])[0];
+  const moons = g && have != null ? mooncloths(g, have) : null, u = d.uldaman;
+  return h("div",
+    g ? [h("div.purse", h("label", { for: "gold-quick" }, h("b", "Gold you have")), h("input", { id: "gold-quick", type: "number", inputmode: "decimal", min: 0, value: gold.read().mark.gold, onchange: (e) => { const { mark } = gold.read(); mark.gold = e.target.value; if (e.target.value === "") delete mark.from; gold.begin(mark, g.at); memory.write("forty", mark); redraw(); } }), h("span.coin.num", `of ${gp(g.goal)}`), have != null ? h("div", { style: "flex-basis:100%" }, bar(have / g.goal)) : null),
+      g.moon ? moonRow(d) : null] : null,
+    h("div.rows",
+      g ? line("craft-gold", "coins", `${gp(g.goal)} by 60`, have == null ? "What to save, and where it comes from" : moons ? `About ${moons} Mooncloths on top of your quests` : "Quests will cover it") : null,
+      line("craft-sell", "star", "Make and sell", c.at ? c.sell.slice(1, 3).map((x) => `${x.name} +${money(Math.round(x.keep / 100) * 100)}`).join(", ") || "Nothing beyond Mooncloth today" : "No fresh prices right now"),
+      line("craft-wear", now[0]?.icon ?? "robe", "Make and wear", now.length ? `${plural(now.length, "upgrade")} you can make now` : c.upgrades.length ? `Next at level ${Math.min(...c.upgrades.map((x) => x.needs))}` : "Nothing beats what you wear", now[0]?.make != null ? h("span.coin", money(now[0].make)) : ""),
+      line("craft-skills", "craft", "Skills to 300", next ? `${next.name}: ${n(next.plan.steps[0].crafts)} × ${next.plan.steps[0].name}` : "All your crafts are on hold", next ? next.points : ""),
+      u ? line("craft-uldaman", "flag", "Annora in Uldaman", u.before?.steps.length ? `Get Enchanting to ${u.stop} first` : "What to bring, and how to reach her", tripCost(u) == null ? "" : h("span.coin", tidy(tripCost(u)))) : null,
+      c.apart?.length ? line("craft-apart", "dust", "Greens and blues you find", "What they bring taken apart") : null),
+    h("p.fresh", c.at ? `Auction prices from ${when(Date.parse(c.at))}, Horde house for Normal realms.` : "No auction prices from the last twelve hours, so the gold figures are hidden."));
+}
+
+// ---------- the mage ----------
+function mageIndex(d) {
+  const t = d.plan, next = t?.steps[0], L = d.legacy, mark = memory.read("legacy", {}), sure = new Set(L.earned.map((e) => e.name));
+  const have = sure.size + Object.keys(mark).filter((k) => mark[k] && !sure.has(k)).length, pick = L.next.find((a) => a.name === L.picks.find((x) => !(held()[L.next.find((y) => y.name === x)?.craft])));
+  const worn = d.gear.filter((g) => !g.cosmetic && g.level), low = worn.reduce((a, g) => (g.level < a.level ? g : a), worn[0]), rep = d.close.find((c) => c.kind === "reputation");
+  return h("div", h("div.rows",
+    line("mage-road", "road", "The road to 60", next ? `Next: ${next.name} at ${next.from}` : "Level by level", `${Math.floor(d.road.share * 100)}%`),
+    line("mage-fight", "sword", "How to fight", "One at a time, and when a second joins"),
+    line("mage-talents", next?.icon ?? "star", "Talents", listed(d.talents.filter((x) => x.points).map((x) => `${x.points} ${x.tree}`))),
+    line("mage-gear", low?.icon ?? "robe", "Gear and weapons", low ? `Oldest: ${low.name}, item level ${low.level}` : "", d.stats["Spell power"] ?? "", "spell power"),
+    line("mage-legacy", "skull", "Legacy Points", pick ? `Next: ${pick.name}` : "", `${n(have)} of ${n(L.total)}`),
+    line("mage-standing", "flag", "Standing", rep ? `${rep.title}: ${rep.left}` : `${plural(d.reputations.length, "faction")}`),
+    line("mage-story", "book", "Story so far", `${n(d.counters.questsDone)} quests, ${n(d.counters.kills)} kills, ${n(d.counters.deaths)} deaths`),
+    line("mage-about", "info", "Your ticks, and sources", "Take your ticks to another phone or browser")));
+}
+
+// Everything the other pages promise for a level, on one line from here to 60.
+function roadPage(d) {
+  if (!d.sixty) return h("div", h("p.note", d.character.level >= 60 ? "You're 60. The road is behind you." : "The quest list couldn't be read at the last update, so there's no road right now."), d.close.length ? [h("h3.sub", "Almost there"), almost(d)] : null);
+  const level = d.character.level, g = d.gold, { stages, after, lessons } = d.sixty, { mark, have } = gold.read(), p = d.plan, at = {};
+  const put = (l, x) => x && (at[Math.max(l, level)] ??= []).push(x), pace_ = g && pace(g, mark.from ?? { gold: have ?? 0 });
+  const tick = (id, title, text, right) => h("label.tick", h("input", { type: "checkbox", id: `forty-${id}`, checked: mark.done?.[id], onchange: (e) => { const m = gold.read().mark; (m.done ??= {})[id] = e.target.checked; memory.write("forty", m); } }), h("div", h("b", title), h("small", text)), h("span.coin.num", right));
+  const say = (text, right) => h("div.row", h("div", typeof text === "string" ? h("small", text) : text), h("span.r.coin", right ?? ""));
+  for (const t of stages) {
+    for (const z of t.zones) put(Math.ceil(z.from), line(`places-${slug(z.name)}`, "places", z.name, `${plural(z.left, "quest")} left${z.open ? `, ${n(z.open)} open already` : ""}`, z.to > z.from ? `to ${z.to}` : ""));
+    for (const x of t.dungeons) put(x.low, line(`places-${slug(x.name)}`, "skull", x.name, [x.quests && plural(x.quests, "quest"), x.counts?.[0]].filter(Boolean).join(", "), `${x.low} to ${x.high}`));
+    for (const [l, cost] of t.spells) put(l, h("div.line", { style: "grid-template-columns:40px minmax(0,1fr) auto" }, pic("book"), h("span", h("b", "New spells at your trainer"), h("small", "All of them together")), h("span.r.coin", gp(cost))));
+    for (const q of t.lessons) put(q.at, line(`quest-${q.id}`, "star", q.name, `Mage quest from ${q.from ?? "your trainer"}${q.zone ? `, ${q.zone}` : ""}`));
+  }
+  for (const x of p?.steps ?? []) put(x.from, line("mage-talents", x.icon ?? "star", x.name, x.to > x.from ? `A point each level to ${x.to}. ${x.why}` : x.why, `${x.rank}/${x.max}`));
+  for (const r of p?.ranks ?? []) if (r.at > level) put(r.at, say(`Next rank of ${r.name} at the trainer, about ${gs(r.gold)}.`));
+  for (const a of d.arms?.steps ?? []) put(a.needs, line("mage-gear", a.icons[0] ?? "sword", listed(a.names), a.needs > level ? "Weapon, from quests" : `Weapon, ${plural(a.left, "quest")} to go`, h("b.good", a.power), "spell power"));
+  for (const u of d.craft.upgrades) put(u.needs || level, line("craft-wear", u.icon ?? "robe", u.name, "You can make it yourself", u.make != null ? h("span.coin", money(u.make)) : ""));
+  for (const a of [...d.legacy.next, ...d.legacy.further]) if (a.kind === "level") put(+/\d+/.exec(a.text)?.[0] || 60, line("mage-legacy", "skull", a.name, "A Legacy Point"));
+  if (level < 50) put(level, tick("portal", "Learn your first two portals", "Orgrimmar and the Undercity, from your mage trainer.", "3g"));
+  put(50, level <= 50 || !mark.done?.bluff ? tick("bluff", "Learn the Thunder Bluff portal", "At 50, from your mage trainer.", "3g 20s") : null);
+  if (level < 48) put(48, say("More than half the quests pay coin from here, about 1g 50s each. Before that it's three in ten, and about 50s."));
+  if (g && have != null) for (const l of [45, 50, 55]) if (l > level) put(l, line("craft-gold", "coins", `Have ${gp(five(pace_(startOf(g, l))))} by now`, `On the way to ${gp(g.goal)}`));
+  put(60, line("craft-gold", "coins", "The fast mount", `Journeyman Riding from Velma Warnam in Brill, and the swift mount with it${g ? `. Your last spells are about ${gp(g.at60)} and can wait a day` : ""}`, g ? h("span.coin", gp(g.goal)) : ""));
+  for (const z of after) put(60, line(`places-${slug(z.name)}`, "places", z.name, `${plural(z.left, "quest")} left`));
+  for (const q of lessons) put(60, line(`quest-${q.id}`, "star", q.name, `Mage quest${q.zone ? `, ${q.zone}` : ""}`));
+  const step = (l) => h("li", h("span.lvl" + (l === level ? ".here" : ""), l), h("div.rows", at[l]));
+  const levels = Object.keys(at).map(Number).sort((x, y) => x - y), near = levels.filter((l) => l <= level + 3);
+  const far = [[level + 4, 50], [51, 55], [56, 59], [60, 60]].map(([x, y]) => [Math.max(x, level + 4), y, levels.filter((l) => l >= Math.max(x, level + 4) && l <= y)]).filter(([, , l]) => l.length);
+  const quests_ = [...stages.flatMap((t) => t.zones), ...after].reduce((t, z) => t + z.left, 0), last = after.reduce((t, z) => t + z.left, 0);
+  return h("div",
+    h("div.tome", bar(d.road.share), h("p.note", `${(d.road.share * 100).toFixed(1)}% of all the experience between 1 and 60. ${n(quests_)} quests in ${stages.reduce((t, x) => t + x.zones.length, 0) + after.length} zones are left, and you'd be 60 with about ${n(five(last))} still ahead.${g ? ` That's some ${n(g.hours)} hours for an average player.` : ""}`)),
+    h("ol.road", { style: "padding:0;list-style:none" }, near.map(step)),
+    h("div.rows", far.map(([x, y, l]) => row(x === y ? `At ${x}` : `${x} to ${y}`, l.map((k) => at[k].length).reduce((a, b) => a + b, 0) + " things, by level", "", h("ol.road", { style: "padding:0;list-style:none" }, l.map(step)))),
+      d.close.length ? row("Almost there", "Reputations, zones and feats nearly done", plural(d.close.length, "thing"), almost(d)) : null),
+    have == null && g ? h("button.text", { onclick: () => go("craft-gold") }, "Type in your gold to see what to have by each level") : null,
+    fine("Any order of zones comes within about 2%, so go where you like. Now still picks the fastest next stop. Riding, spell and portal prices are players' figures for Forever."));
+}
+function fightPage(d) {
+  const level = d.character.level;
+  return h("div",
+    h("section.stop", h("h2", "One enemy"), h("ol.fight", ["Open with Arcane Wrath from as far as you can. If it hits hard, send a Frostbolt first to slow it.", "Arcane Blast once or twice. Each one makes the next cost more, so never a third.", "Arcane Missiles the moment Missile Barrage lights up: they're free and twice as fast.", "Arcane Wrath again whenever it's ready, every 6 seconds.", "Finish with your wand, or Fire Blast if it runs."].map((t) => h("li", t)))),
+    h("h3.sub", "When a second one joins"), h("p", "Frost Nova, step back and finish the first. If you see the second before you pull, Polymorph it."),
+    h("h3.sub", "Mana and big ones"), h("p", `Wear Mage Armor, not Ice Armor. Presence of Mind makes one Arcane Wrath instant every 3 minutes, and Arcane Power${level < 42 ? ", from 42," : ""} is for elites. Use Evocation before you sit down to drink.`),
+    h("div.rows", { style: "margin-top:1rem" }, line("mage-talents", "star", "Your talents", "And why Arcane")));
+}
+const KEPT = ["route", "forty", "hold", "uldaman", "legacy", "got", "moon"];
+function aboutPage(d) {
+  const box = h("textarea.copy", { id: "ticks", "aria-label": "Your ticks, as text", placeholder: "Paste what you copied here", autocomplete: "off" }), say = h("p.note", { role: "status" });
+  const all = () => JSON.stringify(Object.fromEntries(KEPT.map((k) => [k, memory.read(k, null)]).filter(([, v]) => v)));
+  return h("div",
+    h("h3", "Your ticks and gold"), h("p.note", "They stay in this browser. An app on your Home Screen keeps its own, apart from Safari's, so copy them over once: press Copy in one, and paste them in the other."),
+    h("div.go", h("button.press", { onclick: () => { box.value = all(); navigator.clipboard?.writeText(box.value).then(() => { say.textContent = "Copied."; }, () => { box.select(); say.textContent = "Select the text and copy it."; }); } }, "Copy mine"),
+      h("button.press.quiet", { onclick: () => {
+        try {
+          const v = JSON.parse(box.value), keys = KEPT.filter((k) => v[k] && typeof v[k] === "object" && !Array.isArray(v[k]));
+          if (!keys.length) throw 0;
+          for (const k of keys) memory.write(k, v[k]);
+          got.load(d); trail = null; redraw(); document.querySelector("#ticks + p").textContent = "Loaded.";
+        } catch { say.textContent = "That isn't a set of ticks from this page."; }
+      } }, "Load these")), box, say,
+    h("h3.sub", "How fresh this is"), h("p.note", `Checked ${when(Date.parse(d.updated))}. It checks every few hours, and Blizzard only updates a character after a logout. You're shown as of the session you began ${when(d.character.lastPlayed)}.`), d.craft.at ? h("p.note", `${priced(d)} Sellers' asking prices.`) : null,
+    h("h3.sub", "Sources"),
+    h("p.note", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead."),
+    h("p.note", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. The plan to 300 uses the skill ranges and recipes in ", h("a", { href: "https://github.com/cjber/skillup-forever" }, "SkillUp Forever"), " by cjber, with fees from CMaNGOS. They have no part in this page."));
+}
+// ---------- Legacy Points ----------
+// How a dungeon looks to someone going in alone, and what to know before the trip. Used for dungeons and Legacy Points.
 const alone = (g, at) => (g.note ? "Hard to reach" : !g.last ? "" : at >= g.easyAt ? h("span.good", "Alone now") : at >= g.tryAt ? h("span.good", "Worth a try") : g.tryAt >= 60 ? "With a group" : `Alone from ${g.tryAt}`);
 const trip = (g) => [g.way ?? sentence(g.where, g.note), g.tip].filter(Boolean).join(" ");
 const listed = (names) => names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] ?? "";
 
+// A boss ticked as beaten counts here before Blizzard's data has it.
+const beaten = (a) => {
+  if (!a.parts) return a;
+  const parts = a.parts.map((p) => (p.done || !got.has("boss", p.dungeon ?? p.name) ? p : { ...p, done: true })), left = parts.filter((p) => !p.done).map((p) => p.name);
+  if (parts.every((p, i) => p === a.parts[i])) return a;
+  return { ...a, parts, share: (parts.length - left.length) / parts.length, so: `${parts.length - left.length} of ${parts.length}`, left: !left.length ? "All beaten. It counts once Blizzard has it" : left.length > 3 ? `${left.length} of ${parts.length} dungeons to go` : `Left: ${listed(left)}` };
+};
 // All 65 points. Blizzard says which ones this character has. The rest of the account is ticked by hand, and kept on this device.
 function legacyPoints(d) {
-  const L = d.legacy, at = d.character.level, mark = memory.read("legacy", {}), sure = new Set(L.earned.map((e) => e.name));
+  const L = { ...d.legacy, next: d.legacy.next.map(beaten), further: d.legacy.further.map(beaten) }, at = d.character.level, mark = memory.read("legacy", {}), sure = new Set(L.earned.map((e) => e.name));
   const has = (name) => sure.has(name) || Boolean(mark[name]);
   const head = h("h2.num"), fill = h("div"), say = h("p.note", { role: "status" }), otherSum = h("span.num");
   const hand = [...L.others.classes, ...L.others.crafts].flatMap((o) => o.steps);
@@ -853,7 +1292,7 @@ function legacyPoints(d) {
   const save = () => { memory.write("legacy", mark); count(); };
   const set = (name, on) => { if (on) mark[name] = true; else delete mark[name]; };
 
-  const part = (p) => h("div.part", h("div", h("b", p.name), h("span", alone(p, at))), h("p.note", `Kill ${p.boss}${p.last ? `, level ${p.last}` : ""}. ${trip(p)}${p.proof ? ` ${p.proof}` : ""}`));
+  const part = (p) => h("div.part", h("div", h("button.text.inline", { style: "padding:0", onclick: () => go(`places-${slug(p.dungeon ?? p.name)}`) }, h("b", p.name)), h("span", alone(p, at))), h("p.note", `Kill ${p.boss}${p.last ? `, level ${p.last}` : ""}. ${trip(p)}${p.proof ? ` ${p.proof}` : ""}`));
   const parts = (a) => {
     const left = a.parts.filter((p) => !p.done), done = a.parts.filter((p) => p.done).map((p) => p.name);
     return [
@@ -861,8 +1300,8 @@ function legacyPoints(d) {
       h("div.parts", left.map(part))];
   };
   const crafts = (a) => a.crafts ? `${listed(a.crafts.slice(0, 3).map((c) => `${n(c.times)} × ${c.name}`))}${a.crafts.length > 3 ? ` and ${a.crafts.length - 3} more crafts` : ""}` : "";
-  const craftText = (a) => sentence(a.train && `You're trained to ${a.train}, so visit a trainer first`, crafts(a) && `The cheapest way is ${crafts(a)}`, a.cost != null ? `About ${rough(a.cost)} in all, from the auction prices ${when(Date.parse(d.craft.at))}` : "Craft, then Skills, has what to make");
-  const body = (a) => a.kind === "dungeons" ? parts(a) : idle(a) ? [h("p.note", a.craft === "Enchanting" && d.uldaman ? "On hold. It comes along by itself when you get ready for Uldaman." : "On hold, so it isn't suggested here."), h("button.text", { onclick: () => visit(...(d.uldaman ? ["Goals", "Uldaman"] : ["Craft", "Skills"])) }, "Open the plan")] : a.kind === "craft" ? [h("p.note", craftText(a)), h("button.text", { onclick: () => visit("Craft", "Skills") }, "Open the plan")] : h("p.note", a.text);
+  const craftText = (a) => sentence(a.train && `You're trained to ${a.train}, so visit a trainer first`, crafts(a) && `The cheapest way is ${crafts(a)}`, a.cost != null ? `About ${rough(a.cost)} in all, from the auction prices ${when(Date.parse(d.craft.at))}` : "Skills to 300 has what to make");
+  const body = (a) => a.kind === "dungeons" ? parts(a) : idle(a) ? [h("p.note", a.craft === "Enchanting" && d.uldaman ? "On hold. It comes along by itself when you get ready for Uldaman." : "On hold, so it isn't suggested here."), h("button.text", { onclick: () => go(d.uldaman ? "craft-uldaman" : "craft-skills") }, "Open the plan")] : a.kind === "craft" ? [h("p.note", craftText(a)), h("button.text", { onclick: () => go("craft-skills") }, "Open the plan")] : h("p.note", a.text);
   const line = (openIt) => (a) => h("details.zone", { open: openIt?.(a) }, h("summary", h("div", h("b", a.name), h("small", idle(a) ? `${a.left}, on hold` : a.left), bar(a.share)), h("span.r.num", a.kind === "craft" && !idle(a) && a.cost != null ? h("span.coin", rough(a.cost)) : a.so ?? `${Math.floor(a.share * 100)}%`)), h("div.in", body(a)));
   const small = (a) => {
     const text = [a.left && `${a.left}.`, a.kind === "craft" ? (a.cost != null ? `About ${rough(a.cost)}.` : "") : a.text].filter(Boolean).join(" ");
@@ -872,7 +1311,7 @@ function legacyPoints(d) {
   };
 
   const hold = held(), idle = (a) => a?.kind === "craft" && hold[a.craft], first = L.picks.map((x) => L.next.find((a) => a.name === x));
-  const pick = first.find((a) => !idle(a)) ?? first[0], rest = L.next.filter((a) => a !== pick);
+  const pick = first.find((a) => a && !idle(a) && a.parts?.every((p) => p.done) !== true) ?? first[0], rest = L.next.filter((a) => a !== pick);
   // A higher step means the ones under it are done too, and the other way round.
   const steps = (o) => {
     const boxes = o.steps.map((name, i) => h("input", { type: "checkbox", "aria-label": name, checked: has(name), disabled: sure.has(name), onchange: (e) => {
@@ -883,11 +1322,11 @@ function legacyPoints(d) {
   };
   count();
   return [
-    h("div.tome", head, fill, say, d.plan ? h("button.text", { onclick: () => visit("Hero", "Talents") }, "Where to spend them") : null),
+    h("div.tome", head, fill, say, d.plan ? h("button.text", { onclick: () => go("mage-talents") }, "Where to spend them") : null),
     pick ? h("section.stop", h("p.note", "Your next point"), h("h2", pick.name),
       h("p", pick.kind === "craft" ? `${pick.left}${pick.cost != null ? `, for about ${rough(pick.cost)}` : ""}.` : `${pick.left}.`),
-      pick.kind === "craft" ? [h("p.note", sentence(pick.train && `You're trained to ${pick.train}, so visit a trainer first`, crafts(pick) && `Make ${crafts(pick)}`)), h("div.go", h("button.main", { onclick: () => visit("Craft", "Skills") }, "See what to buy"))]
-        : pick.kind === "dungeons" ? h("ul", pick.parts.filter((p) => !p.done).sort((x, y) => (y.easyAt <= at) - (x.easyAt <= at)).slice(0, 2).map((p) => h("li.wide", h("div", h("b", p.name), " ", h("i", alone(p, at)), h("p", `Kill ${p.boss}. ${trip(p)}`))))) : h("p.note", pick.text)) : null,
+      pick.kind === "craft" ? [h("p.note", sentence(pick.train && `You're trained to ${pick.train}, so visit a trainer first`, crafts(pick) && `Make ${crafts(pick)}`)), h("div.go", h("button.main", { onclick: () => go("craft-skills") }, "See what to buy"))]
+        : pick.kind === "dungeons" ? h("ul", pick.parts.filter((p) => !p.done).sort((x, y) => (y.easyAt <= at) - (x.easyAt <= at)).slice(0, 2).map((p) => h("li.wide", h("div", h("button.text.inline", { style: "padding:0", onclick: () => go(`places-${slug(p.dungeon ?? p.name)}`) }, h("b", p.name)), " ", h("i", alone(p, at)), h("p", `Kill ${p.boss}. ${trip(p)}`))))) : h("p.note", pick.text)) : null,
     rest.length ? [h("h3.sub", "Closest first"), h("div.rows", rest.map(line((a) => a.name === "Novice Spelunker")))] : null,
     h("div.rows", { style: "margin-top:1.1rem" },
       L.further.length ? row("Further along", "The next ranks, and raids at 60", plural(L.further.length, "point"), h("div", L.further.map(small))) : null,
@@ -897,14 +1336,13 @@ function legacyPoints(d) {
         h("div.others", { style: "margin-top:.5rem" }, h("b", "Level"), [25, 45, 60].map((x) => h("span.num", x)), L.others.classes.map(steps)),
         h("div.others", { style: "margin-top:.8rem" }, h("b", "Skill"), [150, 225, 300].map((x) => h("span.num", x)), L.others.crafts.map(steps)))),
       L.earned.length ? row("Already yours", listed(L.earned.map((e) => e.name)), plural(L.earned.length, "point"), h("ul", L.earned.map((e) => h("li", h("span", e.name), h("span.num", new Date(e.at).toLocaleDateString([], { month: "short", day: "numeric" })))))) : null),
-    h("p.note", { style: "margin-top:.8rem" }, "Every challenge is worth one point. Boxes are for what Blizzard's data doesn't show, and your ticks stay on this device. “Alone” is a guess from other players' runs: 10 to 15 levels above the last boss, and cloth wearers near the top of that.")];
+    fine("Every challenge is worth one point. Boxes are for what Blizzard's data doesn't show, and your ticks stay on this device. “Alone” is a guess from other players' runs: 10 to 15 levels above the last boss, and cloth wearers near the top of that.")];
 }
+// ---------- the character ----------
 function almost(d) {
   const line = (c) => barred(c.title, c.left, `${Math.floor(c.share * 100)}%`, c.share);
   return d.close.length ? [list("rows.two", d.close.slice(0, 6).map(line)), d.close.length > 6 ? h("div.rows", row(`${d.close.length - 6} more`, null, "", list("rows", d.close.slice(6).map(line)))) : null] : h("p.note", "Nothing is close to done right now.");
 }
-
-// ---------- the character ----------
 function gear(d) {
   const worn = d.gear.filter((g) => !g.cosmetic && g.level), low = Math.min(...worn.map((g) => g.level));
   const detail = h("div.detail", { role: "status" });
@@ -947,7 +1385,7 @@ function weapons(d) {
     h("div.rows", a.steps.map(step),
       a.others.length ? h("details", h("summary", h("div", h("b", "Other ways"), h("small", first ? `${first.name} is ${money(first.price)} right now` : "Dungeons, crafting and the auction house")), h("span.r.num", plural(a.others.length, "weapon"))), h("div.in", h("div.rows", a.others.map(other)))) : null,
       a.wands.length ? h("details", h("summary", h("div", h("b", "Wands"), h("small", `Yours does ${Math.round(a.wand?.dps ?? 0)} damage a second`)), h("span.r.num", plural(a.wands.length, "upgrade"))), h("div.in", h("div.rows", a.wands.map((w) => other({ ...w, stats: `${Math.round(w.dps)} a second, ${w.stats}` }))))) : null),
-    h("p.note", { style: "margin-top:.6rem" }, `Blizzard's data leaves out the spell power on caster weapons, so those numbers are from item databases for Forever. ${first ? priced(d) : ""}`)];
+    fine(`Blizzard's data leaves out the spell power on caster weapons, so those numbers are from item databases for Forever. ${first ? priced(d) : ""}`)];
 }
 
 // ---------- the Arcane plan ----------
@@ -959,10 +1397,11 @@ function talentsTab(d) {
   if (!p) return now;
   const missing = p.now.filter((t) => t.have < t.rank), next = p.steps[0];
   const learn = (t, rank) => h("li", picture(t.icon), link("spell", t.spell, t.name), h("b.num", `${rank}/${t.max}`));
+  const upcoming = p.switched && !missing.length ? p.steps.slice(1) : p.steps; // the first one is on the parchment
   const step = (s) => h("li", h("span.at.num", h("b", s.from), s.to > s.from ? [h("br"), `to ${s.to}`] : null), h("div", h("b", link("spell", s.spell, s.name)), h("small", s.why)), h("span.r.num", `${s.rank}/${s.max}`));
   const trees = (list) => listed(["Arcane", "Fire", "Frost"].map((t) => [t, list.filter((x) => x.tree === t).reduce((v, x) => v + x.rank, 0)]).filter(([, v]) => v).map(([t, v]) => `${v} ${t}`));
   const picks = (list) => h("ul.learn", list.map((t) => learn(t, t.rank)));
-  const later = p.steps.length > 4 ? p.steps.slice(3) : [];
+  const later = upcoming.length > 4 ? upcoming.slice(3) : [];
   return [
     h("section.stop",
       p.switched && !missing.length ? [h("p.note", "The Arcane plan"), h("h2", next ? `At ${next.from}: ${next.name}` : "You're there"), h("p", next ? next.why : "All 51 points are where the plan wants them.")]
@@ -970,12 +1409,9 @@ function talentsTab(d) {
           : [h("p.note", "At your mage trainer"), h("h2", "Go Arcane"),
             h("p", `Reset your talents and place all ${p.points} points like this: ${trees(p.now)}. Click them in this order, and each row is open when you reach it.`), picks(p.now),
             h("p.note", { style: "margin-top:.6rem" }, `About ${gs(p.resets[0] + p.train)} in all: ${p.resets[0]}g if it's your first reset (then ${p.resets[1]}g and ${p.resets[2]}g), and ${gs(p.train)} for the higher ranks of Arcane Blast and Arcane Wrath. The talents only teach the first.`)]),
-    p.steps.length ? [h("h3.sub", "Then, point by point"), h("ul.crafts.points", (later.length ? p.steps.slice(0, 3) : p.steps).map(step)), later.length ? h("div.rows", row(`${later.length} more, to 60`, `${[...new Set(later.map((s) => s.name))].slice(0, 2).join(", ")} and more`, "", [h("ul.crafts.points", later.map(step)), p.ranks.length ? h("p.note", { style: "margin-top:.5rem" }, h("b", "At the trainer: "), `the next rank of ${listed(p.ranks.map((r) => `${r.name} at ${r.at}`))}, about ${gs(Math.max(...p.ranks.map((r) => r.gold)))}${p.ranks.length > 1 ? " each" : ""}.`) : null])) : null] : null,
+    upcoming.length ? [h("h3.sub", "Then, point by point"), h("ul.crafts.points", (later.length ? upcoming.slice(0, 3) : upcoming).map(step)), later.length ? h("div.rows", row(`${later.length} more, to 60`, `${[...new Set(later.map((s) => s.name))].slice(0, 2).join(", ")} and more`, "", [h("ul.crafts.points", later.map(step)), p.ranks.length ? h("p.note", { style: "margin-top:.5rem" }, h("b", "At the trainer: "), `the next rank of ${listed(p.ranks.map((r) => `${r.name} at ${r.at}`))}, about ${gs(Math.max(...p.ranks.map((r) => r.gold)))}${p.ranks.length > 1 ? " each" : ""}.`) : null])) : null] : null,
     h("div.rows", { style: "margin-top:1rem" },
-      row("How to fight", "One enemy at a time, and when a second joins", "", [
-        h("ol.fight", ["Open with Arcane Wrath from as far as you can. If it hits hard, send a Frostbolt first to slow it.", "Arcane Blast once or twice. Each one makes the next cost more, so never a third.", "Arcane Missiles the moment Missile Barrage lights up: they're free and twice as fast.", "Arcane Wrath again whenever it's ready, every 6 seconds.", "Finish with your wand, or Fire Blast if it runs."].map((t) => h("li", t))),
-        h("h3", "When a second one joins"), h("p.note", "Frost Nova, step back and finish the first. If you see the second before you pull, Polymorph it."),
-        h("h3", "Mana and big ones"), h("p.note", `Wear Mage Armor, not Ice Armor. Presence of Mind makes one Arcane Wrath instant every 3 minutes, and Arcane Power${level < 42 ? ", from 42," : ""} is for elites. Use Evocation before you sit down to drink.`)]),
+      line("mage-fight", "sword", "How to fight", "One enemy at a time, and when a second joins"),
       row("Why Arcane, and when not", "It fits single pulls", "", [
         h("p.note", "It does the most to one enemy, and Blizzard raised Arcane Missiles, Arcane Blast and Arcane Wrath by 13% to 19% on December 22. Players who compared them say you drink more and take more hits than with Frost."),
         h("p.note", { style: "margin-top:.4rem" }, "If that gets tiring, Frost is the safer one, and going there is your next reset. Nobody has measured which levels faster."),
@@ -984,10 +1420,10 @@ function talentsTab(d) {
         h("p.note", h("b", "Well Rested: "), "full at 5. It only helps with kills, not with quest XP."),
         h("p.note", { style: "margin-top:.4rem" }, h("b.good", "Next 5, Thrill of Adventure: "), "every kill out in the world gives back 5% of your health and mana, so you drink less. It still works at 60."),
         h("p.note", { style: "margin-top:.4rem" }, h("b", "Skip Talented: "), "it gives talent points early, but nothing from 55 on, and one player paid 40g to get out of it at 60. A Legacy reset costs 10g, so leave what you've spent."),
-        h("button.text", { onclick: () => visit("Goals", "Legacy Points") }, "How to earn the next ones")]),
+        h("button.text", { onclick: () => go("mage-legacy") }, "How to earn the next ones")]),
       p.switched ? row("The plan so far", `${p.points} points at ${level}`, "", picks(p.now)) : null,
       row("What you have now", listed(d.talents.map((t) => `${t.points} ${t.tree}`)), "", now)),
-    h("p.note", { style: "margin-top:.8rem" }, `Rows and ranks are from Blizzard's talent tree. It ends at 36 Arcane, 12 Fire and 3 Frost, like two leveling guides for Forever, in an order of its own because you start from a reset. Your talents are from after the session you began ${when(d.character.lastPlayed)}.`)];
+    fine(`Rows and ranks are from Blizzard's talent tree. It ends at 36 Arcane, 12 Fire and 3 Frost, like two leveling guides for Forever, in an order of its own because you start from a reset. Your talents are from after the session you began ${when(d.character.lastPlayed)}.`)];
 }
 function standing(d) {
   const good = d.reputations.filter((r) => r.raw >= 0), bad = d.reputations.filter((r) => r.raw < 0);
@@ -1012,10 +1448,50 @@ function story(d) {
     h("p.tally", b(c.questsDone), " quests finished and ", b(c.kills), " creatures killed, at a cost of ", b(c.deaths), " deaths, ", b(c.deathsToPlayers), " of them to other players. ",
       b(c.drinks), " drinks, ", b(c.fish), " fish, ", b(c.camps), " camps, ", b(c.flights), " flights, ", b(c.disenchanted), " items disenchanted, ", b(c.pets), " pets and ", b(c.mounts), " mounts."),
     h("h3", { style: "margin-top:1rem" }, "Of the whole road"), h("div", { style: "margin-top:.3rem" }, bar(d.road.share)),
-    h("p.note", { style: "margin-top:.3rem" }, `${(d.road.share * 100).toFixed(1)}% of all the experience between 1 and 60.`),
-    h("footer", h("p", `Checked ${when(Date.parse(d.updated))}. It checks every few hours, and Blizzard only updates a character after a logout.`),
-      h("p", "Game data and images from Blizzard Entertainment. This is a personal fan page, not affiliated with or endorsed by Blizzard. Links go to Wowhead."),
-      h("p", "The route and the quest book use quest levels, places and chains from ", h("a", { href: "https://github.com/Questie/QuestieDB" }, "QuestieDB"), ", by the Questie team and contributors. The plan to 300 uses the skill ranges and recipes in ", h("a", { href: "https://github.com/cjber/skillup-forever" }, "SkillUp Forever"), " by cjber, with fees from CMaNGOS. They have no part in this page."))];
+    h("p.note", { style: "margin-top:.3rem" }, `${(d.road.share * 100).toFixed(1)}% of all the experience between 1 and 60.`)];
+}
+// ---------- finding ----------
+function everything(d, b) {
+  const out = [], add = (title, kind, to, words = "", icon) => title && out.push({ title, kind, to, icon, key: `${title} ${words}`.toLowerCase().replace(/['’]/g, "") });
+  for (const [path, title, words] of [["now", "Now", "route next stop"], ["now-route", "The whole route", "stops start somewhere else skip"], ["places", "Places", "zones loremaster lore quests log"], ["places-order", "Take these first", "order vanish magram gelkis clans breadcrumb"], ["places-leftovers", "Old quests to clear", "go back elites library books leftovers"], ["places-explored", "Areas to discover", "explore explorer"],
+    ["craft-gold", "900g by 60", "gold mount riding journeyman save mooncloth swift"], ["craft-sell", "Make and sell", "auction cloth prices linen wool silk mageweave runecloth felcloth"], ["craft-wear", "Make and wear", "upgrades tailor gear"], ["craft-skills", "Skills to 300", "professions tailoring enchanting fishing first aid cooking"], ["craft-uldaman", "Annora in Uldaman", "enchanting artisan recipes trainer"], ["craft-apart", "Greens and blues you find", "disenchant dust essence shard"],
+    ["mage-road", "The road to 60", "level portal spells trainer almost there"], ["mage-fight", "How to fight", "rotation spells polymorph frost nova"], ["mage-talents", "Talents", "arcane build reset spec"], ["mage-gear", "Gear and weapons", "stats wand staff"], ["mage-legacy", "Legacy Points", "achievement characters alts battlegrounds"], ["mage-standing", "Standing", "reputation honored revered"], ["mage-story", "Story so far", "deaths kills session"], ["mage-about", "Your ticks, and sources", "copy backup credits data"]]) if (!NEEDS[path] || NEEDS[path](d)) add(title, "Page", path, words);
+  for (const g of b?.groups ?? []) add(g.name, { zone: "Zone", dungeon: "Dungeon", raid: "Raid", class: "Quests" }[g.kind], `places-${slug(g.name)}`, [g.boss ? "dungeon" : "", ...(b.maps?.[g.name]?.places ?? []).map(([x]) => x)].join(" "));
+  for (const { q, g } of byId.values()) add(q.name, `Quest, ${q.lvl}`, `quest-${q.id}`, [q.from, q.end?.who, g.name, ...(q.do ?? []).flatMap((o) => [o.w, ...(o.mobs ?? [])])].filter(Boolean).join(" "));
+  const mats = {}, need = (name, to, why) => name && ((mats[name] ??= { to, why: new Set() }).why.add(why));
+  for (const x of d.uldaman?.before ? [...d.uldaman.before.buy, ...d.uldaman.there.buy] : []) need(x.name, "craft-uldaman", "Uldaman");
+  for (const k of d.skills) for (const st of k.plan?.steps ?? []) { add(st.name, k.name, "craft-skills", "craft make"); for (const m of st.buy) need(m.name, "craft-skills", k.name); }
+  for (const u of d.craft.upgrades) { add(u.name, "Make and wear", "craft-wear", u.slot); for (const m of u.parts) need(m.name, "craft-wear", u.name); }
+  for (const x of d.craft.sell) add(x.name, `+${money(x.keep)}`, "craft-sell", "sell auction");
+  for (const x of d.craft.cloth) need(x.name, "craft-sell", money(x.each));
+  for (const [name, m] of Object.entries(mats)) add(name, `For ${[...m.why].slice(0, 2).join(", ")}`, m.to, "material");
+  for (const g of d.gear) add(g.name, g.slot, "mage-gear", "gear worn");
+  for (const a of d.arms?.steps ?? []) for (const x of a.names) add(x, "Weapon", "mage-gear", "staff sword");
+  for (const a of [...(d.arms?.others ?? []), ...(d.arms?.wands ?? [])]) add(a.name, "Weapon", "mage-gear", "wand staff");
+  for (const t of d.plan ? [...d.plan.now, ...d.plan.steps] : []) add(t.name, "Talent", "mage-talents", t.tree);
+  for (const r of d.reputations) add(r.name, r.standing, "mage-standing", "reputation");
+  for (const a of [...d.legacy.next, ...d.legacy.further, ...d.legacy.fields, ...d.legacy.earned]) add(a.name, "Legacy Point", "mage-legacy");
+  const seen = new Set();
+  return out.filter((x) => { const k = `${x.title}|${x.to}`; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+let asked = "";
+function findPage(d) {
+  const body = h("div"), field = document.getElementById("find");
+  let all = everything(d, bookOf);
+  if (!bookOf) openBook().then(() => { all = everything(d, bookOf); if (body.isConnected) show(); }, () => {});
+  function show() {
+    const words = asked.toLowerCase().replace(/['’]/g, "").split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      const t = trailOf(d)?.state().now, tries = [t && d.route.zones[t.zone].name, "Vision Dust", "Portals", "The Deadmines", "Mooncloth", "Library books"].filter(Boolean);
+      return body.replaceChildren(h("p.note", bookOf ? `${n(byId.size)} quests, every zone and dungeon, and everything you can make or wear. A giver's, a monster's or an item's name works too.` : "Type a name."), h("div.chips", { style: "flex-wrap:wrap" }, tries.map((x) => h("button", { onclick: () => { asked = x; field.value = x; show(); } }, x))));
+    }
+    const hits = all.map((x) => { if (!words.every((w) => x.key.includes(w))) return null; const title = x.title.toLowerCase().replace(/['’]/g, ""); return [(title.startsWith(words[0]) ? 0 : title.split(" ").some((w) => w.startsWith(words[0])) ? 1 : title.includes(words[0]) ? 2 : 3) + (/^Quest/.test(x.kind) ? 0.5 : 0), x]; }).filter(Boolean).sort((a, b) => a[0] - b[0] || a[1].title.length - b[1].title.length);
+    const item = ([, x]) => { const q = /^quest-/.test(x.to) && byId.get(+x.to.slice(6)); return q ? questLine(q.q, "", { right: q.q.lvl }) : h("li", line(x.to, null, x.title, x.kind)); };
+    body.replaceChildren(hits.length ? h("div", h("p.note", { role: "status" }, hits.length > 40 ? `${n(hits.length)} found, the closest 40 here.` : `${plural(hits.length, "result")}.`), h("ul.hubs", hits.slice(0, 40).map(item))) : h("p.note", { role: "status" }, `Nothing called “${asked}”. Quests you've finished aren't in here.`));
+  }
+  field.oninput = () => { asked = field.value; show(); };
+  show();
+  return body;
 }
 
 // ---------- the page ----------
@@ -1025,54 +1501,112 @@ const sky = () => s("svg", { class: "sky", viewBox: "0 0 400 150", preserveAspec
   s("path", { d: "M-200 150V104h34l6-22 7 22h30V88l12-26 12 26v20h38l5-40 9-18 8 18 3 34h26l4-16 5 16h20V96l10-34 11 34v14h40l4-30 9-20 8 20 4 28h36l6-24 7 24h30V92l12-28 12 28v16h46l6-26 8 26h90V92l10-24 11 24v58z", fill: "#251a38" }),
   s("path", { d: "M-200 150v-26h60l8-14 9 14h52l5-24 8-12 8 12 4 26h44l6-12 6 12h70l5-20 7 20h70l6-14 8 14h72l5-22 8-14 8 14 5 24h90v24z", fill: "#1b1328" }),
   s("path", { d: "M-200 150v-12c40-10 70-2 110-6s70-10 120-4 80 8 130 2 90-8 140 0 90 4 160-2v22z", fill: "#a6e04f", opacity: .2 }));
+const xpBar = (c) => h("div.xp", { role: "img", "aria-label": `${n(c.xp)} of ${n(c.xpNeeded)} XP to level ${c.level + 1}` }, h("i", { style: `width:${pct(c.xpNeeded ? c.xp / c.xpNeeded : 1)}` }), Array.from({ length: 19 }, (_, i) => h("u", { style: `left:${(i + 1) * 5}%` })));
 
-const TABS = {
-  Route: (d) => ({ "": routeTab }),
-  Quests: () => ({ "Your log": questLog, "Dungeon nights": dungeonNights }),
-  Lore: () => ({ "By zone": lore(byZone), "Go back": lore(goBack), "In order": lore(inOrder) }),
-  Craft: () => ({ "For you": forYou, "To sell": selling, Skills: skills }),
-  Goals: (d) => ({ ...(d.sixty ? { "To 60": toSixty } : {}), ...(d.gold ? { Gold: goldPlan } : {}), ...(d.uldaman ? { Uldaman: uldaman } : {}), "Legacy Points": legacyPoints, ...(d.sixty ? {} : { "Almost there": almost }) }),
-  Hero: (d) => ({ Gear: gear, Talents: talentsTab, Standing: standing, Explored: explored, Story: story }),
+const PAGES = {
+  now: ["Now", nowPage], "now-route": ["The route", routePage],
+  places: ["Places", placesIndex], "places-order": ["Take these first", (d) => withBook((b) => inOrder(b, d))], "places-leftovers": ["Old quests to clear", (d) => withBook((b) => leftoversPage(b, d))], "places-explored": ["Areas to discover", explored],
+  craft: ["Craft and gold", craftIndex], "craft-gold": ["Gold", goldPlan], "craft-sell": ["Make and sell", selling], "craft-wear": ["Make and wear", forYou], "craft-skills": ["Skills to 300", skills], "craft-uldaman": ["Annora in Uldaman", uldaman], "craft-apart": ["Greens and blues", apart],
+  mage: ["Your mage", mageIndex], "mage-road": ["The road to 60", roadPage], "mage-fight": ["How to fight", fightPage], "mage-talents": ["Talents", talentsTab], "mage-gear": ["Gear and weapons", gear], "mage-legacy": ["Legacy Points", legacyPoints], "mage-standing": ["Standing", standing], "mage-story": ["Story so far", story], "mage-about": ["Your ticks, and sources", aboutPage],
+  find: ["Find", findPage],
 };
+// Pages that are only there when the last update had what they need.
+const NEEDS = { "craft-gold": (d) => d.gold, "craft-uldaman": (d) => d.uldaman, "craft-apart": (d) => d.craft.apart?.length };
+// Links and bookmarks from before the pages were put in order.
+const MOVED = { route: "now", quests: "places", "quests-your-log": "places", "quests-dungeon-nights": "places", lore: "places", "lore-by-zone": "places", "lore-go-back": "places-leftovers", "lore-in-order": "places-order", "craft-for-you": "craft-wear", "craft-to-sell": "craft-sell",
+  goals: "mage-road", "goals-to-60": "mage-road", "goals-gold": "craft-gold", "goals-uldaman": "craft-uldaman", "goals-legacy-points": "mage-legacy", "goals-almost-there": "mage-road", hero: "mage-gear", "hero-gear": "mage-gear", "hero-talents": "mage-talents", "hero-standing": "mage-standing", "hero-explored": "places-explored", "hero-story": "mage-story" };
+const NAV = [["now", "Now"], ["places", "Places"], ["craft", "Craft"], ["mage", "Mage"], ["find", "Find"]];
 
-let visit = () => {}, redraw = () => {}; // set by the page: opens a tab from inside another, and the same after something changed
+// Set by the page: opens another one, draws this one again, and marks the others as out of date after something was ticked.
+let go = () => {}, redraw = () => {}, stale = () => {}, closeQuest = () => {}, current = () => {};
 function page(d) {
-  const c = d.character, main = h("main.wrap"), nav = h("nav", { role: "tablist", "aria-label": "Sections" });
-  const slug = (t) => t.toLowerCase().replace(/ /g, "-");
-  let built = {};
-  function show(tab, part, push) {
-    const parts = TABS[tab](d), names = Object.keys(parts);
-    part = names.includes(part) ? part : names[0];
-    for (const b of nav.children) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
-    const body = (built[tab + part] ??= h("div", { role: "tabpanel", "aria-label": part || tab }, [parts[part](d)].flat(4)));
-    main.replaceChildren(...(names.length > 1 ? [h("div.seg", { role: "tablist", "aria-label": tab }, names.map((x) => h("button", { role: "tab", "aria-selected": String(x === part), onclick: () => show(tab, x, true) }, x)))] : []), body);
-    if (push) { try { history.replaceState(null, "", `#${slug(tab)}${part ? `-${slug(part)}` : ""}`); } catch { /* a sandboxed frame may refuse */ } }
+  const app = document.getElementById("app"), c = d.character;
+  let built = {}, scrolls = {}, here = null, moved = false, depth = 0, pushed = 0, late = false;
+  got.load(d); trail = null;
+  const card = h("dialog", { "aria-label": "Quest", onclick: (e) => { if (e.target === card) closeQuest(); }, oncancel: (e) => { e.preventDefault(); closeQuest(); } });
+  const nav = h("nav.actions", { "aria-label": "Sections" }, NAV.map(([path, name]) => h("button", { "data-to": path, onclick: () => go(path) }, h("span", draw(path)), name)));
+  const stage = h("main.stage");
+  app.replaceChildren(nav, stage, card);
+
+  const wide = matchMedia("(min-width: 740px)");
+  function resolve(path) { // a page's title and maker, or null
+    if (PAGES[path]) return NEEDS[path] && !NEEDS[path](d) ? null : PAGES[path];
+    if (!path.startsWith("places-")) return null;
+    const find = (b) => b?.groups.find((g) => slug(g.name) === path.slice(7));
+    const g = find(bookOf);
+    if (bookOf && !g) return null;
+    return [g?.name ?? "Places", () => withBook((b) => { const x = find(b); if (!x) return h("p.note", "There's no such place in the book."); const t = document.querySelector(wide.matches ? ".leaf" : ".top h1"); if (t && (here === path || wide.matches)) t.textContent = x.name; return x.kind === "dungeon" || x.kind === "raid" ? dungeonPage(b, d, x) : zonePage(b, d, x); })];
   }
-  nav.append(...Object.keys(TABS).map((t) => h("button", { role: "tab", "data-tab": t, onclick: () => { show(t, null, true); scrollTo(0, 0); } }, s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...ICONS[t].map((p) => s("path", { d: p }))), t)));
-  visit = (tab, part) => { show(tab, part, true); scrollTo(0, 0); };
-  redraw = (tab, part) => { built = {}; if (tab) show(tab, part, true); };
-  const share = c.xpNeeded ? c.xp / c.xpNeeded : 1;
-  document.getElementById("app").replaceChildren(
-    h("header", sky(), moonrise(), h("div.wrap",
-      h("img", { src: "media/character.png", alt: "", width: 1600, height: 1200 }),
-      h("h1", c.name, h("br"), " ", c.surname),
-      h("p", h("b", `Level ${c.level}`), ` ${c.race.toLowerCase()} ${c.tree?.toLowerCase() ?? ""} ${c.class.toLowerCase()}`)),
-      h("div.xp", { style: "position:relative", role: "img", "aria-label": `${n(c.xp)} of ${n(c.xpNeeded)} XP to level ${c.level + 1}` }, h("i", { style: `width:${pct(share)}` }), Array.from({ length: 9 }, (_, i) => h("u", { style: `left:${(i + 1) * 10}%` })))),
-    nav, main);
-  const [, tab, part] = /^#([^-]*)-?(.*)$/.exec(location.hash) ?? [];
-  const t = Object.keys(TABS).find((x) => slug(x) === tab) ?? "Route";
-  show(t, Object.keys(TABS[t](d)).find((x) => slug(x) === part));
+  const make = (path) => (built[path] ??= h("div", [resolve(path)[1](d)].flat(5).filter((x) => x != null && x !== false)));
+  const first = { places: () => { const z = trailOf(d)?.state().now?.zone; return z ? `places-${slug(d.route.zones[z].name)}` : "places-order"; }, craft: () => (d.gold ? "craft-gold" : "craft-sell"), mage: () => "mage-road" };
+
+  function render(path) {
+    const section = path.split("-")[0], index = path === section, [title] = resolve(path), leaves = wide.matches && first[section];
+    here = path;
+    for (const b of nav.children) b.dataset.to === section ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+    document.title = index ? `${c.name} ${c.surname}, level ${c.level}` : `${title} · ${c.name}`;
+    if (path === "now") return stage.replaceChildren(make("now"));
+    const up = () => (depth > 0 ? history.back() : go(path === "now-route" ? "now" : section));
+    const top = h("header.top", h("div", index || leaves ? null : h("button.back", { "aria-label": "Back", onclick: up }, draw("back")),
+      section === "find" ? h("input.find", { id: "find", type: "search", placeholder: "Quest, zone, item, monster", "aria-label": "Find anything", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "search", value: asked }) : h("h1", leaves ? PAGES[section][0] : title),
+      h("p.num", h("b", c.level), ` · ${Math.floor((c.xpNeeded ? c.xp / c.xpNeeded : 1) * 100)}%`)), xpBar(c));
+    if (section === "find") delete built.find; // it listens to the field above it, which is new each time
+    if (!first[section]) { stage.replaceChildren(top, h("div.pane")); stage.lastChild.append(make(path)); if (section === "find" && moved) document.getElementById("find").focus({ preventScroll: true }); return; }
+    // Opened out, the list stays beside the page. Folded, they take turns.
+    if (!wide.matches) return stage.replaceChildren(top, h("div.pane", make(path)));
+    const shown = index ? first[section]() : path;
+    stage.replaceChildren(top, h("div.panes", h("div.pane.list", make(section)), h("div.pane", h("h2.leaf", resolve(shown)[0]), make(shown))));
+    current();
+  }
+  current = () => { const on = here && wide.matches ? (here.includes("-") ? here : first[here]?.()) : null; for (const e of stage.querySelectorAll(".list .line")) e.setAttribute("aria-current", String(e.dataset.go === on)); };
+
+  function showQuest(id) {
+    const open = () => { const body = questPage(d, id); if (!body) { location.href = `${lookup}quest=${id}`; return; } card.replaceChildren(body); if (!card.open) card.showModal?.() ?? card.setAttribute("open", ""); card.scrollTop = 0; };
+    bookOf ? open() : openBook().then(open, () => closeQuest());
+  }
+  const shut = () => { if (!card.open) return; card.close?.(); card.removeAttribute("open"); if (late) redraw(); };
+  closeQuest = () => { if (depth > 0) history.back(); else { shut(); go(here ?? "now"); } };
+  // The address is the only record of where he is, so the phone's own Back works.
+  function follow(forward) {
+    let path = location.hash.slice(1);
+    path = MOVED[path] ?? path;
+    const quest = /^quest-(\d+)$/.exec(path);
+    if (quest) { if (!here) render("now"); return showQuest(+quest[1]); }
+    shut();
+    if (!resolve(path)) path = "now";
+    if (path === here) return forward ? scrollTo(0, 0) : undefined;
+    render(path);
+    scrollTo(0, forward ? 0 : scrolls[path] ?? 0);
+  }
+  go = (path) => {
+    if (location.hash.slice(1) === path) return follow(true);
+    if (here) scrolls[here] = scrollY;
+    moved = true; depth++; pushed++;
+    try { location.hash = path; } catch { pushed--; /* a frame may refuse */ }
+    if (!/^quest-/.test(path)) follow(true); else showQuest(+path.slice(6));
+  };
+  onhashchange = () => { if (pushed > 0) { pushed--; return; } if (here) scrolls[here] = scrollY; depth = Math.max(0, depth - 1); moved = false; follow(false); };
+  // After a tick the page on screen already shows it. The others are drawn again when he gets there.
+  stale = () => { for (const k of Object.keys(built)) if (k !== here) delete built[k]; if (card.open) late = true; };
+  redraw = () => { const y = scrollY; built = {}; late = false; render(here); scrollTo(0, y); };
+  wide.addEventListener?.("change", () => here && render(here));
+  try { history.scrollRestoration = "manual"; } catch { /* not allowed in a frame */ }
+  follow(true);
 }
 
-fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((d) => {
-  document.title = `${d.character.name} ${d.character.surname}, level ${d.character.level}`;
-  page(d);
-}).catch((err) => {
+let shown = null, loaded = 0;
+const load = () => fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((d) => { loaded = Date.now(); return d; });
+load().then((d) => { shown = d.updated; page(d); (window.requestIdleCallback ?? setTimeout)(() => openBook().catch(() => {})); }).catch((err) => {
   console.error(err);
-  document.getElementById("app").replaceChildren(h("p.wrap.note", { style: "padding-top:2rem" }, "The character data did not load. Reload the page, or check the latest run under Actions in the GitHub repo."));
+  document.getElementById("app").replaceChildren(h("p.note", { style: "padding:2rem 16px" }, "The character data did not load. Reload the page, or check the latest run under Actions in the GitHub repo."));
 });
+// Left open between sessions, it looks for newer data when he comes back to it.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !shown || Date.now() - loaded < 20 * 6e4) return;
+  load().then((d) => { if (d.updated !== shown) { shown = d.updated; book = null; bookOf = null; page(d); } }, () => {});
+});
+// Hover cards are for a mouse. A phone gets the quest pages, and no script from elsewhere.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) { window.whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false }; document.body.append(h("script", { src: "https://wow.zamimg.com/js/tooltips.js", async: true })); }
 </script>
-<script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
-<script src="https://wow.zamimg.com/js/tooltips.js" async></script>
 </body>
 </html>

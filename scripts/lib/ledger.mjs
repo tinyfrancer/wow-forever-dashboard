@@ -178,8 +178,14 @@ export function ledger(g) {
       id, name: q.name, lvl: lvl(id), xp: worth.get(id)?.xp, min: q.requiredLevel > 1 ? q.requiredLevel : undefined, ...wall(id),
       from: start.from, how: start.book ? "book" : start.drop ? "drop" : start.item ? "item" : start.object ? "object" : undefined, zone: place(start.z), x: start.x, y: start.y,
       elite: (kind !== "dungeon" && kind !== "raid" && p.elite) || undefined, top: p.elite && tops.length ? Math.max(...tops) : undefined,
-      text: kind === "dungeon" || p.elite ? short(list(q.objectivesText).join(" ")) : undefined, hint: HINTS[id],
+      text: kind === "dungeon" || p.elite || p.unknown || !p.obj.length ? short(list(q.objectivesText).join(" ")) : undefined, hint: HINTS[id],
     };
+    // What to do and who to go back to, for the quests within reach. The rest get theirs once they open.
+    if (row.s === "log" || row.s === "open") {
+      const end = g.place(q, "finishedBy");
+      if (end) row.end = { who: end.name, zone: place(end.z), x: end.x, y: end.y };
+      if (p.obj.length) row.do = p.obj.map((o) => ({ t: o.t, w: o.w, n: o.n > 1 ? o.n : undefined, zone: place(o.z), x: o.x, y: o.y, lo: o.lo, hi: o.hi, mobs: o.mobs?.some((m) => m !== o.w) ? o.mobs : undefined }));
+    } else if (kind !== "dungeon" && !p.elite) delete row.text;
     all.set(id, row);
     at(name, kind).quests.push(row);
   }

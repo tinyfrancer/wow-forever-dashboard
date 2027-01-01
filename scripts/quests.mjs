@@ -354,6 +354,19 @@ try {
     factions: Object.fromEntries(Object.entries(names.factionIDs).map(([k, v]) => [v, k])),
     factionNames: Object.fromEntries((reputation.reputations ?? []).map((r) => [r.faction.id, r.faction.name])),
   });
+  // A rough map of every zone in the book, drawn the same way, with the places a player would recognise.
+  const wanted = new Set(book.groups.filter((z) => z.kind === "zone").map((z) => z.name)), ground = {};
+  const zoneName = Object.fromEntries(Object.keys(areaName).map((z) => [z, title(areaName[z])]));
+  for (const e of [...npcs.values(), ...objects.values()]) {
+    for (const [z, points] of Object.entries(spawns(e))) {
+      const name = zoneName[z];
+      if (!wanted.has(name)) continue;
+      const map = ground[name] ??= new Uint8Array(1250);
+      for (const [x, y] of points) if (x < 100 && y < 100) { const i = Math.floor(y) * 100 + Math.floor(x); map[i >> 3] |= 1 << (i & 7); }
+    }
+  }
+  const towns = Object.fromEntries(Object.values(ZONES).map((z) => [z.name, z]));
+  book.maps = Object.fromEntries(Object.entries(ground).map(([name, map]) => [name, { shape: Buffer.from(map).toString("base64"), places: towns[name]?.places, travel: towns[name]?.travel }]));
   await writeFile(BOOK, JSON.stringify({ character: profile.id, level, ...book }));
   console.log(`Loremaster: ${book.done} done, ${book.left} left, ${book.gone.length} gone for good`);
 } catch (err) {
