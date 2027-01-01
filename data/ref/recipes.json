@@ -3202,6 +3202,29 @@
         ]
       ]
     },
+    "55434": {
+      "name": "Filigreed Shadow Gown",
+      "item": 253907,
+      "makes": 1,
+      "parts": [
+        [
+          2997,
+          8
+        ],
+        [
+          2321,
+          4
+        ],
+        [
+          249409,
+          1
+        ],
+        [
+          1210,
+          2
+        ]
+      ]
+    },
     "55435": {
       "name": "Filigreed Pearly Gown",
       "item": 253909,

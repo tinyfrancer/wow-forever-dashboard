@@ -55,8 +55,8 @@
         "id": 81
       },
       "standing": {
-        "raw": 15935,
-        "value": 6935,
+        "raw": 15978,
+        "value": 6978,
         "max": 12000,
         "tier": 5,
         "name": "Honored"
@@ -119,8 +119,8 @@
         "id": 76
       },
       "standing": {
-        "raw": 18571,
-        "value": 9571,
+        "raw": 18615,
+        "value": 9615,
         "max": 12000,
         "tier": 5,
         "name": "Honored"
@@ -135,8 +135,8 @@
         "id": 530
       },
       "standing": {
-        "raw": 14032,
-        "value": 5032,
+        "raw": 14207,
+        "value": 5207,
         "max": 12000,
         "tier": 5,
         "name": "Honored"
@@ -247,8 +247,8 @@
         "id": 68
       },
       "standing": {
-        "raw": 21952,
-        "value": 952,
+        "raw": 21996,
+        "value": 996,
         "max": 21000,
         "tier": 6,
         "name": "Revered"
@@ -263,8 +263,8 @@
         "id": 2787
       },
       "standing": {
-        "raw": 650,
-        "value": 650,
+        "raw": 800,
+        "value": 800,
         "max": 3000,
         "tier": 3,
         "name": "Neutral"

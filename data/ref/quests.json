@@ -3791,6 +3791,22 @@
         }
       ]
     },
+    "1198": {
+      "name": "In Search of Thaelrid",
+      "zone": "Blackfathom Deeps",
+      "type": "Dungeon",
+      "xp": 5700,
+      "reputations": [
+        {
+          "name": "Argent Dawn",
+          "value": 150
+        },
+        {
+          "name": "Darnassus",
+          "value": 150
+        }
+      ]
+    },
     "1251": {
       "name": "The Black Shield",
       "zone": "Dustwallow Marsh",
@@ -5248,6 +5264,36 @@
         {
           "name": "Darkspear Trolls",
           "value": 100
+        },
+        {
+          "name": "Earthen Ring",
+          "value": 150
+        }
+      ]
+    },
+    "6564": {
+      "name": "Allegiance to the Old Gods",
+      "zone": "Blackfathom Deeps",
+      "type": "Dungeon",
+      "xp": 1300,
+      "money": 1100,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 75
+        }
+      ]
+    },
+    "6565": {
+      "name": "Allegiance to the Old Gods",
+      "zone": "Blackfathom Deeps",
+      "type": "Dungeon",
+      "xp": 6300,
+      "money": 4000,
+      "reputations": [
+        {
+          "name": "Darkspear Trolls",
+          "value": 150
         },
         {
           "name": "Earthen Ring",

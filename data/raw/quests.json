@@ -163,6 +163,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/1198?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "In Search of Thaelrid",
+      "id": 1198
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/97453?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Weed Whacked",
@@ -184,10 +191,10 @@
     },
     {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/quest/6563?namespace=static-1.60.1_70399-forever-us"
+        "href": "https://us.api.blizzard.com/data/wow/quest/6565?namespace=static-1.60.1_70399-forever-us"
       },
-      "name": "The Essence of Aku'Mai",
-      "id": 6563
+      "name": "Allegiance to the Old Gods",
+      "id": 6565
     },
     {
       "key": {

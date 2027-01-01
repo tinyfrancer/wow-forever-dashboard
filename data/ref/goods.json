@@ -2656,6 +2656,37 @@
         ]
       ]
     },
+    "253907": {
+      "name": "Filigreed Shadow Gown",
+      "quality": "rare",
+      "level": 20,
+      "needs": 15,
+      "slot": "CHEST",
+      "price": 1736,
+      "bound": true,
+      "stats": [
+        [
+          "INTELLECT",
+          5,
+          "+5 Intellect"
+        ],
+        [
+          "STAMINA",
+          4,
+          "+4 Stamina"
+        ],
+        [
+          "SPIRIT",
+          3,
+          "+3 Spirit"
+        ],
+        [
+          "BONUS_STAT_SHADOW_DAMAGE_DONE",
+          9,
+          "+9 Shadow Damage"
+        ]
+      ]
+    },
     "253909": {
       "name": "Filigreed Pearly Gown",
       "quality": "rare",

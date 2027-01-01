@@ -24,7 +24,7 @@
       },
       "tiers": [
         {
-          "skill_points": 238,
+          "skill_points": 239,
           "max_skill_points": 300,
           "tier": {
             "name": "Tailoring",
@@ -856,6 +856,13 @@
               },
               "name": "Filigreed Flame Gown",
               "id": 55433
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/recipe/55434?namespace=static-1.60.1_70399-forever-us"
+              },
+              "name": "Filigreed Shadow Gown",
+              "id": 55434
             },
             {
               "key": {

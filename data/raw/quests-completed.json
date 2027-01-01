@@ -2984,6 +2984,13 @@
     },
     {
       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6563?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "The Essence of Aku'Mai",
+      "id": 6563
+    },
+    {
+      "key": {
         "href": "https://us.api.blizzard.com/data/wow/quest/97250?namespace=static-1.60.1_70399-forever-us"
       },
       "name": "Wrongly Blamed, Justly Corrected",
@@ -3072,6 +3079,13 @@
       },
       "name": "Kaya's Alive",
       "id": 6401
+    },
+    {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/quest/6564?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Allegiance to the Old Gods",
+      "id": 6564
     },
     {
       "key": {

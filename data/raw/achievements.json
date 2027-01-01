@@ -124,7 +124,7 @@
         "child_criteria": [
           {
             "id": 221534,
-            "amount": 238,
+            "amount": 239,
             "is_completed": true
           }
         ]
@@ -146,7 +146,7 @@
         "child_criteria": [
           {
             "id": 221536,
-            "amount": 238,
+            "amount": 239,
             "is_completed": true
           }
         ]
@@ -168,7 +168,7 @@
         "child_criteria": [
           {
             "id": 221538,
-            "amount": 238,
+            "amount": 239,
             "is_completed": false
           }
         ]
@@ -204,7 +204,8 @@
           },
           {
             "id": 230762,
-            "is_completed": false
+            "amount": 1,
+            "is_completed": true
           },
           {
             "id": 231426,
@@ -1918,6 +1919,138 @@
           },
           {
             "id": 126155,
+            "amount": 0,
+            "is_completed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 842,
+      "achievement": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement/842?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Explore Teldrassil",
+        "id": 842
+      },
+      "criteria": {
+        "id": 124236,
+        "is_completed": false,
+        "child_criteria": [
+          {
+            "id": 124237,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 124238,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 124239,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 124240,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 124241,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 124242,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 124243,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 124244,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 124245,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 124246,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 124247,
+            "amount": 0,
+            "is_completed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 844,
+      "achievement": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/achievement/844?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Explore Darkshore",
+        "id": 844
+      },
+      "criteria": {
+        "id": 127706,
+        "is_completed": false,
+        "child_criteria": [
+          {
+            "id": 127707,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127708,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127709,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127710,
+            "amount": 1,
+            "is_completed": true
+          },
+          {
+            "id": 127711,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127712,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127713,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127714,
+            "amount": 0,
+            "is_completed": false
+          },
+          {
+            "id": 127715,
             "amount": 0,
             "is_completed": false
           }

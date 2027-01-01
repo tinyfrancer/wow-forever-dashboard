@@ -50,14 +50,14 @@
             {
               "id": 346,
               "name": "Beverages consumed",
-              "last_updated_timestamp": 1798663203000,
-              "quantity": 869
+              "last_updated_timestamp": 1798829897000,
+              "quantity": 882
             },
             {
               "id": 347,
               "name": "Food eaten",
-              "last_updated_timestamp": 1798663111000,
-              "quantity": 398
+              "last_updated_timestamp": 1798829896000,
+              "quantity": 402
             },
             {
               "id": 812,
@@ -74,25 +74,25 @@
             {
               "id": 378,
               "name": "Most factions at Revered or higher",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 1
             },
             {
               "id": 529,
               "name": "Most factions at Honored or higher",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 6
             },
             {
               "id": 926,
               "name": "Most Horde factions at Exalted",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798826673000,
               "quantity": 5
             },
             {
               "id": 931,
               "name": "Total factions encountered",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 24
             }
           ]
@@ -104,7 +104,7 @@
             {
               "id": 339,
               "name": "Mounts owned",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 3
             }
           ]
@@ -178,6 +178,12 @@
           "name": "Boss Kills",
           "statistics": [
             {
+              "id": 63570,
+              "name": "Edwin VanCleef Kills (Deadmines)",
+              "last_updated_timestamp": 1798829874000,
+              "quantity": 1
+            },
+            {
               "id": 63571,
               "name": "Rath'mael Kills (Ruins of Lordaeron)",
               "last_updated_timestamp": 1798659337000,
@@ -202,8 +208,8 @@
         {
           "id": 932,
           "name": "Total 5-player dungeons entered",
-          "last_updated_timestamp": 1798661992000,
-          "quantity": 9
+          "last_updated_timestamp": 1798828500000,
+          "quantity": 10
         }
       ]
     },
@@ -218,27 +224,27 @@
             {
               "id": 107,
               "name": "Creatures killed",
-              "last_updated_timestamp": 1798692398000,
-              "quantity": 5684
+              "last_updated_timestamp": 1798829939000,
+              "quantity": 5859
             },
             {
               "id": 1337,
               "name": "Different creature types killed",
-              "last_updated_timestamp": 1798692398000,
+              "last_updated_timestamp": 1798829939000,
               "quantity": 9
             },
             {
               "id": 1336,
               "name": "Creature type killed the most",
-              "last_updated_timestamp": 1798692398000,
+              "last_updated_timestamp": 1798829939000,
               "description": "Humanoid",
-              "quantity": 3024
+              "quantity": 3178
             },
             {
               "id": 108,
               "name": "Critters killed",
-              "last_updated_timestamp": 1798594911000,
-              "quantity": 63
+              "last_updated_timestamp": 1798829257000,
+              "quantity": 66
             }
           ]
         },
@@ -249,7 +255,7 @@
             {
               "id": 588,
               "name": "Total Honorable Kills",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 123
             },
             {
@@ -280,21 +286,21 @@
             {
               "id": 1487,
               "name": "Total Killing Blows",
-              "last_updated_timestamp": 1798692398000,
-              "quantity": 4760
+              "last_updated_timestamp": 1798829939000,
+              "quantity": 4825
             },
             {
               "id": 1488,
               "name": "World Killing Blows",
-              "last_updated_timestamp": 1798692398000,
-              "quantity": 4118
+              "last_updated_timestamp": 1798828208000,
+              "quantity": 4122
             },
             {
               "id": 1489,
               "name": "Continent with the most Killing Blows",
-              "last_updated_timestamp": 1798692398000,
+              "last_updated_timestamp": 1798828208000,
               "description": "Kalimdor",
-              "quantity": 2327
+              "quantity": 2330
             },
             {
               "id": 1491,
@@ -322,14 +328,14 @@
         {
           "id": 1197,
           "name": "Total kills",
-          "last_updated_timestamp": 1798745977000,
-          "quantity": 5870
+          "last_updated_timestamp": 1798829939000,
+          "quantity": 6048
         },
         {
           "id": 1198,
           "name": "Total kills that grant experience or honor",
-          "last_updated_timestamp": 1798745977000,
-          "quantity": 3536
+          "last_updated_timestamp": 1798828208000,
+          "quantity": 3537
         }
       ]
     },
@@ -396,8 +402,8 @@
         {
           "id": 60,
           "name": "Total deaths",
-          "last_updated_timestamp": 1798663287000,
-          "quantity": 43
+          "last_updated_timestamp": 1798825118000,
+          "quantity": 47
         }
       ]
     },
@@ -408,13 +414,13 @@
         {
           "id": 98,
           "name": "Quests completed",
-          "last_updated_timestamp": 1798745977000,
-          "quantity": 695
+          "last_updated_timestamp": 1798826673000,
+          "quantity": 697
         },
         {
           "id": 95,
           "name": "Average quests completed per day",
-          "last_updated_timestamp": 1798745977000,
+          "last_updated_timestamp": 1798826673000,
           "quantity": 0
         },
         {
@@ -436,31 +442,31 @@
             {
               "id": 1524,
               "name": "Cooking skill",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 300
             },
             {
               "id": 1745,
               "name": "Cooking Recipes known",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 90
             },
             {
               "id": 281,
               "name": "First Aid skill",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 225
             },
             {
               "id": 1748,
               "name": "First Aid Manuals learned",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 32
             },
             {
               "id": 1519,
               "name": "Fishing skill",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 172
             },
             {
@@ -484,13 +490,13 @@
             {
               "id": 1535,
               "name": "Highest Enchanting skill",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 225
             },
             {
               "id": 178,
               "name": "Enchanting formulae learned",
-              "last_updated_timestamp": 1798745977000,
+              "last_updated_timestamp": 1798822430000,
               "quantity": 149
             },
             {
@@ -508,14 +514,14 @@
             {
               "id": 1542,
               "name": "Highest Tailoring skill",
-              "last_updated_timestamp": 1798745977000,
-              "quantity": 238
+              "last_updated_timestamp": 1798830148000,
+              "quantity": 239
             },
             {
               "id": 1741,
               "name": "Tailoring Patterns learned",
-              "last_updated_timestamp": 1798745977000,
-              "quantity": 276
+              "last_updated_timestamp": 1798830148000,
+              "quantity": 278
             }
           ]
         }
@@ -524,25 +530,25 @@
         {
           "id": 1199,
           "name": "Professions learned",
-          "last_updated_timestamp": 1798745977000,
+          "last_updated_timestamp": 1798822430000,
           "quantity": 2
         },
         {
           "id": 1201,
           "name": "Professions at maximum skill",
-          "last_updated_timestamp": 1798745977000,
+          "last_updated_timestamp": 1798830148000,
           "quantity": 2
         },
         {
           "id": 1200,
           "name": "Secondary skills at maximum skill",
-          "last_updated_timestamp": 1798745977000,
+          "last_updated_timestamp": 1798822430000,
           "quantity": 3
         },
         {
           "id": 1202,
           "name": "Weapon skills at maximum skill",
-          "last_updated_timestamp": 1798745977000,
+          "last_updated_timestamp": 1798822430000,
           "quantity": 5
         }
       ]
@@ -554,8 +560,21 @@
         {
           "id": 349,
           "name": "Flight paths taken",
-          "last_updated_timestamp": 1798686865000,
-          "quantity": 146
+          "last_updated_timestamp": 1798827714000,
+          "quantity": 151
+        },
+        {
+          "id": 350,
+          "name": "Mage Portals taken",
+          "last_updated_timestamp": 1798829981000,
+          "quantity": 1
+        },
+        {
+          "id": 1339,
+          "name": "Mage portal taken most",
+          "last_updated_timestamp": 1798829981000,
+          "description": "Portal to Orgrimmar",
+          "quantity": 1
         },
         {
           "id": 353,
@@ -584,8 +603,8 @@
         {
           "id": 1045,
           "name": "Total cheers",
-          "last_updated_timestamp": 1793933660000,
-          "quantity": 1
+          "last_updated_timestamp": 1798826480000,
+          "quantity": 2
         }
       ]
     }

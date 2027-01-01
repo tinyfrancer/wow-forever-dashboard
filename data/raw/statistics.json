@@ -88,7 +88,7 @@
   },
   "dodge": {
     "rating_bonus": 0,
-    "value": 5.3145003,
+    "value": 5.3545003,
     "rating_normalized": 0
   },
   "parry": {
@@ -130,8 +130,8 @@
     "effective": 101
   },
   "defense": {
-    "base": 183,
-    "effective": 183
+    "base": 184,
+    "effective": 184
   },
   "fire_resistance": {
     "base": 0,
