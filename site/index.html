@@ -72,7 +72,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; text-align: l
 .actions [aria-current=page] { color: var(--plague); font-weight: 600; }
 .actions [aria-current=page] span { border-color: var(--plague); background: linear-gradient(#33472b, #1a2414); }
 .top { position: sticky; z-index: 4; top: 0; background: var(--pit); padding: var(--high) var(--right) 0 var(--left); }
-.top > div { display: flex; align-items: center; gap: .3rem; min-height: 46px; }
+.top > div:not(.xp) { display: flex; align-items: center; gap: .3rem; min-height: 46px; }
 .top h1 { flex: 1; font-weight: 600; font-size: 1.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
 .top p { color: var(--ash); white-space: nowrap; }
 .back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; color: var(--plague); flex: none; }
