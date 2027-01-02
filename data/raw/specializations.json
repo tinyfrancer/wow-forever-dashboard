@@ -99,7 +99,7 @@
                   "name": "Arcane Blast",
                   "id": 400574
                 },
-                "description": "Blasts the target with energy, dealing 86 to 100 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+                "description": "Blasts the target with energy, dealing 95 to 99 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
                 "cast_time": "1.5 sec cast",
                 "power_cost": "128 Mana",
                 "range": "30 yd range"
@@ -131,7 +131,7 @@
                   "name": "Arcane Wrath",
                   "id": 1326079
                 },
-                "description": "Launches a projectile of pure Arcane energy at the enemy target, causing 260 to 287 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+                "description": "Launches a projectile of pure Arcane energy at the enemy target, causing 275 to 295 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
                 "cast_time": "3.5 sec cast",
                 "power_cost": "140 Mana",
                 "range": "30 yd range",
